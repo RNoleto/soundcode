@@ -1,0 +1,44 @@
+# ==========================================
+# SOUNDCODE.DEV · GITIGNORE
+# ==========================================
+
+# 1. Tokens e credenciais (CRÍTICO)
+.env
+*.env
+client_secrets.json
+*token*.json
+credentials.json
+*_credentials.json
+oauth_url.txt
+oauth_verifier.txt
+status_auth.json
+
+# 2. Mídia pesada, áudios e renders (Armazenados no Google Drive)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.flv
+*.ts
+*.wav
+*.mp3
+*.webm
+*.flac
+*.ogg
+*.m4a
+
+# 3. Artefatos gerados / temporários / auditorias antigas
+audio_features.json
+_compiled_renderer.html
+_prev_*.jpg
+audit_v3_*.jpg
+audit_widgets_*.jpg
+
+# 4. Python e SO
+__pycache__/
+*.py[cod]
+.venv/
+env/
+.DS_Store
+Thumbs.db
+ehthumbs.db

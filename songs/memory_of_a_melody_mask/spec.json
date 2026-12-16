@@ -1,0 +1,373 @@
+{
+  "slug": "memory_of_a_melody_mask",
+  "artist": "Memory of a Melody",
+  "track": "Mask",
+  "audio_start": 100.5,
+  "duration": 44.8,
+  "fps": 30,
+  "power_off_duration": 0.65,
+  "theme": {
+    "accent": "#ff2e55",
+    "accent_glow": "rgba(255, 46, 85, 0.88)",
+    "accent2": "#14d8b4",
+    "comment_bright": "#5ef2a5"
+  },
+  "editor": {
+    "active_tab": "mask.js",
+    "inactive_tab": "SoundCode.dev",
+    "breadcrumb": ["src", "JS mask.js", "() mask"],
+    "header_comment": "// MEMORY OF A MELODY · MASK",
+    "func_decl": "function mask() {"
+  },
+  "breadcrumb_changes": [
+    {"at": 33.4, "parts": ["src", "JS mask.js", "() putItOn"]}
+  ],
+  "session_join": {
+    "at": 0.30,
+    "end_at": 1.30,
+    "user": "scream",
+    "color": "#ff2e55",
+    "text": "scream joined the session"
+  },
+  "inline_loading": [
+    {
+      "start_at": 6.20,
+      "fill_end": 8.25,
+      "end_at": 8.60,
+      "title": "BUILD · COMPILING",
+      "label": "loading mask.js · vocal.chorus()",
+      "done_label": "chorus ready · igniting"
+    }
+  ],
+  "inline_diagnostics": [
+    {
+      "start_at": 13.90,
+      "end_at": 16.45,
+      "anchor_line_no": 14,
+      "level": "warning",
+      "squiggly": true,
+      "title": "WARNING · VOCAL GAIN",
+      "message": "Gain threshold exceeded — burning my flesh.",
+      "code": "soundcode(W_CLIP)",
+      "detail": "mask.js [14, 4] · PEAK"
+    }
+  ],
+  "perf_live_panels": [
+    {
+      "start_at": 19.00,
+      "end_at": 25.20,
+      "anchor_line_no": 19,
+      "hl_line_no": 19,
+      "hl_word": "willFall",
+      "title": "PERFORMANCE",
+      "left_label": "Strain",
+      "right_label": "Limit",
+      "foot_expr": "mask.holds(together)",
+      "foot_val": "false",
+      "stages": [
+        {
+          "at": 19.00,
+          "badge": "LIVE",
+          "color": "#ffd166",
+          "glow": "rgba(255, 209, 102, 0.55)",
+          "hl_cls": "amber",
+          "left_from": 72,
+          "left_to": 96,
+          "left_suffix": "%",
+          "right_val": "100%",
+          "fill_from": 0.44,
+          "fill_to": 0.90,
+          "overflow_boost": 1.0
+        },
+        {
+          "at": 21.05,
+          "badge": "LIVE",
+          "color": "#ff8c42",
+          "glow": "rgba(255, 140, 66, 0.62)",
+          "hl_cls": "orange",
+          "left_from": 180,
+          "left_to": 482,
+          "left_suffix": "%",
+          "right_val": "1,000%",
+          "fill_from": 0.52,
+          "fill_to": 0.96,
+          "overflow_boost": 1.05
+        },
+        {
+          "at": 23.00,
+          "badge": "LIVE",
+          "color": "#ff2e55",
+          "glow": "rgba(255, 46, 85, 0.85)",
+          "hl_cls": "",
+          "left_from": 2400,
+          "left_to": 9493,
+          "left_suffix": "%",
+          "right_val": "∞",
+          "fill_from": 1.02,
+          "fill_to": 1.40,
+          "overflow_boost": 1.28
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "l1",
+      "line_no": 3,
+      "t_start": 1.00,
+      "t_end": 2.90,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": "your.blackenedHeart"
+    },
+    {
+      "id": "l2",
+      "line_no": 4,
+      "t_start": 3.05,
+      "t_end": 5.15,
+      "indent_guide": true,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": ".is(presentShame, misery, pain);",
+      "autocomplete": {
+        "trigger_at": 3.90,
+        "end_at": 4.85,
+        "options": ["misery", "memory"]
+      }
+    },
+    {
+      "id": "l3",
+      "line_no": 6,
+      "t_start": 5.45,
+      "t_end": 7.10,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": "i.paint(a.smile)"
+    },
+    {
+      "id": "l3b",
+      "line_no": 7,
+      "t_start": 7.15,
+      "t_end": 7.95,
+      "indent_guide": true,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": ".upon(your.face);"
+    },
+    {
+      "id": "l3c",
+      "line_no": 8,
+      "t_start": 8.00,
+      "t_end": 8.55,
+      "code": "// not knowing what's underneath"
+    },
+    {
+      "id": "l4",
+      "line_no": 10,
+      "t_start": 8.65,
+      "t_end": 10.15,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": "paleFace.whiteAs(ghost);"
+    },
+    {
+      "id": "l5",
+      "line_no": 11,
+      "t_start": 10.35,
+      "t_end": 12.40,
+      "indent_guide": true,
+      "user": "clean",
+      "user_color": "#14d8b4",
+      "user_glow": "rgba(20, 216, 180, 0.85)",
+      "code": ".like(the.sky).in(your.eyes);"
+    },
+    {
+      "id": "l6",
+      "line_no": 13,
+      "t_start": 12.75,
+      "t_end": 14.30,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": "lips.sketchedWith(my.blood);"
+    },
+    {
+      "id": "l7",
+      "line_no": 14,
+      "t_start": 14.50,
+      "t_end": 16.30,
+      "user": "clean",
+      "user_color": "#14d8b4",
+      "user_glow": "rgba(20, 216, 180, 0.85)",
+      "code": "it.isBurning(my.flesh);"
+    },
+    {
+      "id": "l8",
+      "line_no": 16,
+      "t_start": 16.65,
+      "t_end": 18.40,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": "amI.in(denial);"
+    },
+    {
+      "id": "l9",
+      "line_no": 17,
+      "t_start": 18.65,
+      "t_end": 20.60,
+      "user": "clean",
+      "user_color": "#14d8b4",
+      "user_glow": "rgba(20, 216, 180, 0.85)",
+      "code": "asI.pasteOn(my.smile);",
+      "leave_toast": {
+        "at": 20.15,
+        "end_at": 21.30,
+        "color": "#14d8b4",
+        "text": "clean left the session"
+      }
+    },
+    {
+      "id": "l10",
+      "line_no": 19,
+      "t_start": 21.05,
+      "t_end": 22.85,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": "soon(your.mask).willFall();"
+    },
+    {
+      "id": "l11",
+      "line_no": 20,
+      "t_start": 23.00,
+      "t_end": 24.85,
+      "indent_guide": true,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "hl_word": "thread",
+      "code": ".clippedBy(a.thread);"
+    },
+    {
+      "id": "l12",
+      "line_no": 22,
+      "t_start": 29.75,
+      "t_end": 31.65,
+      "cursor_end": 33.30,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": "i.take(your.mask).putItOn();",
+      "f12_at": 31.70,
+      "f12_end": 33.35,
+      "f12_word": "putItOn"
+    }
+  ],
+  "peek_definition": {
+    "start_at": 25.35,
+    "end_at": 29.55,
+    "anchor_line_no": 19,
+    "file": "mask.js",
+    "loc": "31:7",
+    "lines": [
+      {"no": 31, "code": "const mask = Object.freeze({"},
+      {"no": 32, "code": "  paint: allIAm, // nothing left"},
+      {"no": 33, "code": "  face: \"porcelain\""},
+      {"no": 34, "code": "});"}
+    ]
+  },
+  "watch_panels": [
+    {
+      "start_at": 26.55,
+      "end_at": 29.55,
+      "items": [
+        {"expr": "mask.face", "val": "\"porcelain\"", "color": "#ff9f43"},
+        {"expr": "me.scarsVisible", "val": "true", "color": "#54a0ff", "appear_at": 27.60}
+      ]
+    }
+  ],
+  "function_jump": {
+    "at": 33.40,
+    "context_before": [
+      {"no": 22, "indent": "  ", "code": "i.take(your.mask).putItOn();"},
+      {"no": 23, "indent": "", "code": "}"},
+      {"no": 24, "indent": "", "code": ""}
+    ],
+    "func_line_no": 25,
+    "func_decl": "function putItOn(mask) {",
+    "empty_cursor_at": 37.85,
+    "replace_start_at": 38.45,
+    "lines": [
+      {
+        "id": "j0",
+        "line_no": 26,
+        "t_start": 33.55,
+        "t_end": 34.95,
+        "clear_at": 37.85,
+        "code": "seeingClearly(whoYouReallyAre);"
+      },
+      {
+        "id": "j1",
+        "line_no": 27,
+        "t_start": 35.05,
+        "t_end": 36.10,
+        "cursor_end": 37.80,
+        "clear_at": 37.85,
+        "code": "mask.face = \"truth\";",
+        "ts_error": {
+          "squiggly_at": 36.15,
+          "popup_at": 36.30,
+          "end_at": 37.80,
+          "target_expr": "mask.face",
+          "message": "Cannot assign to 'face' because it is a read-only property.",
+          "code": "ts(2540)"
+        }
+      },
+      {
+        "id": "j2",
+        "line_no": 26,
+        "t_start": 38.45,
+        "t_end": 39.75,
+        "user": "scream",
+        "user_color": "#ff2e55",
+        "user_glow": "rgba(255, 46, 85, 0.88)",
+        "code": "allICanDo.is(beLikeYou);"
+      },
+      {
+        "id": "j3",
+        "line_no": 27,
+        "t_start": 39.85,
+        "t_end": 41.25,
+        "cursor_end": 44.15,
+        "user": "scream",
+        "user_color": "#ff2e55",
+        "user_glow": "rgba(255, 46, 85, 0.88)",
+        "hl_word": "scars",
+        "code": "and.coverUp(my.scars);"
+      }
+    ]
+  },
+  "terminal": {
+    "start_at": 40.65,
+    "anchor_line_no": 27,
+    "problems_count": 1,
+    "command": "node mask.js",
+    "error_at": 41.10,
+    "error_level": "error",
+    "error_title": "Error",
+    "error_message": "Scars cannot be hidden.",
+    "wave_start_at": 41.20,
+    "wave_color": "#ff4769",
+    "wave_glow": "rgba(255, 71, 105, 0.85)",
+    "loop_at": 43.05,
+    "loop_command": "coverUp(my.scars);",
+    "loop_sub_at": 43.55,
+    "loop_sub": "starting loop..."
+  }
+}

@@ -1,0 +1,39 @@
+---
+name: soundcode-producao
+description: >-
+  Esteira técnica da Engine v4 do canal SoundCode.dev: extração de features de áudio,
+  schema completo do spec.json 100% in-IDE, renderização Chrome Headless CDP + FFmpeg (1080x1920 @ 30fps)
+  e auditoria visual obrigatória de 10 frames.
+---
+
+# ⚙️ SoundCode.dev · Skill de Produção Técnica (Engine v4)
+
+## 1. Schema dos Blocos da Engine v4 (`spec.json`)
+Todos os widgets abaixo renderizam **100% dentro do plano 3D da IDE (`#camera-rig`)**:
+
+- **`editor`**: `active_tab` (`fire.js`, `mask.js`), `inactive_tab` (`"SoundCode.dev"`), `breadcrumb`, `header_comment`, `func_decl`.
+- **`power_off_duration`**: `0.65` (ativa o desligamento CRT em feixe branco horizontal nos últimos 0.65s).
+- **`inline_loading`**: barra de compilação/carregamento ancorada dentro de `#code-scroll` (`title`, `label`, `done_label`, `start_at`, `fill_end`, `end_at`).
+- **`inline_diagnostics`**: callout de `warning` ou `error` com sublinhado ondulado (`anchor_line_no`, `level`, `squiggly`, `title`, `message`, `code`, `detail`).
+- **`perf_live_panels`**: card signature `PERFORMANCE | LIVE` com 3 estágios de escalada (`#ffd166` → `#ff8c42` → `#ff2e55` / `∞`) e waveform ao vivo vazando pela borda direita quando `fill_to > 1.0`.
+- **`peek_definition` + `watch_panels`**: `Peek Definition` azul-claro + `WATCH` reativo com `mutate_at` (flash verde ao alterar booleano/valor).
+- **`function_jump` + `breadcrumb_changes`**: salto `F12` para segunda função + erro `ts(2540)` com tentativa rejeitada e substituída.
+- **`terminal`**: drawer acoplado logo abaixo das últimas linhas de código (`problems_count: 1`, `command`, `error_title`, `error_message`, `wave_start_at`, `loop_at`, `loop_command`, `loop_sub`).
+
+## 2. Comandos Oficiais
+```powershell
+# 1. Renderizar vídeo completo (extrai features de áudio automaticamente + gera MP4 + preview)
+python -u "D:\Documents\Canal\soundcode-dev\engine\render_video.py" "D:\Documents\Canal\soundcode-dev\songs\<slug>"
+
+# 2. Gerar thumbnails 9:16 (Reels/Shorts) e 16:9 (YouTube)
+python -u "D:\Documents\Canal\soundcode-dev\engine\render_assets.py" thumb "D:\Documents\Canal\soundcode-dev\songs\<slug>"
+```
+
+## 3. Checklist de QA Visual (10 Frames)
+Validar via `read_file` na prancha `audit_v4_in_ide.jpg`:
+1. Aba `>♪ SoundCode.dev|` nítida e sem cortes.
+2. `BUILD` e `WARNING` totalmente inclinados no plano 3D da IDE.
+3. `PERFORMANCE | LIVE` escalando em amarelo → laranja → vermelho/pink com overflow limpo na borda direita.
+4. `Peek Definition`, `WATCH` e `ts(2540)` legíveis sem invadir bordas.
+5. `TERMINAL | PROBLEMS (1)` enquadrado no centro-inferior (acima da zona de legenda do Reels/Shorts), mostrando `Error`, waveform rosa e `starting loop...`.
+6. Feixe branco do **CRT Power-Off** visível nos últimos 0.35s.

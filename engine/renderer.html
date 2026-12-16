@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>SoundCode.dev · Full In-IDE Engine v4</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #000000;
+    font-family: "Cascadia Code", "JetBrains Mono", "Consolas", "Courier New", monospace;
+    color: #eef2f8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Master screen wrapper for CRT Power-Off collapse */
+  #crt-screen {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #05060a;
+    transform-origin: 50% 50%;
+    will-change: transform, filter, opacity;
+  }
+
+  #ambient-glow {
+    position: absolute;
+    inset: -260px;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(255, 46, 85, 0.22), transparent 52%),
+      radial-gradient(circle at 30% 65%, rgba(255, 149, 0, 0.12), transparent 46%),
+      radial-gradient(circle at 78% 28%, rgba(20, 216, 180, 0.12), transparent 44%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    perspective: 1150px;
+    perspective-origin: 50% 50%;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  #camera-rig {
+    position: absolute;
+    left: -260px;
+    top: -120px;
+    width: 1600px;
+    height: 2400px;
+    transform-origin: 800px 1060px;
+    will-change: transform, filter;
+  }
+
+  #editor-surface {
+    position: relative;
+    width: 1600px;
+    height: 2400px;
+    background: radial-gradient(circle at 42% 38%, #141621 0%, #0c0e16 55%, #07080d 100%);
+    padding: 340px 100px 220px 265px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ================================================================
+     VS CODE TABS BAR (Exact reference style: >♪ SoundCode.dev|)
+     ================================================================ */
+  .tabs-bar {
+    width: 1140px; height: 96px;
+    background: #0c0d14;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.08);
+    display: flex; align-items: stretch; justify-content: space-between;
+    padding-right: 28px; flex-shrink: 0;
+  }
+  .tabs-left { display: flex; align-items: stretch; }
+  .tab {
+    display: flex; align-items: center; gap: 14px;
+    padding: 0 32px; font-size: 31px; color: #8b949e;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    position: relative;
+  }
+  .tab.active {
+    background: #141622; color: #ffffff; font-weight: 600;
+  }
+  .tab.active::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: var(--accent, #ff2e55);
+    box-shadow: 0 0 22px var(--accent-glow, rgba(255, 46, 85, 0.92));
+  }
+  .js-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; border-radius: 7px;
+    background: #f7df1e; color: #0b0c12; font-size: 21px; font-weight: 900; letter-spacing: -1px;
+  }
+  .tab-dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6); margin-left: 4px;
+  }
+
+  /* Original Brand Tab: {ılılı} SoundCode[.dev] */
+  .brand-tab {
+    background: #0d1220;
+    gap: 12px;
+    padding: 0 28px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  .brand-emblem-svg { width: 42px; height: 30px; display: block; filter: drop-shadow(0 0 8px rgba(0, 217, 255, 0.4)); }
+  .brand-name-sound { color: #ffffff; font-weight: 800; }
+  .brand-name-code { color: #00d9ff; font-weight: 800; text-shadow: 0 0 14px rgba(0, 217, 255, 0.45); }
+  .brand-name-ext {
+    display: inline-block;
+    font-size: 19px; font-weight: 900;
+    color: #060911;
+    background: linear-gradient(135deg, #ff7a00, #ffd166);
+    padding: 2px 9px; border-radius: 6px; margin-left: 7px;
+    box-shadow: 0 0 14px rgba(255, 122, 0, 0.55);
+    vertical-align: 2px;
+  }
+  .tabs-actions {
+    display: flex; align-items: center; gap: 28px;
+    color: #7d8590; font-size: 30px;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    width: 1140px; height: 64px;
+    background: rgba(15, 17, 25, 0.94);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+    display: flex; align-items: center; gap: 16px;
+    padding: 0 34px; font-size: 25px; color: #7d8590; flex-shrink: 0;
+  }
+  .breadcrumb .sep { opacity: 0.45; }
+  .breadcrumb .bc-js { color: #f7df1e; font-weight: 800; margin-right: 5px; }
+  .breadcrumb .bc-fn { color: #c792ea; font-weight: 700; }
+
+  /* Code viewport: overflow-x visible so PERFORMANCE|LIVE waveform can burst past card! */
+  #code-viewport {
+    position: relative;
+    width: 1200px;
+    height: 1220px;
+    overflow-y: hidden;
+    overflow-x: visible;
+    padding: 32px 0 28px 0;
+    flex-shrink: 0;
+  }
+  #code-scroll { position: relative; will-change: transform; }
+
+  .code-row {
+    display: flex; align-items: center;
+    min-height: 82px; font-size: 46px; line-height: 82px;
+    white-space: pre; position: relative; border-radius: 8px; padding-right: 24px;
+  }
+  .code-row.active-row { background: rgba(255, 255, 255, 0.042); }
+  .code-row.perf-active-row {
+    background: rgba(255, 46, 85, 0.13);
+    box-shadow: inset 4px 0 0 var(--perf-accent, #ff2e55);
+  }
+  .code-row.peek-active-row {
+    background: rgba(250, 204, 21, 0.13);
+    box-shadow: inset 4px 0 0 #facc15;
+  }
+  .code-row.warn-active-row {
+    background: rgba(250, 204, 21, 0.10);
+    box-shadow: inset 4px 0 0 #facc15;
+  }
+  .code-row.err-active-row {
+    background: rgba(255, 46, 85, 0.14);
+    box-shadow: inset 4px 0 0 #ff2e55;
+  }
+
+  .gutter {
+    width: 100px; text-align: right; padding-right: 28px;
+    color: #4a5260; font-size: 32px; user-select: none; flex-shrink: 0; position: relative;
+  }
+  .code-row.active-row .gutter,
+  .code-row.perf-active-row .gutter,
+  .code-row.peek-active-row .gutter,
+  .code-row.warn-active-row .gutter,
+  .code-row.err-active-row .gutter { color: #d8dee9; }
+  .gutter-arrow {
+    position: absolute; left: 8px;
+    color: var(--perf-accent, var(--accent, #ff2e55));
+    font-weight: 900; font-size: 40px;
+    text-shadow: 0 0 18px var(--accent-glow, rgba(255, 46, 85, 0.95));
+  }
+
+  .code-text {
+    position: relative; display: inline-block; font-weight: 600;
+    text-shadow: 0 0 14px rgba(255, 255, 255, 0.08);
+  }
+
+  /* Subtle VS Code vertical indent guide */
+  .indent-guide {
+    display: inline-block;
+    border-left: 2px solid rgba(255, 255, 255, 0.10);
+    height: 82px;
+    vertical-align: top;
+    margin-right: 26px;
+  }
+
+  /* Syntax colors */
+  .tok-kw { color: #d291ff; font-weight: 700; text-shadow: 0 0 16px rgba(210, 145, 255, 0.35); }
+  .tok-fn { color: #7cc4ff; text-shadow: 0 0 14px rgba(124, 196, 255, 0.28); }
+  .tok-str { color: #ffcf5c; text-shadow: 0 0 14px rgba(255, 207, 92, 0.28); }
+  .tok-bool { color: #ff7b54; font-weight: 700; }
+  .tok-prop { color: #8af0df; }
+  .tok-cmt { color: #7b8494; font-weight: 500; }
+  .tok-cmt-bright { color: #5ef2a5; font-weight: 700; text-shadow: 0 0 24px rgba(94, 242, 165, 0.55); }
+  .tok-punct { color: #9ce5ff; }
+  .tok-brace { color: #ffd166; font-weight: 700; }
+  .tok-plain { color: #ffffff; }
+
+  .word-hl {
+    border-bottom: 4px solid var(--perf-accent, var(--accent, #ff2e55));
+    background: rgba(255, 46, 85, 0.22);
+    border-radius: 5px; padding: 2px 5px;
+    box-shadow: 0 0 22px rgba(255, 46, 85, 0.32);
+  }
+  .word-hl.amber {
+    border-bottom-color: #ffd166;
+    background: rgba(255, 209, 102, 0.18);
+    box-shadow: 0 0 20px rgba(255, 209, 102, 0.28);
+  }
+  .word-hl.orange {
+    border-bottom-color: #ff8c42;
+    background: rgba(255, 140, 66, 0.20);
+    box-shadow: 0 0 20px rgba(255, 140, 66, 0.32);
+  }
+  .word-hl.done { border-bottom-color: #5ef2a5; background: rgba(94, 242, 165, 0.16); }
+  .word-hl.f12 { color: #ffd166 !important; border-bottom: 4px solid #ffd166; background: rgba(255, 209, 102, 0.16); }
+  .word-hl.f12 * { color: #ffd166 !important; }
+  .word-squiggly {
+    text-decoration: underline wavy #ff3b5c;
+    text-decoration-thickness: 3.5px;
+    text-underline-offset: 6px;
+    background: rgba(255, 59, 92, 0.16);
+    border-radius: 4px; padding: 0 3px;
+  }
+  .word-squiggly-warn {
+    text-decoration: underline wavy #facc15;
+    text-decoration-thickness: 3.5px;
+    text-underline-offset: 6px;
+    background: rgba(250, 204, 21, 0.14);
+    border-radius: 4px; padding: 0 3px;
+  }
+
+  /* Block Cursor + Dynamic Live Share Badge */
+  .cursor-wrap { position: relative; display: inline-block; vertical-align: -10px; margin-left: 4px; }
+  .cursor {
+    display: inline-block; width: 22px; height: 56px;
+    background: var(--cur-color, #ff2e55); border-radius: 3px;
+    box-shadow: 0 0 14px var(--cur-color, #ff2e55), 0 0 34px var(--cur-glow, rgba(255, 46, 85, 0.9)), 0 0 64px var(--cur-glow, rgba(255, 46, 85, 0.45));
+  }
+  .user-badge {
+    position: absolute; left: 0; top: -38px;
+    padding: 3px 15px; border-radius: 7px 7px 7px 2px;
+    background: var(--cur-color, #ff2e55); color: #ffffff;
+    font-size: 22px; font-weight: 800; line-height: 1.25; white-space: nowrap;
+    box-shadow: 0 6px 20px var(--cur-glow, rgba(255, 46, 85, 0.55));
+  }
+
+  .session-toast {
+    position: absolute; left: 32px; top: 86px;
+    background: rgba(20, 22, 32, 0.96);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px; padding: 14px 24px;
+    display: flex; align-items: center; gap: 14px;
+    font-size: 28px; line-height: 1.25; white-space: nowrap; color: #d0d7de;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.85); z-index: 35;
+  }
+  .session-dot { width: 14px; height: 14px; border-radius: 50%; }
+
+  /* Autocomplete dropdown (in-code) */
+  .ac-box {
+    position: absolute; left: 260px; top: 84px; width: 440px;
+    background: #171a26; border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px; box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85);
+    overflow: hidden; z-index: 30; white-space: normal; line-height: 1.25;
+  }
+  .ac-item { display: flex; align-items: center; justify-content: space-between; padding: 15px 24px; font-size: 30px; line-height: 1.25; color: #9aa5b1; }
+  .ac-item.sel { background: rgba(56, 139, 253, 0.34); color: #ffffff; font-weight: 700; }
+  .ac-left { display: flex; align-items: center; gap: 14px; }
+  .ac-icon { width: 20px; height: 20px; border-radius: 50%; border: 3px solid #7cc4ff; display: inline-block; }
+  .ac-tab { font-size: 22px; color: #e6edf3; background: rgba(255, 255, 255, 0.12); padding: 4px 12px; border-radius: 7px; }
+
+  /* Tooltip / F12 (in-code) */
+  .tooltip-box {
+    position: absolute; left: 100px; top: 86px; min-width: 480px;
+    background: #151822; border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px; padding: 16px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 40px;
+    font-size: 30px; line-height: 1.25; white-space: normal;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85); z-index: 28;
+  }
+  .tooltip-key { color: #d0d7de; }
+  .tooltip-val { font-weight: 800; }
+  .kbd-pill { font-size: 23px; font-weight: 800; color: #ffd166; background: rgba(255, 209, 102, 0.14); border: 1px solid rgba(255, 209, 102, 0.4); padding: 4px 14px; border-radius: 7px; }
+
+  /* TypeScript / Inline Error Popup (in-code) */
+  .ts-error-box {
+    position: absolute; left: 10px; top: 88px; width: 880px;
+    background: #1b131a; border: 2px solid rgba(255, 59, 92, 0.65);
+    border-radius: 14px; padding: 20px 26px; white-space: normal; line-height: 1.38;
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.90), 0 0 40px rgba(255, 59, 92, 0.25); z-index: 40;
+  }
+  .ts-err-msg { font-size: 29px; color: #ffd6dc; font-weight: 600; margin-bottom: 14px; }
+  .ts-err-foot { display: flex; align-items: center; justify-content: space-between; font-size: 24px; color: #8b949e; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 12px; }
+  .ts-err-code { color: #ff5c7c; font-weight: 800; }
+  .ts-err-action { color: #7cc4ff; font-weight: 700; }
+
+  /* ================================================================
+     IN-CODE INLINE WIDGETS (100% INSIDE #code-scroll / 3D IDE!)
+     ================================================================ */
+
+  /* 1. Inline Peek Definition (Screenshot 0) */
+  .peek-card {
+    margin: 14px 20px 14px 86px; width: 920px;
+    background: #141723; border: 1.5px solid rgba(180, 205, 255, 0.35);
+    border-top: 3px solid #7cc4ff;
+    border-radius: 10px; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88), 0 0 42px rgba(124, 196, 255, 0.14);
+    overflow: hidden;
+  }
+  .peek-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; background: rgba(124, 196, 255, 0.14); border-bottom: 1px solid rgba(124, 196, 255, 0.20); font-size: 24px; color: #e6edf3; font-weight: 700; }
+  .peek-meta { color: #9aa5b1; font-weight: 500; margin-left: 16px; }
+  .peek-body { padding: 18px 22px; }
+  .peek-line { display: flex; align-items: center; font-size: 36px; line-height: 56px; white-space: pre; }
+  .peek-no { width: 66px; color: #556070; font-size: 28px; text-align: right; padding-right: 22px; }
+
+  /* 2. Inline Reactive WATCH Panel (Screenshot 0) */
+  .watch-card {
+    margin: 14px 20px 14px 86px; width: 920px;
+    background: linear-gradient(180deg, #141724 0%, #0e1018 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.18); border-radius: 10px;
+    box-shadow: 0 26px 76px rgba(0, 0, 0, 0.88); overflow: hidden;
+  }
+  .watch-card-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 24px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 22px; letter-spacing: 2px; color: #a7b1be; font-weight: 800; }
+  .watch-card-body { padding: 16px 26px; }
+  .watch-expr { display: flex; align-items: center; justify-content: space-between; font-size: 34px; line-height: 58px; }
+  .watch-expr-left { display: flex; align-items: center; gap: 14px; }
+  .watch-chevron { color: #6e7681; font-weight: 800; }
+  .watch-name { color: #d0d7de; font-weight: 600; }
+  .watch-right { display: flex; align-items: center; gap: 16px; }
+  .watch-eq { color: #6e7681; }
+  .watch-val-pill { font-weight: 900; padding: 2px 14px; border-radius: 8px; }
+
+  /* 3. Inline COMPILING / LOADING Task Card (Inside the IDE flow!) */
+  .inline-load-card {
+    margin: 16px 20px 14px 86px; width: 920px;
+    background: linear-gradient(180deg, #141726 0%, #0e1019 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border-top: 4px solid #38bdf8;
+    border-radius: 10px;
+    padding: 20px 28px 24px;
+    box-shadow: 0 26px 76px rgba(0, 0, 0, 0.88), 0 0 38px rgba(56, 189, 248, 0.14);
+  }
+  .il-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 22px; letter-spacing: 2px; font-weight: 800; color: #dce4ee;
+    margin-bottom: 16px;
+  }
+  .il-head-left { display: flex; align-items: center; gap: 12px; }
+  .il-dot { width: 13px; height: 13px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 16px #38bdf8; }
+  .il-sub {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 28px; color: #c7d2e0; margin-bottom: 14px; font-weight: 600;
+  }
+  .il-pct { font-size: 34px; font-weight: 900; color: #38bdf8; font-variant-numeric: tabular-nums; }
+  .il-track {
+    width: 100%; height: 18px; border-radius: 6px;
+    background: rgba(255, 255, 255, 0.07); overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .il-fill {
+    height: 100%; width: 0%; border-radius: 5px;
+    background: linear-gradient(90deg, #38bdf8, #a855f7, #ff2e55);
+    box-shadow: 0 0 20px rgba(255, 46, 85, 0.65);
+  }
+
+  /* 4. Inline WARNING / ERROR / ALERT Diagnostic Card (Inside the code flow!) */
+  .inline-diag-card {
+    margin: 14px 20px 14px 86px; width: 920px;
+    background: linear-gradient(180deg, #1b161b 0%, #110e13 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border-top: 4px solid #facc15;
+    border-radius: 10px;
+    box-shadow: 0 26px 76px rgba(0, 0, 0, 0.90);
+    overflow: hidden;
+  }
+  .inline-diag-card.error {
+    border-top-color: #ff2e55;
+    border-color: rgba(255, 46, 85, 0.42);
+    background: linear-gradient(180deg, #20121a 0%, #120b10 100%);
+    box-shadow: 0 26px 76px rgba(0, 0, 0, 0.90), 0 0 46px rgba(255, 46, 85, 0.22);
+  }
+  .inline-diag-card.warning {
+    border-top-color: #facc15;
+    border-color: rgba(250, 204, 21, 0.42);
+    background: linear-gradient(180deg, #1f1b12 0%, #12100b 100%);
+    box-shadow: 0 26px 76px rgba(0, 0, 0, 0.90), 0 0 42px rgba(250, 204, 21, 0.16);
+  }
+  .diag-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 24px; background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 22px; letter-spacing: 1.8px; font-weight: 800;
+  }
+  .diag-head-left { display: flex; align-items: center; gap: 12px; }
+  .diag-dot { width: 13px; height: 13px; border-radius: 50%; }
+  .diag-body { padding: 18px 26px 20px; }
+  .diag-msg { font-size: 31px; color: #f3f6fb; font-weight: 700; line-height: 1.32; margin-bottom: 12px; }
+  .diag-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 23px; color: #8b949e; padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  /* 5. SIGNATURE WIDGET: Inline PERFORMANCE | LIVE Escalation Card (Screenshots 4, 5, 6!) */
+  .perf-live-card {
+    margin: 18px 0 14px 86px;
+    width: 900px;
+    position: relative;
+    background: linear-gradient(180deg, #1b1d2b 0%, #11131e 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-top: 4px solid var(--pl-color, #ffd166);
+    border-radius: 6px;
+    box-shadow: 0 32px 92px rgba(0, 0, 0, 0.92), 0 0 56px var(--pl-glow, rgba(255, 209, 102, 0.22));
+    overflow: visible; /* CRITICAL: allows live audio waveform to burst out the right edge! */
+  }
+  .pl-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 28px;
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    font-size: 25px; letter-spacing: 2px; font-weight: 800; color: #eef2f8;
+  }
+  .pl-head-left { display: flex; align-items: center; gap: 14px; }
+  .pl-dot {
+    width: 17px; height: 17px; border-radius: 50%;
+    background: var(--pl-color, #ffd166);
+    box-shadow: 0 0 18px var(--pl-color, #ffd166);
+  }
+  .pl-badge {
+    font-size: 24px; letter-spacing: 2px; font-weight: 800;
+    color: var(--pl-color, #ffd166);
+  }
+  .pl-body { padding: 24px 30px 22px; position: relative; overflow: visible; }
+  .pl-metrics {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .pl-col { display: flex; flex-direction: column; gap: 6px; }
+  .pl-col.right { align-items: flex-end; text-align: right; }
+  .pl-label { font-size: 26px; color: #b6c2d1; font-weight: 600; }
+  .pl-val-left {
+    font-size: 74px; font-weight: 900; color: #ffffff; line-height: 1.02;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 26px rgba(255, 255, 255, 0.25);
+  }
+  .pl-val-right {
+    font-size: 56px; font-weight: 900; color: var(--pl-color, #ffd166); line-height: 1.02;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 26px var(--pl-glow, rgba(255, 209, 102, 0.55));
+  }
+  .pl-val-right.inf {
+    font-size: 108px; line-height: 0.78; font-weight: 400;
+  }
+  .pl-wave-wrap {
+    position: relative;
+    height: 104px;
+    margin: 8px 0 18px 0;
+    overflow: visible;
+  }
+  #pl-wave-canvas {
+    position: absolute;
+    left: 0; top: 0;
+    width: 1180px; height: 104px; /* Extends 340px beyond the 900px card for peak overflow! */
+    pointer-events: none;
+  }
+  .pl-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    font-size: 31px; font-weight: 700;
+  }
+  .pl-foot-expr { color: #8cb4ff; }
+  .pl-foot-val { color: #ff4769; font-weight: 900; }
+
+  /* 6. Classic PERFORMANCE | RECORDING Timer Card (Screenshots 1 & 2 — backwards compatible!) */
+  #perf-card {
+    margin: 18px 20px 10px 86px; width: 900px;
+    background: linear-gradient(180deg, #161824 0%, #0e1018 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.20);
+    border-top: 4px solid var(--accent, #ff2e55);
+    border-radius: 8px;
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.90), 0 0 60px rgba(255, 46, 85, 0.26);
+    overflow: hidden; display: none;
+  }
+  .perf-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; background: rgba(255, 255, 255, 0.035); border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 24px; letter-spacing: 2.2px; color: #d0d7de; font-weight: 800; }
+  .perf-title-left { display: flex; align-items: center; gap: 14px; }
+  .rec-dot { width: 15px; height: 15px; border-radius: 50%; background: #ff2e55; box-shadow: 0 0 18px #ff2e55; }
+  .rec-badge { font-size: 22px; color: #ff708d; font-weight: 800; letter-spacing: 1.6px; }
+  .perf-body { padding: 24px 30px 26px; }
+  .perf-sub { display: flex; align-items: center; justify-content: space-between; font-size: 28px; margin-bottom: 14px; }
+  .perf-fn { color: #ffffff; font-weight: 700; }
+  .perf-status { color: #ff6b81; font-size: 25px; font-weight: 700; }
+  .perf-timer { font-size: 86px; font-weight: 900; letter-spacing: 2px; line-height: 1.04; margin-bottom: 18px; color: #ffffff; font-variant-numeric: tabular-nums; }
+  .perf-timer .ms { color: #ff3b5c; text-shadow: 0 0 28px rgba(255, 59, 92, 0.8); }
+  .perf-timer .unit { font-size: 36px; color: #8b949e; margin-left: 10px; font-weight: 700; }
+  #viz-canvas { display: block; width: 840px; height: 118px; border-radius: 8px; background: rgba(0, 0, 0, 0.34); }
+  .viz-ticks { display: flex; justify-content: space-between; font-size: 21px; color: #7d8590; margin-top: 8px; padding: 0 6px; }
+  .perf-section { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.09); display: none; }
+  .perf-sec-head { display: flex; justify-content: space-between; font-size: 21px; letter-spacing: 2px; color: #8b949e; margin-bottom: 14px; font-weight: 800; }
+  .watch-row { font-size: 26px; display: flex; gap: 12px; margin-bottom: 8px; }
+  .watch-key { color: #8af0df; }
+  .watch-val { color: #ffd166; font-weight: 800; }
+  .watch-type { color: #6e7681; font-size: 22px; }
+  .tests-grid { display: flex; gap: 14px; }
+  .test-pill { flex: 1; text-align: center; padding: 12px 10px; border-radius: 11px; font-size: 24px; font-weight: 800; background: rgba(255, 255, 255, 0.05); color: #6e7681; border: 1.5px solid rgba(255, 255, 255, 0.09); }
+  .test-pill.passed { background: rgba(46, 204, 113, 0.18); color: #5ef2a5; border-color: rgba(94, 242, 165, 0.55); box-shadow: 0 0 24px rgba(94, 242, 165, 0.25); }
+
+  /* ================================================================
+     IN-IDE TERMINAL DRAWER (Screenshots 3, 7, 8!)
+     ================================================================ */
+  #terminal-drawer {
+    width: 1140px;
+    height: 0px;
+    background: linear-gradient(180deg, #0d0f18 0%, #090a10 100%);
+    border-top: 2px solid rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .term-tabs {
+    height: 74px; display: flex; align-items: center; gap: 44px;
+    padding: 0 38px; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 24px; letter-spacing: 1.8px; color: #7d8590; font-weight: 800;
+  }
+  .term-tab { display: flex; align-items: center; gap: 10px; height: 100%; }
+  .term-tab.active { color: #ffffff; position: relative; }
+  .term-tab.active::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+    background: var(--accent, #ff2e55);
+    box-shadow: 0 0 14px var(--accent-glow, rgba(255, 46, 85, 0.85));
+  }
+  .prob-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.10); color: #9aa5b1;
+    font-size: 20px; font-weight: 900; padding: 0 8px;
+  }
+  .prob-badge.has-err {
+    background: rgba(255, 46, 85, 0.30);
+    color: #ff6482;
+    border: 1.5px solid rgba(255, 46, 85, 0.65);
+    box-shadow: 0 0 18px rgba(255, 46, 85, 0.55);
+  }
+  .term-body { padding: 28px 42px; font-size: 36px; line-height: 1.5; }
+  .term-cmd { color: #d0d7de; margin-bottom: 22px; font-weight: 600; }
+  .term-prompt { color: #9aa5b1; font-weight: 900; margin-right: 16px; }
+  .term-err-title {
+    font-size: 46px; font-weight: 900; color: #ff4769;
+    text-shadow: 0 0 24px rgba(255, 71, 105, 0.55);
+    margin-bottom: 6px;
+  }
+  .term-warn-title {
+    font-size: 46px; font-weight: 900; color: #ffd166;
+    text-shadow: 0 0 24px rgba(255, 209, 102, 0.50);
+    margin-bottom: 6px;
+  }
+  .term-err-msg {
+    font-size: 46px; font-weight: 800; color: #ffffff;
+    text-shadow: 0 0 24px rgba(255, 255, 255, 0.28);
+    margin-bottom: 24px;
+  }
+  .term-out { font-weight: 700; }
+  .term-sig {
+    margin-top: 20px; font-size: 56px; font-weight: 900; color: #ffffff;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.35);
+  }
+  #term-wave-canvas {
+    display: block; width: 880px; height: 112px; margin-top: 6px;
+  }
+  .term-divider {
+    border: none; border-top: 2px dashed rgba(255, 255, 255, 0.18);
+    margin: 26px 0 24px 0; width: 880px;
+  }
+  .term-loop-cmd {
+    font-size: 38px; font-weight: 700; color: #98c7ff;
+    display: flex; align-items: center; gap: 14px; margin-bottom: 10px;
+  }
+  .term-loop-sub {
+    font-size: 34px; font-weight: 600; color: #5ef2a5;
+    text-shadow: 0 0 20px rgba(94, 242, 165, 0.40);
+  }
+
+  #mouse-pointer { position: absolute; left: 580px; top: 1320px; width: 34px; height: 34px; pointer-events: none; z-index: 80; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.75)); }
+  #impact-flash { position: absolute; inset: 0; pointer-events: none; z-index: 90; background: radial-gradient(circle at 50% 48%, rgba(255, 65, 85, 0.18), transparent 65%); opacity: 0; }
+  #crt-overlay {
+    position: absolute; inset: 0; pointer-events: none; z-index: 100;
+    background:
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 4px),
+      radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.78) 100%);
+  }
+
+  /* CRT Power-Off White Flash Line & Center Dot */
+  #crt-shutdown-beam {
+    position: fixed;
+    left: 0; right: 0; top: 50%;
+    height: 10px;
+    margin-top: -5px;
+    background: #ffffff;
+    box-shadow: 0 0 40px #ffffff, 0 0 90px #7cc4ff, 0 0 140px #ff2e55;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 200;
+    transform-origin: 50% 50%;
+  }
+</style>
+</head>
+<body>
+  <div id="crt-screen">
+    <div id="ambient-glow"></div>
+    <div id="stage">
+      <div id="camera-rig">
+        <div id="editor-surface">
+          <!-- TABS BAR -->
+          <div class="tabs-bar">
+            <div class="tabs-left">
+              <div class="tab active">
+                <span class="js-badge">JS</span>
+                <span id="tab-active-name">mask.js</span>
+                <span class="tab-dot"></span>
+              </div>
+              <div class="tab brand-tab" id="inactive-tab">
+                <svg class="brand-emblem-svg" viewBox="0 0 340 240" fill="none">
+                  <path d="M88 26 C60 26 52 40 52 64 L52 88 C52 106 42 116 24 120 C42 124 52 134 52 152 L52 176 C52 200 60 214 88 214" stroke="#00D9FF" stroke-width="24" stroke-linecap="round"/>
+                  <path d="M252 26 C280 26 288 40 288 64 L288 88 C288 106 298 116 316 120 C298 124 288 134 288 152 L288 176 C288 200 280 214 252 214" stroke="#00D9FF" stroke-width="24" stroke-linecap="round"/>
+                  <rect x="104" y="88" width="20" height="64" rx="10" fill="#FF7A00"/>
+                  <rect x="132" y="54" width="20" height="132" rx="10" fill="#FF9F1C"/>
+                  <rect x="160" y="28" width="20" height="184" rx="10" fill="#FFD166"/>
+                  <rect x="188" y="64" width="20" height="112" rx="10" fill="#FF9F1C"/>
+                  <rect x="216" y="96" width="20" height="48" rx="10" fill="#FF7A00"/>
+                </svg>
+                <span id="tab-brand-label"></span>
+              </div>
+            </div>
+            <div class="tabs-actions"><span>▷</span><span>◫</span><span>⋯</span></div>
+          </div>
+
+          <!-- BREADCRUMB -->
+          <div class="breadcrumb" id="breadcrumb"></div>
+
+          <!-- CODE VIEWPORT (All inline cards live HERE, inside the 3D IDE!) -->
+          <div id="code-viewport">
+            <div id="code-scroll">
+              <div id="code-lines"></div>
+              <div id="inline-widgets"></div>
+
+              <!-- Classic Timer Performance Card (backwards compatible) -->
+              <div id="perf-card">
+                <div class="perf-header">
+                  <div class="perf-title-left"><span class="rec-dot" id="rec-dot"></span><span id="perf-title"></span></div>
+                  <span class="rec-badge" id="perf-badge"></span>
+                </div>
+                <div class="perf-body">
+                  <div class="perf-sub"><span class="perf-fn" id="perf-fn"></span><span class="perf-status" id="perf-status"></span></div>
+                  <div class="perf-timer" id="perf-timer">00:00<span class="ms">.00</span><span class="unit">s</span></div>
+                  <canvas id="viz-canvas" width="840" height="118"></canvas>
+                  <div class="viz-ticks" id="viz-ticks"></div>
+                  <div class="perf-section" id="perf-watch"><div class="perf-sec-head"><span>WATCH</span></div><div id="watch-list"></div></div>
+                  <div class="perf-section" id="perf-tests"><div class="perf-sec-head"><span>TESTS</span><span id="tests-counter"></span></div><div class="tests-grid" id="tests-grid"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- IN-IDE TERMINAL DRAWER (Screenshots 3, 7, 8) -->
+          <div id="terminal-drawer">
+            <div class="term-tabs">
+              <div class="term-tab active">TERMINAL</div>
+              <div class="term-tab">OUTPUT</div>
+              <div class="term-tab">PROBLEMS <span class="prob-badge" id="prob-count">0</span></div>
+            </div>
+            <div class="term-body" id="term-body"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg id="mouse-pointer" viewBox="0 0 28 28" fill="none">
+      <path d="M5 3L21 15.5L13.8 16.5L17.2 23.8L14.1 25.2L10.7 17.9L5 22.8V3Z" fill="#FFFFFF" stroke="#09090B" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>
+    <div id="impact-flash"></div>
+    <div id="crt-overlay"></div>
+  </div>
+  <div id="crt-shutdown-beam"></div>
+
+<script>
+const SPEC = __SPEC_JSON__;
+const AUDIO = __AUDIO_JSON__;
+
+document.documentElement.style.setProperty("--accent", SPEC.theme.accent);
+document.documentElement.style.setProperty("--accent-glow", SPEC.theme.accent_glow);
+document.getElementById("tab-active-name").textContent = SPEC.editor.active_tab;
+
+// Format brand tab like "SoundCode.dev" -> white "Sound" + cyan "Code" + orange pill ".dev"
+(function setupBrandTab() {
+  const raw = SPEC.editor.inactive_tab || "SoundCode.dev";
+  const el = document.getElementById("tab-brand-label");
+  if (raw.toLowerCase() === "soundcode.dev") {
+    el.innerHTML = `<span class="brand-name-sound">Sound</span><span class="brand-name-code">Code</span><span class="brand-name-ext">.dev</span>`;
+  } else {
+    const dot = raw.indexOf(".");
+    if (dot > 0) {
+      el.innerHTML = `<span class="brand-name-sound">${esc(raw.slice(0, dot))}</span><span class="brand-name-ext">${esc(raw.slice(dot))}</span>`;
+    } else {
+      el.innerHTML = `<span class="brand-name-sound">${esc(raw)}</span>`;
+    }
+  }
+})();
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderBreadcrumb(parts) {
+  const bc = document.getElementById("breadcrumb");
+  bc.innerHTML = parts.map((part, idx) => {
+    let html = part;
+    if (part.startsWith("JS ")) html = `<span class="bc-js">JS</span>${part.slice(3)}`;
+    else if (part.startsWith("() ")) html = `<span class="bc-fn">⬡</span> ${part.slice(3)}`;
+    return (idx > 0 ? `<span class="sep">›</span>` : "") + `<span>${html}</span>`;
+  }).join("");
+}
+renderBreadcrumb(SPEC.editor.breadcrumb);
+
+const perf = SPEC.performance_widget || null;
+if (perf) {
+  document.getElementById("perf-title").textContent = perf.title;
+  document.getElementById("perf-badge").textContent = perf.badge;
+  document.getElementById("perf-fn").textContent = perf.fn_label;
+  document.getElementById("perf-status").textContent = perf.status_label;
+  document.getElementById("viz-ticks").innerHTML = perf.ticks.map(v => `<span>${v}</span>`).join("");
+}
+
+function highlightJS(code, opts = {}) {
+  let mainPart = code, cmtPart = "";
+  const cmtIdx = code.indexOf("//");
+  if (cmtIdx !== -1) { mainPart = code.slice(0, cmtIdx); cmtPart = code.slice(cmtIdx); }
+  const tokenRe = /("[^"]*"|'[^']*'|\b(?:async|function|await|yield|return|const|let|var|new|throw)\b|\b(?:true|false|null|undefined)\b|[A-Za-z_$][A-Za-z0-9_$]*(?=\s*\()|[A-Za-z_$][A-Za-z0-9_$]*|[{}()[\].,;:=])/g;
+  let out = "", last = 0, m;
+  while ((m = tokenRe.exec(mainPart)) !== null) {
+    if (m.index > last) out += esc(mainPart.slice(last, m.index));
+    const tok = m[0];
+    let cls = "tok-plain";
+    if (tok.startsWith('"') || tok.startsWith("'")) cls = "tok-str";
+    else if (/^(async|function|await|yield|return|const|let|var|new|throw)$/.test(tok)) cls = "tok-kw";
+    else if (/^(true|false|null|undefined)$/.test(tok)) cls = "tok-bool";
+    else if (/[A-Za-z_$]/.test(tok[0])) {
+      const nextChar = mainPart[m.index + tok.length] || "";
+      cls = nextChar === "(" ? "tok-fn" : "tok-prop";
+    } else if (/^[{}]$/.test(tok)) cls = "tok-brace";
+    else cls = "tok-punct";
+
+    let inner = `<span class="${cls}">${esc(tok)}</span>`;
+    if (opts.hlWord && tok === opts.hlWord) inner = `<span class="word-hl ${opts.hlCls || ''}">${inner}</span>`;
+    out += inner;
+    last = m.index + tok.length;
+  }
+  if (last < mainPart.length) out += esc(mainPart.slice(last));
+  if (cmtPart) {
+    const isHeader = cmtPart.startsWith("// AUDIOSLAVE") || cmtPart.startsWith("// MEMORY") || cmtPart.startsWith("// LINKIN");
+    out += `<span class="${isHeader ? 'tok-cmt' : 'tok-cmt-bright'}">${esc(cmtPart)}</span>`;
+  }
+  return out;
+}
+
+function easeOutCubic(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
+function lerp(a, b, k) { return a + (b - a) * k; }
+
+// Draw center-aligned symmetric audio waveform bars (for PERFORMANCE|LIVE card, including peak right-overflow!)
+function drawPerfLiveWaveform(canvas, frameIdx, fillRatio, colorHex, glowHex, overflowBoost) {
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const cardInnerW = 840; // Inside the 900px card (30px padding each side)
+  const barW = 7;
+  const gap = 5;
+  const step = barW + gap;
+  const cardBars = Math.floor(cardInnerW / step);
+  const maxBars = Math.floor(w / step);
+  const activeBars = Math.min(maxBars, Math.max(1, Math.round(fillRatio * cardBars)));
+
+  const bands = (AUDIO.bands && AUDIO.bands[frameIdx]) || [];
+  const rms = AUDIO.rms[frameIdx] || 0.5;
+  const vocal = (AUDIO.vocal && AUDIO.vocal[frameIdx]) || rms;
+  const bass = AUDIO.bass[frameIdx] || 0.5;
+
+  for (let i = 0; i < maxBars; i++) {
+    const x = i * step;
+    if (i < activeBars) {
+      // Combine real spectral bands + temporal traveling envelope so bars look like a living waveform!
+      const histF = Math.max(0, frameIdx - Math.floor((activeBars - i) * 0.45));
+      const hRms = AUDIO.rms[histF] || rms;
+      const hVoc = (AUDIO.vocal && AUDIO.vocal[histF]) || vocal;
+      const bandVal = bands.length ? bands[(i * 3 + Math.floor(frameIdx * 0.35)) % bands.length] : hRms;
+      const waveEnv = 0.72 + 0.28 * Math.sin(i * 0.28 - frameIdx * 0.22);
+      const isOverflowBar = i >= cardBars - 2;
+      const extraPop = isOverflowBar ? (1.18 + 0.28 * bass) * overflowBoost : 1.0;
+
+      const amp = Math.min(1.0, Math.max(0.18, (0.38 * hRms + 0.34 * hVoc + 0.28 * bandVal) * waveEnv * extraPop));
+      const bh = Math.max(14, amp * (h - 8));
+      const y = (h - bh) / 2;
+
+      ctx.fillStyle = colorHex;
+      if (isOverflowBar) {
+        ctx.shadowColor = glowHex;
+        ctx.shadowBlur = 16;
+      } else {
+        ctx.shadowColor = glowHex;
+        ctx.shadowBlur = 6;
+      }
+      ctx.beginPath();
+      ctx.roundRect(x, y, barW, bh, 2.5);
+      ctx.fill();
+    } else if (i < cardBars) {
+      // Inactive subtle ticks inside the card only (never outside card!)
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.11)";
+      ctx.beginPath();
+      ctx.roundRect(x, h / 2 - 5, barW, 10, 2);
+      ctx.fill();
+    }
+  }
+  ctx.shadowBlur = 0;
+}
+
+// Draw live symmetric pink/red audio waveform inside the TERMINAL drawer (Screenshot 7!)
+function drawTerminalWaveform(canvas, frameIdx, colorHex, glowHex) {
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const barW = 7;
+  const gap = 5;
+  const step = barW + gap;
+  const nBars = Math.floor(w / step);
+  const bands = (AUDIO.bands && AUDIO.bands[frameIdx]) || [];
+  const rms = AUDIO.rms[frameIdx] || 0.5;
+  const vocal = (AUDIO.vocal && AUDIO.vocal[frameIdx]) || rms;
+
+  for (let i = 0; i < nBars; i++) {
+    const x = i * step;
+    const bandVal = bands.length ? bands[(i * 2 + frameIdx) % bands.length] : rms;
+    const env = 0.60 + 0.40 * Math.abs(Math.sin(i * 0.42 + frameIdx * 0.28));
+    const edgeTaper = Math.min(1, Math.min(i + 2, nBars - i + 1) / 6);
+    const amp = Math.min(1.0, Math.max(0.16, (0.35 * rms + 0.40 * vocal + 0.25 * bandVal) * env * edgeTaper * 1.18));
+    const bh = Math.max(14, amp * (h - 10));
+    const y = (h - bh) / 2;
+
+    ctx.fillStyle = colorHex;
+    ctx.shadowColor = glowHex;
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.roundRect(x, y, barW, bh, 2.5);
+    ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+}
+
+// Classic timer visualizer (backwards compatible)
+const VIZ_BARS = 56;
+const vizCanvas = document.getElementById("viz-canvas");
+const vctx = vizCanvas.getContext("2d");
+
+function drawVisualizer(t, frameIdx) {
+  if (!perf) return;
+  const w = vizCanvas.width, h = vizCanvas.height;
+  vctx.clearRect(0, 0, w, h);
+  const elapsed = Math.max(0, t - perf.start_at);
+  const progress = Math.min(1, elapsed / perf.max_timer);
+  const filledBars = Math.floor(progress * VIZ_BARS);
+  const startFrame = Math.floor(perf.start_at * AUDIO.fps);
+  const totalPerfFrames = Math.max(1, Math.floor(perf.max_timer * AUDIO.fps));
+  const barW = 10, gap = (w - 28 - VIZ_BARS * barW) / (VIZ_BARS - 1);
+  for (let i = 0; i < VIZ_BARS; i++) {
+    const x = 14 + i * (barW + gap);
+    if (i <= filledBars) {
+      const sampleF = Math.min(AUDIO.n_frames - 1, startFrame + Math.floor((i / VIZ_BARS) * totalPerfFrames));
+      const rms = AUDIO.rms[sampleF] || 0.5;
+      const bandMid = (AUDIO.bands[sampleF] && AUDIO.bands[sampleF][10 + (i % 12)]) || rms;
+      const livePulse = i === filledBars ? (0.85 + 0.35 * (AUDIO.bass[frameIdx] || 0.5)) : 1.0;
+      const amp = Math.min(1.0, Math.max(0.24, (0.42 * rms + 0.58 * bandMid) * livePulse));
+      const bh = Math.max(16, amp * (h - 20));
+      const y = (h - bh) / 2;
+      const p = i / VIZ_BARS;
+      let r, g, b;
+      if (p < 0.35) { const u = p / 0.35; r = 255; g = Math.round(200 - 90 * u); b = Math.round(45 + 15 * u); }
+      else if (p < 0.72) { const u = (p - 0.35) / 0.37; r = 255; g = Math.round(110 - 66 * u); b = Math.round(60 + 48 * u); }
+      else { const u = (p - 0.72) / 0.28; r = Math.round(255 - 15 * u); g = Math.round(44 - 12 * u); b = Math.round(108 + 102 * u); }
+      vctx.fillStyle = `rgb(${r},${g},${b})`;
+      vctx.beginPath(); vctx.roundRect(x, y, barW, bh, 3); vctx.fill();
+    } else {
+      vctx.fillStyle = "rgba(255,255,255,0.07)";
+      vctx.beginPath(); vctx.roundRect(x, h / 2 - 4, barW, 8, 2); vctx.fill();
+    }
+  }
+}
+
+const cam = { panX: 70, panY: 115, zoom: 1.08, rotZ: -2.0, rotY: 5.0, rotX: 3.0, scrollY: 0, vpHeight: 1220 };
+
+window.renderFrame = function(frameIdx) {
+  const t = frameIdx / AUDIO.fps;
+  const idx = Math.min(frameIdx, AUDIO.n_frames - 1);
+  const rms = AUDIO.rms[idx] || 0;
+  const bass = AUDIO.bass[idx] || 0;
+  const vocal = (AUDIO.vocal && AUDIO.vocal[idx]) || rms;
+  const dbVal = (AUDIO.db && AUDIO.db[idx]) !== undefined ? AUDIO.db[idx] : -6.0;
+  const impact = (AUDIO.impact && AUDIO.impact[idx]) || 0;
+
+  const perfActive = perf && t >= perf.start_at && t <= perf.end_at;
+  const term = SPEC.terminal || null;
+  const termActive = term && t >= term.start_at;
+
+  // Dynamic breadcrumb
+  let curBc = SPEC.editor.breadcrumb;
+  if (SPEC.breadcrumb_changes) {
+    for (const bcCh of SPEC.breadcrumb_changes) if (t >= bcCh.at) curBc = bcCh.parts;
+  }
+  renderBreadcrumb(curBc);
+
+  // Active inline widgets check
+  const peek = SPEC.peek_definition || null;
+  const peekActive = peek && t >= peek.start_at && t <= peek.end_at;
+
+  let activeWatch = null;
+  if (SPEC.watch_panels) {
+    for (const wp of SPEC.watch_panels) {
+      if (t >= wp.start_at && t <= wp.end_at) { activeWatch = wp; break; }
+    }
+  }
+
+  // Active Inline PERFORMANCE | LIVE card (Screenshots 4, 5, 6!)
+  let activePerfLive = null;
+  if (SPEC.perf_live_panels) {
+    for (const pl of SPEC.perf_live_panels) {
+      if (t >= pl.start_at && t <= pl.end_at) { activePerfLive = pl; break; }
+    }
+  }
+  let plStage = null;
+  if (activePerfLive && activePerfLive.stages) {
+    for (const st of activePerfLive.stages) {
+      if (t >= st.at) plStage = st;
+    }
+    if (!plStage) plStage = activePerfLive.stages[0];
+  }
+  if (plStage) {
+    document.documentElement.style.setProperty("--perf-accent", plStage.color || "#ffd166");
+  } else {
+    document.documentElement.style.setProperty("--perf-accent", SPEC.theme.accent);
+  }
+
+  // Active Inline Loading/Compiling card (inside IDE!)
+  const activeLoad = (SPEC.inline_loading || []).find(lb => t >= lb.start_at && t <= lb.end_at) || null;
+
+  // Active Inline Warning/Error/Alert diagnostic card (inside IDE!)
+  const activeDiag = (SPEC.inline_diagnostics || []).find(dg => t >= dg.start_at && t <= dg.end_at) || null;
+
+  const jump = SPEC.function_jump || null;
+  const inSecondFn = jump && t >= jump.at;
+
+  const rows = [];
+  let cursorPlaced = false;
+  let lastLineNo = 2;
+  let cursorCharCol = 2;
+  let activeRowIndex = 2;
+  let activeVerseIdx = 0;
+
+  if (!inSecondFn) {
+    rows.push({ no: 1, html: highlightJS(SPEC.editor.header_comment), cls: "" });
+    rows.push({ no: 2, html: highlightJS(SPEC.editor.func_decl), cls: "" });
+  } else {
+    for (const ctxLn of jump.context_before || []) {
+      rows.push({ no: ctxLn.no, html: ctxLn.indent + highlightJS(ctxLn.code), cls: "" });
+    }
+    rows.push({ no: jump.func_line_no, html: highlightJS(jump.func_decl), cls: "" });
+    lastLineNo = jump.func_line_no;
+  }
+
+  const activeLines = inSecondFn ? (jump.lines || []) : SPEC.lines;
+
+  activeLines.forEach((ln, li) => {
+    if (t < ln.t_start) return;
+    if (ln.clear_at && t >= ln.clear_at) return;
+    activeVerseIdx = li;
+
+    while (lastLineNo + 1 < ln.line_no) {
+      lastLineNo++;
+      rows.push({ no: lastLineNo, html: "", cls: "" });
+    }
+    lastLineNo = ln.line_no;
+
+    const frac = Math.max(0, Math.min(1, (t - ln.t_start) / Math.max(0.05, ln.t_end - ln.t_start)));
+    const chars = Math.floor(frac * ln.code.length);
+    const typed = ln.code.slice(0, chars);
+    const isTyping = t >= ln.t_start && t <= (ln.cursor_end || (ln.t_end + 0.35));
+
+    let hlWord = null, hlCls = "";
+    if (ln.is_perf_line && chars >= ln.code.length) { hlWord = ln.perf_word; hlCls = (perf && t > perf.end_at) ? "done" : ""; }
+    if (ln.f12_at && t >= ln.f12_at && chars >= ln.code.length) { hlWord = ln.f12_word; hlCls = "f12"; }
+    if (activePerfLive && activePerfLive.hl_line_no === ln.line_no && chars >= ln.code.length) {
+      hlWord = activePerfLive.hl_word;
+      hlCls = (plStage && plStage.hl_cls) || "";
+    }
+    if (ln.hl_word && chars >= ln.code.length) {
+      hlWord = ln.hl_word;
+      hlCls = ln.hl_cls || "";
+    }
+
+    let rowCls = "", arrow = false;
+    if (ln.is_perf_line && perfActive) { rowCls = "perf-active-row"; arrow = true; }
+    else if (activePerfLive && activePerfLive.anchor_line_no === ln.line_no) { rowCls = "perf-active-row"; arrow = true; }
+    else if (termActive && term.anchor_line_no === ln.line_no) { rowCls = "perf-active-row"; arrow = true; }
+    else if (peekActive && peek.anchor_line_no === ln.line_no) { rowCls = "peek-active-row"; arrow = true; }
+    else if (activeDiag && activeDiag.anchor_line_no === ln.line_no) {
+      rowCls = activeDiag.level === "error" ? "err-active-row" : "warn-active-row";
+      arrow = true;
+    }
+    else if (isTyping) { rowCls = "active-row"; }
+
+    const indent = ln.indent !== undefined ? ln.indent : "  ";
+    let codeHtml = highlightJS(typed, { hlWord, hlCls });
+
+    // Apply squiggly for TS error or inline diagnostic
+    if (ln.ts_error && t >= ln.ts_error.squiggly_at && chars >= ln.code.length) {
+      const idxEq = typed.indexOf("=");
+      if (idxEq > 0) {
+        const lhs = typed.slice(0, idxEq).trim();
+        const rhs = typed.slice(idxEq);
+        codeHtml = `<span class="word-squiggly">${highlightJS(lhs)}</span> ${highlightJS(rhs)}`;
+      }
+    } else if (activeDiag && activeDiag.anchor_line_no === ln.line_no && activeDiag.squiggly && chars >= ln.code.length) {
+      const sCls = activeDiag.level === "error" ? "word-squiggly" : "word-squiggly-warn";
+      codeHtml = `<span class="${sCls}">${codeHtml}</span>`;
+    }
+
+    let prefixHtml = ln.indent_guide ? `  <span class="indent-guide"></span>` : indent;
+    let html = prefixHtml + codeHtml;
+
+    const showCursor = (isTyping && !perfActive && !peekActive) || (termActive && term.anchor_line_no === ln.line_no);
+    if (showCursor) {
+      const curCol = ln.user_color || SPEC.theme.accent;
+      const curGlow = ln.user_glow || SPEC.theme.accent_glow;
+      const badgeHtml = (ln.user && !termActive) ? `<span class="user-badge">${esc(ln.user)}</span>` : "";
+      html += `<span class="cursor-wrap" style="--cur-color:${curCol};--cur-glow:${curGlow}">${badgeHtml}<span class="cursor"></span></span>`;
+      cursorPlaced = true;
+      cursorCharCol = chars + indent.length;
+      activeRowIndex = rows.length;
+    }
+
+    let extra = "";
+    if (ln.leave_toast && t >= ln.leave_toast.at && t <= ln.leave_toast.end_at) {
+      extra += `<div class="session-toast"><span class="session-dot" style="background:${ln.leave_toast.color};box-shadow:0 0 12px ${ln.leave_toast.color}"></span><span>${esc(ln.leave_toast.text)}</span></div>`;
+    }
+    if (ln.autocomplete && t >= ln.autocomplete.trigger_at && t <= ln.autocomplete.end_at) {
+      const opts = ln.autocomplete.options;
+      extra += `<div class="ac-box"><div class="ac-item sel"><span class="ac-left"><span class="ac-icon"></span>${esc(opts[0])}</span><span class="ac-tab">Tab</span></div><div class="ac-item"><span class="ac-left"><span class="ac-icon" style="border-color:#6e7681"></span>${esc(opts[1])}</span></div></div>`;
+    }
+    if (ln.tooltip && t >= ln.tooltip.start_at && t <= ln.tooltip.end_at) {
+      extra += `<div class="tooltip-box"><span class="tooltip-key">${esc(ln.tooltip.key)}</span><span class="tooltip-val" style="color:${ln.tooltip.val_color}">${esc(ln.tooltip.val)}</span></div>`;
+    }
+    if (ln.f12_at && t >= ln.f12_at && t <= (ln.f12_end || ln.f12_at + 1.5)) {
+      extra += `<div class="tooltip-box" style="min-width:420px"><span class="tooltip-key">Go to Definition</span><span class="kbd-pill">F12</span></div>`;
+    }
+    if (ln.ts_error && t >= ln.ts_error.popup_at && t <= ln.ts_error.end_at) {
+      extra += `<div class="ts-error-box"><div class="ts-err-msg">${esc(ln.ts_error.message)}</div><div class="ts-err-foot"><span class="ts-err-code">${esc(ln.ts_error.code)}</span><span class="ts-err-action">View Problem  F8</span></div></div>`;
+    }
+    rows.push({ no: ln.line_no, html, cls: rowCls, arrow, extra });
+  });
+
+  // Session join intro cursor
+  const sj = SPEC.session_join;
+  if (!inSecondFn && !cursorPlaced && t < SPEC.lines[0].t_start) {
+    const showJoin = sj && t >= sj.at && t <= sj.end_at;
+    const badgeHtml = showJoin ? `<span class="user-badge">${esc(sj.user)}</span>` : "";
+    const toastHtml = showJoin ? `<div class="session-toast"><span class="session-dot" style="background:${sj.color};box-shadow:0 0 14px ${sj.color}"></span><span>${esc(sj.text)}</span></div>` : "";
+    rows.push({
+      no: 3,
+      html: `  <span class="cursor-wrap" style="--cur-color:${(sj && sj.color) || SPEC.theme.accent};--cur-glow:${SPEC.theme.accent_glow}">${badgeHtml}<span class="cursor"></span></span>`,
+      cls: "active-row", extra: toastHtml,
+    });
+    lastLineNo = 3; cursorCharCol = 3; activeRowIndex = 2;
+  }
+
+  // Empty pause cursor after deleting rejected attempt in function_jump
+  if (inSecondFn && !cursorPlaced && jump.empty_cursor_at && t >= jump.empty_cursor_at && t < jump.replace_start_at) {
+    rows.push({
+      no: jump.func_line_no + 1,
+      html: `  <span class="cursor-wrap" style="--cur-color:${SPEC.theme.accent};--cur-glow:${SPEC.theme.accent_glow}"><span class="cursor"></span></span>`,
+      cls: "active-row",
+    });
+    lastLineNo = jump.func_line_no + 1; activeRowIndex = rows.length - 1;
+  }
+
+  if (!termActive) {
+    rows.push({ no: lastLineNo + 1, html: `<span class="tok-brace">}</span>`, cls: "" });
+  }
+
+  document.getElementById("code-lines").innerHTML = rows.map(r =>
+    `<div class="code-row ${r.cls || ''}"><div class="gutter">${r.arrow ? '<span class="gutter-arrow">›</span>' : ''}${r.no}</div><div class="code-text">${r.html}${r.extra || ''}</div></div>`
+  ).join("");
+
+  // ================================================================
+  // ALL INLINE WIDGETS RENDERED INSIDE #code-scroll (100% IN-IDE!)
+  // ================================================================
+  let widgetHtml = "";
+  let needPerfLiveDraw = null;
+
+  // A. Inline COMPILING / LOADING Card
+  if (activeLoad) {
+    const lf = easeOutCubic((t - activeLoad.start_at) / 0.20);
+    const pct = Math.min(100, Math.round(easeOutCubic((t - activeLoad.start_at) / Math.max(0.1, activeLoad.fill_end - activeLoad.start_at)) * 100));
+    const subText = pct >= 100 ? (activeLoad.done_label || activeLoad.label) : activeLoad.label;
+    widgetHtml += `
+      <div class="inline-load-card" style="opacity:${lf.toFixed(3)};transform:translateY(${((1-lf)*18).toFixed(1)}px)">
+        <div class="il-head">
+          <div class="il-head-left"><span class="il-dot"></span><span>${esc(activeLoad.title || "BUILD · COMPILING")}</span></div>
+          <span style="color:#38bdf8">${pct >= 100 ? "READY" : "RUNNING"}</span>
+        </div>
+        <div class="il-sub"><span>${esc(subText)}</span><span class="il-pct">${pct}%</span></div>
+        <div class="il-track"><div class="il-fill" style="width:${pct}%"></div></div>
+      </div>`;
+  }
+
+  // B. Inline WARNING / ERROR / ALERT Diagnostic Card
+  if (activeDiag) {
+    const df = easeOutCubic((t - activeDiag.start_at) / 0.20);
+    const isErr = activeDiag.level === "error";
+    const col = isErr ? "#ff4769" : "#facc15";
+    const badge = isErr ? "ERROR" : "WARNING";
+    widgetHtml += `
+      <div class="inline-diag-card ${activeDiag.level || 'warning'}" style="opacity:${df.toFixed(3)};transform:translateY(${((1-df)*18).toFixed(1)}px)">
+        <div class="diag-head">
+          <div class="diag-head-left">
+            <span class="diag-dot" style="background:${col};box-shadow:0 0 16px ${col}"></span>
+            <span style="color:${col}">${esc(activeDiag.title || badge)}</span>
+          </div>
+          <span style="color:${col}">${badge}</span>
+        </div>
+        <div class="diag-body">
+          <div class="diag-msg">${esc(activeDiag.message)}</div>
+          <div class="diag-foot">
+            <span style="color:${col};font-weight:800">${esc(activeDiag.code || "soundcode(W01)")}</span>
+            <span>${esc(activeDiag.detail || (dbVal.toFixed(1) + " dB LIVE"))}</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // C. Inline PERFORMANCE | LIVE Escalation Card (Screenshots 4, 5, 6 — WITH OVERFLOWING AUDIO BARS!)
+  if (activePerfLive && plStage) {
+    const plf = easeOutCubic((t - activePerfLive.start_at) / 0.20);
+    const stIdx = activePerfLive.stages.indexOf(plStage);
+    const nextSt = activePerfLive.stages[stIdx + 1];
+    const stEnd = nextSt ? nextSt.at : activePerfLive.end_at;
+    const stProg = Math.max(0, Math.min(1, (t - plStage.at) / Math.max(0.15, stEnd - plStage.at)));
+
+    // Interpolate numeric left value smoothly
+    let leftDisplay = plStage.left_val;
+    if (plStage.left_from !== undefined && plStage.left_to !== undefined) {
+      const v = Math.round(lerp(plStage.left_from, plStage.left_to, easeOutCubic(stProg)));
+      leftDisplay = v.toLocaleString("en-US") + (plStage.left_suffix || "%");
+    }
+    const rightDisplay = plStage.right_val || "100%";
+    const isInf = rightDisplay === "∞";
+    const fillRatio = lerp(plStage.fill_from ?? 0.55, plStage.fill_to ?? 0.95, stProg);
+    const col = plStage.color || "#ffd166";
+    const glow = plStage.glow || "rgba(255, 209, 102, 0.55)";
+    const footVal = plStage.foot_val || activePerfLive.foot_val || "false";
+    const footValCol = plStage.foot_val_color || "#ff4769";
+
+    widgetHtml += `
+      <div class="perf-live-card" style="--pl-color:${col};--pl-glow:${glow};opacity:${plf.toFixed(3)};transform:translateY(${((1-plf)*20).toFixed(1)}px)">
+        <div class="pl-head">
+          <div class="pl-head-left"><span class="pl-dot"></span><span>${esc(activePerfLive.title || "PERFORMANCE")}</span></div>
+          <span class="pl-badge">${esc(plStage.badge || "LIVE")}</span>
+        </div>
+        <div class="pl-body">
+          <div class="pl-metrics">
+            <div class="pl-col">
+              <span class="pl-label">${esc(activePerfLive.left_label || "Given")}</span>
+              <span class="pl-val-left">${esc(leftDisplay)}</span>
+            </div>
+            <div class="pl-col right">
+              <span class="pl-label">${esc(activePerfLive.right_label || "Required")}</span>
+              <span class="pl-val-right ${isInf ? 'inf' : ''}">${esc(rightDisplay)}</span>
+            </div>
+          </div>
+          <div class="pl-wave-wrap">
+            <canvas id="pl-wave-canvas" width="1180" height="104"></canvas>
+          </div>
+          <div class="pl-foot">
+            <span class="pl-foot-expr">${esc(activePerfLive.foot_expr || "")}</span>
+            <span class="pl-foot-val" style="color:${footValCol}">${esc(footVal)}</span>
+          </div>
+        </div>
+      </div>`;
+    needPerfLiveDraw = { fillRatio, col, glow, overflowBoost: plStage.overflow_boost || 1.0 };
+  }
+
+  // D. Inline Peek Definition (Screenshot 0)
+  if (peekActive) {
+    const pf = easeOutCubic((t - peek.start_at) / 0.22);
+    const pLines = peek.lines.map(pl => `<div class="peek-line"><span class="peek-no">${pl.no}</span><span>${highlightJS(pl.code)}</span></div>`).join("");
+    widgetHtml += `<div class="peek-card" style="opacity:${pf.toFixed(3)};transform:translateY(${((1-pf)*22).toFixed(1)}px)"><div class="peek-header"><div>Peek Definition <span class="peek-meta">${esc(peek.file)}  ${esc(peek.loc)}</span></div><span style="color:#8b949e">×</span></div><div class="peek-body">${pLines}</div></div>`;
+  }
+
+  // E. Inline Reactive WATCH Card (Screenshot 0)
+  let watchChangedFlash = 0;
+  if (activeWatch) {
+    const wf = easeOutCubic((t - activeWatch.start_at) / 0.22);
+    const itemsHtml = activeWatch.items.map(it => {
+      if (it.appear_at && t < it.appear_at) return "";
+      let val = it.val, col = it.color || "#ffd166", bg = "transparent";
+      if (it.mutate_at && t >= it.mutate_at) {
+        val = it.mutated_val; col = it.mutated_color || "#5ef2a5";
+        const dtMut = t - it.mutate_at;
+        if (dtMut < 0.8) { watchChangedFlash = Math.max(watchChangedFlash, 1.0 - dtMut / 0.8); bg = `rgba(94, 242, 165, ${(0.28 * (1 - dtMut / 0.8)).toFixed(2)})`; }
+        else bg = "rgba(94, 242, 165, 0.14)";
+      }
+      return `<div class="watch-expr"><div class="watch-expr-left"><span class="watch-chevron">›</span><span class="watch-name">${esc(it.expr)}</span></div><div class="watch-right"><span class="watch-eq">=</span><span class="watch-val-pill" style="color:${col};background:${bg}">${esc(val)}</span></div></div>`;
+    }).join("");
+    widgetHtml += `<div class="watch-card" style="opacity:${wf.toFixed(3)};transform:translateY(${((1-wf)*22).toFixed(1)}px)"><div class="watch-card-head"><span>⌄ WATCH</span><span>+   ⋯</span></div><div class="watch-card-body">${itemsHtml}</div></div>`;
+  }
+
+  document.getElementById("inline-widgets").innerHTML = widgetHtml;
+
+  // Paint the PERFORMANCE|LIVE canvas right after injecting HTML
+  if (needPerfLiveDraw) {
+    const plCanvas = document.getElementById("pl-wave-canvas");
+    drawPerfLiveWaveform(plCanvas, idx, needPerfLiveDraw.fillRatio, needPerfLiveDraw.col, needPerfLiveDraw.glow, needPerfLiveDraw.overflowBoost);
+  }
+
+  // Classic Performance Card (if used)
+  const perfCard = document.getElementById("perf-card");
+  if (perfActive) {
+    perfCard.style.display = "block";
+    const openFrac = easeOutCubic((t - perf.start_at) / 0.22);
+    perfCard.style.opacity = openFrac.toFixed(3);
+    const elapsed = Math.min(perf.max_timer, Math.max(0, t - perf.start_at));
+    const secs = Math.floor(elapsed), cs = Math.floor((elapsed - secs) * 100);
+    document.getElementById("perf-timer").innerHTML = `00:${String(secs).padStart(2, "0")}<span class="ms">.${String(cs).padStart(2, "0")}</span><span class="unit">s</span>`;
+    drawVisualizer(t, frameIdx);
+  } else {
+    perfCard.style.display = "none";
+  }
+
+  // ================================================================
+  // IN-IDE TERMINAL DRAWER (Screenshots 3, 7, 8 — Error + Live Waveform + Loop!)
+  // ================================================================
+  const drawer = document.getElementById("terminal-drawer");
+  const probEl = document.getElementById("prob-count");
+  let problemCount = 0;
+  if (activeDiag) problemCount += 1;
+  if (termActive && term.problems_count) problemCount = term.problems_count;
+  probEl.textContent = String(problemCount);
+  probEl.className = "prob-badge" + (problemCount > 0 ? " has-err" : "");
+
+  if (termActive) {
+    const fOpen = easeOutCubic((t - term.start_at) / 0.28);
+    const drawerH = Math.round(fOpen * 640);
+    drawer.style.height = `${drawerH}px`;
+
+    let tb = "";
+    const cmdText = term.command || "node mask.js";
+    const cmdProg = Math.min(1, (t - term.start_at) / 0.45);
+    const cmdShown = cmdText.slice(0, Math.max(1, Math.floor(cmdProg * cmdText.length)));
+    tb += `<div class="term-cmd"><span class="term-prompt">&gt;</span>${esc(cmdShown)}</div>`;
+
+    if (term.error_at && t >= term.error_at) {
+      const ef = easeOutCubic((t - term.error_at) / 0.18);
+      const titleCls = term.error_level === "warning" ? "term-warn-title" : "term-err-title";
+      tb += `<div style="opacity:${ef.toFixed(3)}">`;
+      tb += `<div class="${titleCls}">${esc(term.error_title || "Error")}</div>`;
+      tb += `<div class="term-err-msg">${esc(term.error_message || "")}</div>`;
+      tb += `</div>`;
+    }
+
+    // Show live audio waveform bars inside Terminal during vocal peak (Screenshot 7)
+    // Then swap cleanly to dashed divider + loop prompt (Screenshot 8)!
+    const showWave = term.wave_start_at && t >= term.wave_start_at && (!term.loop_at || t < term.loop_at);
+    if (showWave) {
+      tb += `<canvas id="term-wave-canvas" width="880" height="112"></canvas>`;
+    }
+
+    if (term.loop_at && t >= term.loop_at) {
+      const lf = easeOutCubic((t - term.loop_at) / 0.22);
+      const lCmd = term.loop_command || "repeatTheCycle();";
+      const lShown = lCmd.slice(0, Math.max(1, Math.floor(Math.min(1, (t - term.loop_at) / 0.45) * lCmd.length)));
+      tb += `<hr class="term-divider" style="opacity:${lf.toFixed(3)}" />`;
+      tb += `<div class="term-loop-cmd" style="opacity:${lf.toFixed(3)}"><span class="term-prompt">&gt;</span><span>${esc(lShown)}</span><span class="cursor" style="height:44px;width:18px;background:${SPEC.theme.accent};box-shadow:0 0 18px ${SPEC.theme.accent}"></span></div>`;
+      if (term.loop_sub_at && t >= term.loop_sub_at) {
+        tb += `<div class="term-loop-sub"><span class="term-prompt" style="color:#5ef2a5">&gt;</span>${esc(term.loop_sub || "starting loop...")}</div>`;
+      }
+    }
+
+    // Legacy lines support (Original Fire / Sustain style)
+    if (term.outputs) {
+      for (const out of term.outputs) {
+        if (t >= out.at) tb += `<div class="term-out" style="color:${out.color || '#8cb4ff'}">${esc(out.text)}</div>`;
+      }
+    }
+    if (term.signature && t >= term.signature.at) {
+      tb += `<div class="term-sig">${esc(term.signature.text)}</div>`;
+    }
+
+    document.getElementById("term-body").innerHTML = tb;
+    if (showWave) {
+      const twCanvas = document.getElementById("term-wave-canvas");
+      drawTerminalWaveform(twCanvas, idx, term.wave_color || "#ff4769", term.wave_glow || "rgba(255, 71, 105, 0.85)");
+    }
+  } else {
+    drawer.style.height = "0px";
+  }
+
+  // Smoothly resize #code-viewport when Terminal opens so Terminal docks right below code!
+  const targetVpH = termActive ? 410 : 1220;
+  cam.vpHeight = lerp(cam.vpHeight, targetVpH, 0.24);
+  document.getElementById("code-viewport").style.height = `${Math.round(cam.vpHeight)}px`;
+
+  // ================================================================
+  // DYNAMIC 3D CAMERA RIG (Zero Clipping + Punchy Handheld Motion)
+  // ================================================================
+  let targetScrollY = 0, targetPanX = 75, targetPanY = 100, targetZoom = 1.14;
+  let targetRotZ = -2.2, targetRotY = 5.2, targetRotX = 3.0;
+
+  if (t < 1.0) {
+    const f0 = easeOutCubic(t / 1.0);
+    targetZoom = 1.05 + 0.09 * f0; targetPanX = 92 - 12 * f0; targetPanY = 120;
+    targetRotZ = -2.2 + 0.6 * f0; targetRotY = 5.5 - 1.4 * f0;
+  } else if (termActive) {
+    // Frame the last 3 code lines + full TERMINAL drawer dead-center!
+    targetScrollY = Math.max(0, (rows.length - 4) * 82);
+    targetZoom = 0.96 + Math.sin(t * 0.9) * 0.02;
+    targetPanX = 48 + Math.sin(t * 0.6) * 10;
+    targetPanY = 48 + Math.cos(t * 0.55) * 8;
+    targetRotZ = -1.6 + Math.sin(t * 0.5) * 0.8;
+    targetRotY = 2.8 + Math.cos(t * 0.45) * 1.4;
+    targetRotX = 2.4;
+  } else if (activePerfLive) {
+    // Frame active > line + PERFORMANCE | LIVE card (+ overflowing right waveform!)
+    targetScrollY = Math.max(0, (rows.length - 5) * 82);
+    const isOverflow = plStage && (plStage.fill_to || 0) > 1.0;
+    targetZoom = isOverflow ? 0.94 : 0.98;
+    targetPanX = isOverflow ? 22 : 44;
+    targetPanY = -10 + Math.cos(t * 0.8) * 10;
+    targetRotZ = (isOverflow ? -2.6 : -1.8) + Math.sin(t * 0.8) * 1.0;
+    targetRotY = (isOverflow ? -4.2 : 3.2) + Math.cos(t * 0.6) * 1.6;
+    targetRotX = 2.6;
+  } else if (peekActive) {
+    targetScrollY = Math.max(0, (rows.length - 5) * 82);
+    targetZoom = 0.93 + 0.02 * Math.sin(t * 0.8);
+    targetPanX = 46 + Math.sin(t * 0.7) * 12;
+    targetPanY = -75 + Math.cos(t * 0.6) * 10;
+    targetRotZ = -2.2 + Math.sin(t * 0.5) * 1.0;
+    targetRotY = -3.4 + Math.cos(t * 0.45) * 2.0;
+  } else if (activeDiag || activeLoad) {
+    // Frame active line + inline diagnostic/loading card cleanly inside viewport
+    targetScrollY = Math.max(0, (rows.length - 5) * 82);
+    targetZoom = 0.98;
+    targetPanX = 48;
+    targetPanY = 12;
+    targetRotZ = -1.9 + Math.sin(t * 0.7) * 0.9;
+    targetRotY = 3.8 + Math.cos(t * 0.6) * 1.6;
+    targetRotX = 2.8;
+  } else if (inSecondFn) {
+    targetScrollY = 0;
+    targetZoom = activeWatch ? 0.96 : 1.08;
+    targetPanX = activeWatch ? 52 : (84 - Math.min(22, cursorCharCol) * 4.2);
+    targetPanY = activeWatch ? -45 : 55;
+    targetRotZ = activeWatch ? 1.8 : -2.3;
+    targetRotY = activeWatch ? -3.6 : 4.4;
+    targetRotX = 2.8;
+  } else {
+    targetScrollY = Math.max(0, (activeRowIndex - 4) * 82);
+    targetPanX = 92 - Math.min(26, cursorCharCol) * 5.2;
+    targetPanY = 85 - Math.min(4, activeRowIndex) * 12;
+    const side = activeVerseIdx % 2 === 0 ? 1 : -1;
+    targetZoom = 1.13 + (cursorCharCol > 18 ? 0.035 : 0.0) + Math.sin(t * 1.1) * 0.025;
+    targetRotZ = side * 2.4 + Math.sin(t * 0.85) * 0.9;
+    targetRotY = side * 5.2 + Math.cos(t * 0.75) * 1.8;
+    targetRotX = 3.0 + Math.sin(t * 0.6) * 0.9;
+  }
+
+  const kCam = 0.16;
+  cam.scrollY = lerp(cam.scrollY, targetScrollY, 0.22);
+  cam.panX = lerp(cam.panX, targetPanX, kCam);
+  cam.panY = lerp(cam.panY, targetPanY, kCam);
+  cam.zoom = lerp(cam.zoom, targetZoom, kCam);
+  cam.rotZ = lerp(cam.rotZ, targetRotZ, 0.12);
+  cam.rotY = lerp(cam.rotY, targetRotY, 0.12);
+  cam.rotX = lerp(cam.rotX, targetRotX, 0.12);
+
+  const breathX = Math.sin(t * 1.7) * 5.5 + Math.cos(t * 2.9) * 2.8;
+  const breathY = Math.cos(t * 1.4) * 4.8 + Math.sin(t * 2.3) * 2.5;
+  const punchScale = impact * 0.068 + watchChangedFlash * 0.055;
+  const shakeAmp = impact > 0.34 ? impact * 15 : 0;
+  const shakeX = Math.sin(frameIdx * 2.7 + 0.4) * shakeAmp;
+  const shakeY = Math.cos(frameIdx * 3.3 + 1.1) * shakeAmp * 0.8;
+  const impactRotZ = Math.sin(frameIdx * 1.9) * impact * 1.4;
+
+  document.getElementById("code-scroll").style.transform = `translateY(${(-cam.scrollY).toFixed(1)}px)`;
+
+  const rig = document.getElementById("camera-rig");
+  rig.style.transform =
+    `translate3d(${(cam.panX + breathX + shakeX).toFixed(1)}px, ${(cam.panY + breathY + shakeY).toFixed(1)}px, 0) ` +
+    `scale(${(cam.zoom + punchScale).toFixed(4)}) ` +
+    `rotateX(${cam.rotX.toFixed(2)}deg) rotateY(${cam.rotY.toFixed(2)}deg) rotateZ(${(cam.rotZ + impactRotZ).toFixed(2)}deg)`;
+  rig.style.filter = `brightness(${(1.0 + impact * 0.15 + watchChangedFlash * 0.18).toFixed(3)}) contrast(${(1.04 + impact * 0.06).toFixed(3)})`;
+
+  document.getElementById("ambient-glow").style.opacity = (0.72 + 0.45 * bass + impact * 0.35).toFixed(3);
+  document.getElementById("impact-flash").style.opacity = Math.min(0.65, (impact > 0.45 ? (impact - 0.45) * 0.78 : 0) + watchChangedFlash * 0.45).toFixed(3);
+
+  const mp = document.getElementById("mouse-pointer");
+  mp.style.left = `${(560 + Math.sin(t * 0.6) * 28).toFixed(0)}px`;
+  mp.style.top = `${(1340 + Math.cos(t * 0.5) * 20).toFixed(0)}px`;
+  mp.style.opacity = (termActive || activePerfLive) ? "0" : "0.85";
+
+  // ================================================================
+  // CRT MONITOR POWER-OFF SHUTDOWN EFFECT AT ENDING!
+  // ================================================================
+  const crtScreen = document.getElementById("crt-screen");
+  const beam = document.getElementById("crt-shutdown-beam");
+  const poDur = SPEC.power_off_duration || 0.0;
+  const poStart = SPEC.duration - poDur;
+
+  if (poDur > 0 && t >= poStart) {
+    const p = Math.max(0, Math.min(1, (t - poStart) / poDur));
+    if (p < 0.42) {
+      const u = easeOutCubic(p / 0.42);
+      const sy = Math.max(0.008, 1.0 - 0.992 * u);
+      const sx = 1.0 + 0.06 * u;
+      crtScreen.style.transform = `scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+      crtScreen.style.filter = `brightness(${(1.0 + 2.8 * u).toFixed(2)}) saturate(${(1.0 - 0.7 * u).toFixed(2)})`;
+      crtScreen.style.opacity = "1";
+      beam.style.opacity = (u * 0.95).toFixed(3);
+      beam.style.transform = `scaleX(${sx.toFixed(4)}) scaleY(${(1.8 - 0.8 * u).toFixed(3)})`;
+    } else if (p < 0.82) {
+      const u = easeOutCubic((p - 0.42) / 0.40);
+      const sx = Math.max(0.006, 1.06 * (1.0 - u));
+      crtScreen.style.transform = `scale(${sx.toFixed(4)}, 0.008)`;
+      crtScreen.style.filter = `brightness(3.8) saturate(0.2)`;
+      crtScreen.style.opacity = (1.0 - 0.4 * u).toFixed(3);
+      beam.style.opacity = "1";
+      beam.style.transform = `scaleX(${sx.toFixed(4)}) scaleY(${(1.0 + 1.2 * (1 - u)).toFixed(3)})`;
+    } else {
+      const u = (p - 0.82) / 0.18;
+      crtScreen.style.opacity = "0";
+      beam.style.opacity = Math.max(0, 1.0 - u).toFixed(3);
+      beam.style.transform = `scaleX(0.012) scaleY(${(1.4 * (1 - u)).toFixed(3)})`;
+    }
+  } else {
+    crtScreen.style.transform = "none";
+    crtScreen.style.filter = "none";
+    crtScreen.style.opacity = "1";
+    beam.style.opacity = "0";
+  }
+};
+</script>
+</body>
+</html>

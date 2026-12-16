@@ -1,0 +1,299 @@
+{
+  "slug": "audioslave_original_fire",
+  "artist": "Audioslave",
+  "track": "Original Fire",
+  "audio_start": 48.0,
+  "duration": 35.5,
+  "fps": 30,
+  "power_off_duration": 0.65,
+  "theme": {
+    "accent": "#ff2e55",
+    "accent_glow": "rgba(255, 46, 85, 0.88)",
+    "accent2": "#ff9500",
+    "comment_bright": "#5ef2a5"
+  },
+  "editor": {
+    "active_tab": "fire.js",
+    "inactive_tab": "SoundCode.dev",
+    "breadcrumb": ["src", "JS fire.js", "() originalFire"],
+    "header_comment": "// AUDIOSLAVE · ORIGINAL FIRE",
+    "func_decl": "async function originalFire() {"
+  },
+  "session_join": {
+    "at": 0.25,
+    "end_at": 1.15,
+    "user": "chris",
+    "color": "#ff2e55",
+    "text": "chris joined the session"
+  },
+  "inline_diagnostics": [
+    {
+      "start_at": 6.10,
+      "end_at": 8.20,
+      "anchor_line_no": 7,
+      "level": "warning",
+      "squiggly": true,
+      "title": "WARNING · DISCHORD VOLTAGE",
+      "message": "Dirty hands on live wires — dischord choirs active.",
+      "code": "soundcode(W_VOLT)",
+      "detail": "fire.js [7, 4] · LIVE"
+    }
+  ],
+  "inline_loading": [
+    {
+      "start_at": 12.60,
+      "fill_end": 15.35,
+      "end_at": 15.70,
+      "title": "BUILD · IGNITING",
+      "label": "compiling originalFire.js · chorus()",
+      "done_label": "chorus ready · riot ignited"
+    }
+  ],
+  "perf_live_panels": [
+    {
+      "start_at": 23.40,
+      "end_at": 30.60,
+      "anchor_line_no": 18,
+      "hl_line_no": 18,
+      "hl_word": "movesOn",
+      "title": "PERFORMANCE",
+      "left_label": "Riot",
+      "right_label": "Limit",
+      "foot_expr": "originalFire.alive()",
+      "foot_val": "false",
+      "stages": [
+        {
+          "at": 23.40,
+          "badge": "LIVE",
+          "color": "#ffd166",
+          "glow": "rgba(255, 209, 102, 0.55)",
+          "hl_cls": "amber",
+          "left_from": 78,
+          "left_to": 98,
+          "left_suffix": "%",
+          "right_val": "100%",
+          "fill_from": 0.45,
+          "fill_to": 0.90,
+          "overflow_boost": 1.0
+        },
+        {
+          "at": 25.80,
+          "badge": "LIVE",
+          "color": "#ff8c42",
+          "glow": "rgba(255, 140, 66, 0.62)",
+          "hl_cls": "orange",
+          "left_from": 220,
+          "left_to": 640,
+          "left_suffix": "%",
+          "right_val": "1,000%",
+          "fill_from": 0.56,
+          "fill_to": 0.96,
+          "overflow_boost": 1.08
+        },
+        {
+          "at": 27.60,
+          "badge": "LIVE",
+          "color": "#ff2e55",
+          "glow": "rgba(255, 46, 85, 0.85)",
+          "hl_cls": "",
+          "left_from": 2400,
+          "left_to": 9493,
+          "left_suffix": "%",
+          "right_val": "∞",
+          "fill_from": 1.02,
+          "fill_to": 1.42,
+          "overflow_boost": 1.30
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "l1",
+      "line_no": 3,
+      "t_start": 1.10,
+      "t_end": 2.45,
+      "user": "chris",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": "rightOrWrong(dirty.hands)"
+    },
+    {
+      "id": "l2",
+      "line_no": 4,
+      "t_start": 2.50,
+      "t_end": 4.35,
+      "indent_guide": true,
+      "user": "chris",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": ".on(wires);",
+      "autocomplete": {
+        "trigger_at": 3.05,
+        "end_at": 4.15,
+        "options": ["wires", "warnings"]
+      }
+    },
+    {
+      "id": "l3",
+      "line_no": 6,
+      "t_start": 4.55,
+      "t_end": 6.00,
+      "user": "chris",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": "singing(songs)"
+    },
+    {
+      "id": "l4",
+      "line_no": 7,
+      "t_start": 6.05,
+      "t_end": 7.95,
+      "indent_guide": true,
+      "user": "chris",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": ".in(dischord.choirs);"
+    },
+    {
+      "id": "l5",
+      "line_no": 9,
+      "t_start": 8.30,
+      "t_end": 10.10,
+      "user": "chris",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": "screaming.in(braille);"
+    },
+    {
+      "id": "l6",
+      "line_no": 10,
+      "t_start": 10.20,
+      "t_end": 11.75,
+      "user": "chris",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": "no(temptress.prize)"
+    },
+    {
+      "id": "l7",
+      "line_no": 11,
+      "t_start": 11.85,
+      "t_end": 14.30,
+      "indent_guide": true,
+      "user": "chris",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": ".couldYield(anything.soReal);"
+    },
+    {
+      "id": "l7b",
+      "line_no": 12,
+      "t_start": 14.35,
+      "t_end": 15.55,
+      "code": "// anything so real"
+    },
+    {
+      "id": "l8",
+      "line_no": 14,
+      "t_start": 15.75,
+      "t_end": 18.25,
+      "user": "chris",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "hl_word": "originalFire",
+      "code": "the(originalFire).hasDiedAndGone();"
+    },
+    {
+      "id": "l9",
+      "line_no": 15,
+      "t_start": 19.25,
+      "t_end": 22.35,
+      "indent_guide": true,
+      "user": "chris",
+      "user_color": "#ff9500",
+      "user_glow": "rgba(255, 149, 0, 0.88)",
+      "code": "but(the.riotInside).movesOn();"
+    },
+    {
+      "id": "l10",
+      "line_no": 17,
+      "t_start": 23.10,
+      "t_end": 26.00,
+      "user": "chris",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": "originalFire.diedAndGone();"
+    },
+    {
+      "id": "l11",
+      "line_no": 18,
+      "t_start": 26.35,
+      "t_end": 29.85,
+      "indent_guide": true,
+      "user": "chris",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "code": "riot.inside.movesOn();"
+    },
+    {
+      "id": "l12",
+      "line_no": 19,
+      "t_start": 30.40,
+      "t_end": 31.35,
+      "cursor_end": 34.85,
+      "user": "chris",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.88)",
+      "hl_word": "riot",
+      "code": "await riot.forever();"
+    }
+  ],
+  "peek_definition": {
+    "start_at": 18.35,
+    "end_at": 22.95,
+    "anchor_line_no": 14,
+    "file": "fire.js",
+    "loc": "31:7",
+    "lines": [
+      {"no": 31, "code": "const originalFire = Object.freeze({"},
+      {"no": 32, "code": "  status: \"died and gone\","},
+      {"no": 33, "code": "  riotInside: true"},
+      {"no": 34, "code": "});"}
+    ]
+  },
+  "watch_panels": [
+    {
+      "start_at": 18.85,
+      "end_at": 22.95,
+      "items": [
+        {"expr": "originalFire.alive", "val": "false", "color": "#ff4769"},
+        {
+          "expr": "riotInside.active",
+          "val": "false",
+          "color": "#54a0ff",
+          "mutate_at": 20.15,
+          "mutated_val": "true",
+          "mutated_color": "#5ef2a5"
+        }
+      ]
+    }
+  ],
+  "terminal": {
+    "start_at": 30.70,
+    "anchor_line_no": 19,
+    "problems_count": 1,
+    "command": "node fire.js",
+    "error_at": 31.10,
+    "error_level": "error",
+    "error_title": "Error",
+    "error_message": "Original fire has died and gone.",
+    "wave_start_at": 31.20,
+    "wave_color": "#ff4769",
+    "wave_glow": "rgba(255, 71, 105, 0.85)",
+    "loop_at": 33.40,
+    "loop_command": "riot.movesOn();",
+    "loop_sub_at": 33.90,
+    "loop_sub": "starting loop... // Chris Cornell"
+  }
+}

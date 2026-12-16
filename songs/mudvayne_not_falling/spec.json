@@ -1,0 +1,338 @@
+{
+  "slug": "mudvayne_not_falling",
+  "artist": "Mudvayne",
+  "track": "Not Falling",
+  "audio_start": 35.5,
+  "duration": 44.5,
+  "fps": 30,
+  "power_off_duration": 0.65,
+  "theme": {
+    "accent": "#ff6b00",
+    "accent_glow": "rgba(255, 107, 0, 0.88)",
+    "accent2": "#00d9ff",
+    "comment_bright": "#4ade80"
+  },
+  "editor": {
+    "active_tab": "notFalling.js",
+    "inactive_tab": "SoundCode.dev",
+    "breadcrumb": ["src", "JS notFalling.js", "() notFalling"],
+    "header_comment": "// MUDVAYNE · NOT FALLING",
+    "func_decl": "async function notFalling() {"
+  },
+  "thumb": {
+    "code_lines": [
+      "i.stand().not(crawling);",
+      "i.bleed().not(fallingDown);",
+      "the(demons).pullMeDown();"
+    ]
+  },
+  "session_join": {
+    "at": 0.15,
+    "end_at": 0.95,
+    "user": "clean",
+    "color": "#00d9ff",
+    "text": "chad joined the session"
+  },
+  "inline_loading": [
+    {
+      "start_at": 1.85,
+      "fill_end": 4.65,
+      "end_at": 5.05,
+      "title": "BUILD · COMPILING",
+      "label": "loading notFalling.js · chorus()",
+      "done_label": "chorus ready · standing ground"
+    }
+  ],
+  "inline_diagnostics": [
+    {
+      "start_at": 27.95,
+      "end_at": 31.15,
+      "anchor_line_no": 17,
+      "level": "error",
+      "squiggly": true,
+      "title": "ERROR · VOCAL OVERLOAD",
+      "message": "Emotional threshold breached — SAD.",
+      "code": "soundcode(E_PEAK)",
+      "detail": "notFalling.js [17, 4] · CLIP"
+    }
+  ],
+  "perf_live_panels": [
+    {
+      "start_at": 11.40,
+      "end_at": 21.15,
+      "anchor_line_no": 12,
+      "hl_line_no": 12,
+      "hl_word": "pullMeDown",
+      "title": "PERFORMANCE",
+      "left_label": "Defiance",
+      "right_label": "Gravity",
+      "foot_expr": "me.isFalling()",
+      "foot_val": "false",
+      "stages": [
+        {
+          "at": 11.40,
+          "badge": "LIVE",
+          "color": "#00d9ff",
+          "glow": "rgba(0, 217, 255, 0.58)",
+          "hl_cls": "amber",
+          "left_from": 76,
+          "left_to": 98,
+          "left_suffix": "%",
+          "right_val": "100%",
+          "fill_from": 0.45,
+          "fill_to": 0.90,
+          "overflow_boost": 1.0
+        },
+        {
+          "at": 14.55,
+          "badge": "RESIST",
+          "color": "#ffd166",
+          "glow": "rgba(255, 209, 102, 0.65)",
+          "hl_cls": "orange",
+          "left_from": 240,
+          "left_to": 640,
+          "left_suffix": "%",
+          "right_val": "1,000%",
+          "fill_from": 0.56,
+          "fill_to": 0.96,
+          "overflow_boost": 1.08
+        },
+        {
+          "at": 17.35,
+          "badge": "OVERLOAD",
+          "color": "#ff5400",
+          "glow": "rgba(255, 84, 0, 0.90)",
+          "hl_cls": "",
+          "left_from": 2300,
+          "left_to": 9493,
+          "left_suffix": "%",
+          "right_val": "∞",
+          "fill_from": 1.02,
+          "fill_to": 1.42,
+          "overflow_boost": 1.32
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "l1",
+      "line_no": 3,
+      "t_start": 0.85,
+      "t_end": 2.30,
+      "user": "clean",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": "sinners.cast(stones)"
+    },
+    {
+      "id": "l2",
+      "line_no": 4,
+      "t_start": 2.35,
+      "t_end": 4.45,
+      "indent_guide": true,
+      "user": "clean",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": ".at(me); // casting stones"
+    },
+    {
+      "id": "l3",
+      "line_no": 6,
+      "t_start": 5.15,
+      "t_end": 7.15,
+      "user": "scream",
+      "user_color": "#ff6b00",
+      "user_glow": "rgba(255, 107, 0, 0.88)",
+      "hl_word": "stand",
+      "code": "i.stand(); // for nothing"
+    },
+    {
+      "id": "l4",
+      "line_no": 7,
+      "t_start": 7.45,
+      "t_end": 9.25,
+      "indent_guide": true,
+      "user": "scream",
+      "user_color": "#ff6b00",
+      "user_glow": "rgba(255, 107, 0, 0.88)",
+      "code": ".not(crawling)"
+    },
+    {
+      "id": "l5",
+      "line_no": 8,
+      "t_start": 9.35,
+      "t_end": 11.45,
+      "indent_guide": true,
+      "user": "scream",
+      "user_color": "#ff6b00",
+      "user_glow": "rgba(255, 107, 0, 0.88)",
+      "hl_word": "fallingDown",
+      "code": ".not(fallingDown);"
+    },
+    {
+      "id": "l6",
+      "line_no": 10,
+      "t_start": 12.10,
+      "t_end": 14.40,
+      "user": "scream",
+      "user_color": "#ff6b00",
+      "user_glow": "rgba(255, 107, 0, 0.88)",
+      "code": "i.bleed(); // for no one"
+    },
+    {
+      "id": "l7",
+      "line_no": 11,
+      "t_start": 14.65,
+      "t_end": 17.15,
+      "indent_guide": true,
+      "user": "scream",
+      "user_color": "#ff6b00",
+      "user_glow": "rgba(255, 107, 0, 0.88)",
+      "code": "the(demons).but(myself)"
+    },
+    {
+      "id": "l8",
+      "line_no": 12,
+      "t_start": 17.30,
+      "t_end": 20.45,
+      "indent_guide": true,
+      "user": "scream",
+      "user_color": "#ff5400",
+      "user_glow": "rgba(255, 84, 0, 0.90)",
+      "code": ".pullMeDown();"
+    },
+    {
+      "id": "l9",
+      "line_no": 14,
+      "t_start": 21.55,
+      "t_end": 24.15,
+      "user": "clean",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "hl_word": "sunshine",
+      "code": "goodbye(sunshine);"
+    },
+    {
+      "id": "l10",
+      "line_no": 15,
+      "t_start": 24.65,
+      "t_end": 27.15,
+      "indent_guide": true,
+      "user": "clean",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": "i.putItOut(again);"
+    },
+    {
+      "id": "l11",
+      "line_no": 17,
+      "t_start": 27.65,
+      "t_end": 29.95,
+      "user": "scream",
+      "user_color": "#ff5400",
+      "user_glow": "rgba(255, 84, 0, 0.90)",
+      "code": "await voice.scream(\"SAD\");"
+    },
+    {
+      "id": "l12",
+      "line_no": 19,
+      "t_start": 31.25,
+      "t_end": 33.65,
+      "cursor_end": 35.65,
+      "user": "scream",
+      "user_color": "#ff6b00",
+      "user_glow": "rgba(255, 107, 0, 0.88)",
+      "code": "personalities.merge = \"conflict\";",
+      "ts_error": {
+        "squiggly_at": 33.70,
+        "popup_at": 33.90,
+        "end_at": 35.70,
+        "target_expr": "personalities.merge",
+        "message": "ConflictError: Cannot merge conflicting personalities.",
+        "code": "ts(2540)"
+      }
+    },
+    {
+      "id": "l13",
+      "line_no": 21,
+      "t_start": 35.85,
+      "t_end": 38.25,
+      "user": "scream",
+      "user_color": "#ff6b00",
+      "user_glow": "rgba(255, 107, 0, 0.88)",
+      "code": "i.dontNeed(you)"
+    },
+    {
+      "id": "l14",
+      "line_no": 22,
+      "t_start": 38.35,
+      "t_end": 40.35,
+      "indent_guide": true,
+      "user": "scream",
+      "user_color": "#ff6b00",
+      "user_glow": "rgba(255, 107, 0, 0.88)",
+      "hl_word": "me",
+      "code": ".orAnyone.but(me);"
+    },
+    {
+      "id": "l15",
+      "line_no": 23,
+      "t_start": 40.50,
+      "t_end": 42.10,
+      "cursor_end": 43.85,
+      "user": "scream",
+      "user_color": "#ff5400",
+      "user_glow": "rgba(255, 84, 0, 0.90)",
+      "hl_word": "ownLife",
+      "code": "return live(my.ownLife);"
+    }
+  ],
+  "peek_definition": {
+    "start_at": 23.00,
+    "end_at": 27.50,
+    "anchor_line_no": 14,
+    "file": "notFalling.js",
+    "loc": "31:7",
+    "lines": [
+      {"no": 31, "code": "const sunshine = Object.freeze({"},
+      {"no": 32, "code": "  light: false, // put out again"},
+      {"no": 33, "code": "  state: \"eclipse\""},
+      {"no": 34, "code": "});"}
+    ]
+  },
+  "watch_panels": [
+    {
+      "start_at": 23.50,
+      "end_at": 27.50,
+      "items": [
+        {
+          "expr": "sunshine.light",
+          "val": "true",
+          "color": "#ffd166",
+          "mutate_at": 25.35,
+          "mutated_val": "false",
+          "mutated_color": "#ff5400"
+        },
+        {"expr": "me.isFalling", "val": "false", "color": "#4ade80", "appear_at": 24.40}
+      ]
+    }
+  ],
+  "terminal": {
+    "start_at": 40.40,
+    "anchor_line_no": 23,
+    "problems_count": 1,
+    "command": "node notFalling.js",
+    "error_at": 40.85,
+    "error_level": "error",
+    "error_title": "Error",
+    "error_message": "Not crawling. Not falling down.",
+    "wave_start_at": 40.95,
+    "wave_color": "#ff6b00",
+    "wave_glow": "rgba(255, 107, 0, 0.88)",
+    "loop_at": 42.65,
+    "loop_command": "live(my.ownLife);",
+    "loop_sub_at": 43.15,
+    "loop_sub": "starting loop... // Mudvayne"
+  }
+}
