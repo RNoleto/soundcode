@@ -23,7 +23,7 @@
     "code_lines": [
       "let hope = null; // war & pride",
       "return !enough(forThem);",
-      "while (true) repeat(cycle);"
+      "repeat(3, () => echo(\"for them\"));"
     ]
   },
   "session_join": {
@@ -47,11 +47,11 @@
       "glow": "rgba(255, 209, 102, 0.30)"
     },
     {
-      "start_at": 23.20,
-      "fill_end": 28.90,
+      "start_at": 25.80,
+      "fill_end": 28.95,
       "end_at": 29.25,
       "title": "VOCAL_BUFFER · CHARGING_DROP",
-      "label": "buffering breakdown.overload()...",
+      "label": "buffering repeat(3) -> overload()...",
       "done_label": "MAX_GAIN_REACHED · DROP!",
       "run_badge": "CHARGING",
       "done_badge": "PEAK",
@@ -73,8 +73,8 @@
     }
   ],
   "peek_definition": {
-    "start_at": 14.20,
-    "end_at": 22.50,
+    "start_at": 16.80,
+    "end_at": 20.40,
     "anchor_line_no": 8,
     "file": "war.js",
     "line_no": "42:1",
@@ -87,21 +87,21 @@
   },
   "watch_panels": [
     {
-      "start_at": 14.60,
-      "end_at": 22.50,
+      "start_at": 17.00,
+      "end_at": 20.40,
       "anchor_line_no": 8,
       "expr": "war.enough",
       "val_before": "checking",
       "val_after": "false",
-      "mutate_at": 18.20
+      "mutate_at": 18.60
     }
   ],
   "perf_live_panels": [
     {
       "start_at": 29.40,
       "end_at": 34.40,
-      "anchor_line_no": 11,
-      "hl_line_no": 11,
+      "anchor_line_no": 13,
+      "hl_line_no": 13,
       "hl_word": "BREAKDOWN_OVERLOAD",
       "title": "PROFILER · BREAKDOWN_DROP",
       "left_label": "scream.gain",
@@ -225,8 +225,8 @@
       "id": "l6",
       "line_no": 8,
       "t_start": 13.60,
-      "type_end": 17.50,
-      "t_end": 22.80,
+      "type_end": 16.50,
+      "t_end": 20.40,
       "indent_guide": true,
       "user": "serj",
       "user_color": "#ffd166",
@@ -236,28 +236,52 @@
     {
       "id": "l7",
       "line_no": 9,
-      "t_start": 23.00,
-      "type_end": 26.20,
-      "t_end": 29.10,
+      "t_start": 20.60,
+      "type_end": 23.40,
+      "t_end": 23.70,
       "user": "serj",
       "user_color": "#ff8c42",
       "user_glow": "rgba(255, 140, 66, 0.90)",
-      "code": "while (true) demand(more);"
+      "code": "repeat(3, () => {"
     },
     {
       "id": "l8",
       "line_no": 10,
-      "t_start": 29.30,
-      "type_end": 31.10,
-      "t_end": 31.30,
+      "t_start": 23.90,
+      "type_end": 26.80,
+      "t_end": 27.10,
+      "indent_guide": true,
       "user": "serj",
       "user_color": "#ffd166",
       "user_glow": "rgba(255, 209, 102, 0.90)",
-      "code": "forThem();"
+      "code": "cry(\"enough for them\"); // x2"
     },
     {
       "id": "l9",
       "line_no": 11,
+      "t_start": 27.30,
+      "type_end": 29.00,
+      "t_end": 29.25,
+      "indent_guide": true,
+      "user": "serj",
+      "user_color": "#ff8c42",
+      "user_glow": "rgba(255, 140, 66, 0.90)",
+      "code": "echo(\"for them...\"); // x3"
+    },
+    {
+      "id": "l10",
+      "line_no": 12,
+      "t_start": 29.35,
+      "type_end": 30.80,
+      "t_end": 31.20,
+      "user": "serj",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.90)",
+      "code": "});"
+    },
+    {
+      "id": "l11",
+      "line_no": 13,
       "t_start": 31.40,
       "type_end": 33.80,
       "t_end": 36.80,
