@@ -18,6 +18,6 @@
   ],
   "category_id": "10",
   "default_language": "en",
-  "instagram_caption": "[007] Joseph — Falling In Reverse (Corey Taylor · Lyrics as JavaScript Code)\n$ node joseph_corey.js\n\nWhen Corey Taylor enters: you.cantEscape(fate); Object.freeze({ end: death }).\nWhich song should compile next? Drop it below: $ request(\"Artist - Song\");\n\n#FallingInReverse #CoreyTaylor #Joseph #Slipknot #JavaScript #SoundCodeDev",
+  "instagram_caption": "[007] Joseph (Part 2/3 · Corey Taylor) — Falling In Reverse (Lyrics as JavaScript Code)\n$ node joseph_corey.js\n\nPart 2/3: When Corey Taylor enters — you.cantEscape(fate); const fate = freeze({ end: death }).\nWhich song should compile next? Drop it below: $ request(\"Artist - Song\");\n\n#FallingInReverse #CoreyTaylor #Joseph #Slipknot #JavaScript #SoundCodeDev",
   "pinned_comment": "Error: You cannot escape your fate. // Drop the next track to compile: $ request(\"Artist - Song\");"
 }

@@ -1,6 +1,6 @@
 {
-  "title": "Falling In Reverse - Joseph (Ronnie Radke) compiled to JavaScript #Shorts",
-  "description": "[006] Joseph — Falling In Reverse (Ronnie Radke)\n$ node joseph.js\n\nWhen Ronnie Radke hits that scream, CPU hits OVERLOAD 9,493% inside a live 3D VS Code IDE.\nWatch with sound ON.\n\n$ request(\"Artist - Song\");\n\n#FallingInReverse #RonnieRadke #Joseph #Metalcore #JavaScript #VSCode #SoundCodeDev #Shorts",
+  "title": "Falling In Reverse - Joseph (Part 1 · Ronnie Radke) compiled to JavaScript #Shorts",
+  "description": "[006] Joseph (Part 1/3 · Ronnie Radke) — Falling In Reverse\n$ node joseph.js\n\nWhen Ronnie Radke hits that scream, CPU hits OVERLOAD 9,493% inside a live 3D VS Code IDE.\nWatch with sound ON.\n\n$ request(\"Artist - Song\");\n\n#FallingInReverse #RonnieRadke #Joseph #Metalcore #JavaScript #VSCode #SoundCodeDev #Shorts",
   "tags": [
     "SoundCode.dev",
     "Falling In Reverse",
@@ -17,6 +17,6 @@
   ],
   "category_id": "10",
   "default_language": "en",
-  "instagram_caption": "[006] Joseph — Falling In Reverse (Ronnie Radke · Lyrics as JavaScript Code)\n$ node joseph.js\n\nWhen Ronnie Radke hits that scream, CPU hits OVERLOAD 9,493% inside a live 3D VS Code IDE.\nWhich song should compile next? Drop it below: $ request(\"Artist - Song\");\n\n#FallingInReverse #RonnieRadke #Joseph #Metalcore #JavaScript #SoundCodeDev",
+  "instagram_caption": "[006] Joseph (Part 1/3 · Ronnie Radke) — Falling In Reverse (Lyrics as JavaScript Code)\n$ node joseph.js\n\nPart 1/3: When Ronnie Radke hits that scream, CPU hits OVERLOAD 9,493% inside a live 3D VS Code IDE.\nWhich song should compile next? Drop it below: $ request(\"Artist - Song\");\n\n#FallingInReverse #RonnieRadke #Joseph #Metalcore #JavaScript #SoundCodeDev",
   "pinned_comment": "Error: You're on your own — social suicide. // Drop the next track to compile: $ request(\"Artist - Song\");"
 }
