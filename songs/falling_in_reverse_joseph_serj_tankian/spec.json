@@ -1,0 +1,271 @@
+{
+  "slug": "falling_in_reverse_joseph_serj_tankian",
+  "artist": "Falling In Reverse ft. Serj Tankian",
+  "track": "Joseph (Serj Tankian)",
+  "audio_start": 158.0,
+  "duration": 38.0,
+  "fps": 30,
+  "power_off_duration": 0.65,
+  "theme": {
+    "accent": "#ff2e55",
+    "accent_glow": "rgba(255, 46, 85, 0.90)",
+    "accent2": "#ffd166",
+    "comment_bright": "#4ade80"
+  },
+  "editor": {
+    "active_tab": "joseph_serj.js",
+    "inactive_tab": "SoundCode.dev",
+    "breadcrumb": ["src", "JS joseph_serj.js", "() notEnough"],
+    "header_comment": "// FALLING IN REVERSE · JOSEPH (SERJ & RONNIE)",
+    "func_decl": "async function notEnough() {"
+  },
+  "thumb": {
+    "code_lines": [
+      "let hope = null; // war & pride",
+      "return !enough(forThem);",
+      "while (true) repeat(cycle);"
+    ]
+  },
+  "session_join": {
+    "at": 0.08,
+    "end_at": 0.85,
+    "user": "serj",
+    "color": "#ffd166",
+    "text": "serj & ronnie joined the session"
+  },
+  "inline_loading": [
+    {
+      "start_at": 0.10,
+      "fill_end": 0.65,
+      "end_at": 0.78,
+      "title": "BUILD · COMPILING",
+      "label": "establishing signal · joseph_serj.js",
+      "done_label": "signal locked · Serj Tankian",
+      "run_badge": "SYNCING",
+      "done_badge": "READY",
+      "color": "#ffd166",
+      "glow": "rgba(255, 209, 102, 0.30)"
+    },
+    {
+      "start_at": 23.20,
+      "fill_end": 28.90,
+      "end_at": 29.25,
+      "title": "VOCAL_BUFFER · CHARGING_DROP",
+      "label": "buffering breakdown.overload()...",
+      "done_label": "MAX_GAIN_REACHED · DROP!",
+      "run_badge": "CHARGING",
+      "done_badge": "PEAK",
+      "color": "#ff2e55",
+      "glow": "rgba(255, 46, 85, 0.35)"
+    }
+  ],
+  "inline_diagnostics": [
+    {
+      "start_at": 5.20,
+      "end_at": 7.70,
+      "anchor_line_no": 5,
+      "level": "warning",
+      "squiggly": true,
+      "title": "WARNING · CRITICAL_LOSS",
+      "message": "Blood was spilled — hope all gone.",
+      "code": "soundcode(W_HOPE)",
+      "detail": "joseph_serj.js [5, 2] · BRIDGE"
+    }
+  ],
+  "peek_definition": {
+    "start_at": 14.20,
+    "end_at": 22.50,
+    "anchor_line_no": 8,
+    "file": "war.js",
+    "line_no": "42:1",
+    "code_lines": [
+      "const war = Object.freeze({",
+      "  hope: null,",
+      "  enough: false",
+      "});"
+    ]
+  },
+  "watch_panels": [
+    {
+      "start_at": 14.60,
+      "end_at": 22.50,
+      "anchor_line_no": 8,
+      "expr": "war.enough",
+      "val_before": "checking",
+      "val_after": "false",
+      "mutate_at": 18.20
+    }
+  ],
+  "perf_live_panels": [
+    {
+      "start_at": 29.40,
+      "end_at": 34.40,
+      "anchor_line_no": 11,
+      "hl_line_no": 11,
+      "hl_word": "BREAKDOWN_OVERLOAD",
+      "title": "PROFILER · BREAKDOWN_DROP",
+      "left_label": "scream.gain",
+      "right_label": "limit",
+      "foot_expr": "enough.forThem()",
+      "foot_val": "false",
+      "stages": [
+        {
+          "at": 29.40,
+          "badge": "LIVE",
+          "color": "#ffd166",
+          "glow": "rgba(255, 209, 102, 0.60)",
+          "hl_cls": "amber",
+          "left_from": 88,
+          "left_to": 99,
+          "left_suffix": "%",
+          "right_val": "100%",
+          "fill_from": 0.50,
+          "fill_to": 0.92,
+          "overflow_boost": 1.0
+        },
+        {
+          "at": 30.80,
+          "badge": "SURGE",
+          "color": "#ff8c42",
+          "glow": "rgba(255, 140, 66, 0.72)",
+          "hl_cls": "orange",
+          "left_from": 340,
+          "left_to": 860,
+          "left_suffix": "%",
+          "right_val": "1,000%",
+          "fill_from": 0.64,
+          "fill_to": 0.98,
+          "overflow_boost": 1.12
+        },
+        {
+          "at": 32.00,
+          "badge": "OVERLOAD",
+          "color": "#ff2e55",
+          "glow": "rgba(255, 46, 85, 0.92)",
+          "hl_cls": "",
+          "left_from": 3100,
+          "left_to": 9493,
+          "left_suffix": "%",
+          "right_val": "∞",
+          "fill_from": 1.06,
+          "fill_to": 1.44,
+          "overflow_boost": 1.32
+        }
+      ]
+    }
+  ],
+  "terminal": {
+    "start_at": 34.50,
+    "problems_count": 1,
+    "command": "node joseph_serj.js",
+    "error_title": "Error: It is not enough for them",
+    "error_message": "at notEnough (joseph_serj.js:42:1) // hope all gone",
+    "wave_start_at": 34.80,
+    "loop_at": 36.00,
+    "loop_command": "while (true) repeat(cycle);",
+    "loop_sub": "never enough..."
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "line_no": 3,
+      "t_start": 0.80,
+      "type_end": 2.10,
+      "t_end": 2.30,
+      "user": "serj",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "war.start();"
+    },
+    {
+      "id": "l2",
+      "line_no": 4,
+      "t_start": 2.50,
+      "type_end": 3.80,
+      "t_end": 4.00,
+      "user": "serj",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "pride.blind(us);"
+    },
+    {
+      "id": "l3",
+      "line_no": 5,
+      "t_start": 4.30,
+      "type_end": 7.30,
+      "t_end": 7.60,
+      "user": "serj",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "blood.spilled(); // genocide"
+    },
+    {
+      "id": "l4",
+      "line_no": 6,
+      "t_start": 7.80,
+      "type_end": 10.80,
+      "t_end": 11.20,
+      "user": "serj",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "let hope = null; // all gone"
+    },
+    {
+      "id": "l5",
+      "line_no": 7,
+      "t_start": 11.40,
+      "type_end": 13.20,
+      "t_end": 13.40,
+      "user": "serj",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "if (noMatterWhat) {"
+    },
+    {
+      "id": "l6",
+      "line_no": 8,
+      "t_start": 13.60,
+      "type_end": 17.50,
+      "t_end": 22.80,
+      "indent_guide": true,
+      "user": "serj",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.90)",
+      "code": "return !enough(forThem);"
+    },
+    {
+      "id": "l7",
+      "line_no": 9,
+      "t_start": 23.00,
+      "type_end": 26.20,
+      "t_end": 29.10,
+      "user": "serj",
+      "user_color": "#ff8c42",
+      "user_glow": "rgba(255, 140, 66, 0.90)",
+      "code": "while (true) demand(more);"
+    },
+    {
+      "id": "l8",
+      "line_no": 10,
+      "t_start": 29.30,
+      "type_end": 31.10,
+      "t_end": 31.30,
+      "user": "serj",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.90)",
+      "code": "forThem();"
+    },
+    {
+      "id": "l9",
+      "line_no": 11,
+      "t_start": 31.40,
+      "type_end": 33.80,
+      "t_end": 36.80,
+      "indent_guide": true,
+      "user": "ronnie",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.95)",
+      "code": "// [RONNIE_SCREAM :: BREAKDOWN_OVERLOAD]"
+    }
+  ]
+}
