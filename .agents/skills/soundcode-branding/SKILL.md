@@ -34,3 +34,9 @@ Para destacar 3 linhas específicas na capa, adicione ao `spec.json`:
   ]
 }
 ```
+
+## 4. Diretriz para Stories de Engajamento (Instagram 9:16)
+- **Estética Aprovada (`story_2_cyber_vortex` e `story_3_deep_abyss`):** pôster digital surreal/cinematográfico em abismo escuro (`#060911`), profundidade 3D, silhuetas com fones luminosos, painéis translúcidos/vórtice de ondas sonoras ou feixe volumétrico em Electric Cyan (`#00D9FF`), Amber/Orange (`#FF7A00` / `#FFD166`) e acentos `#ff2e55`.
+- **Fluxo de Composição:** gerar o fundo atmosférico `9:16` **sem texto** via `image-generator` e compor a tipografia, badges/HUDs (`[!] QUEUE_EMPTY`, `IDE_ONLINE`, `{ ılılı } SoundCode.dev`) e assinatura via HTML/CSS (`render_html_to_image`) para manter nitidez absoluta e zero erros de grafia.
+- **Área Livre de Sticker:** manter a faixa inferior (`y ~ 1420–1720px`) limpa e escura para receber a figurinha nativa de **Perguntas** / **Enquete** do Instagram sem poluição visual.
+- **Evitar:** mockups planos apenas de UI sem profundidade atmosférica ou cópias literais de formatos de terceiros.
