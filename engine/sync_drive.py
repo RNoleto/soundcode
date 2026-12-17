@@ -40,6 +40,7 @@ SONG_ORDER = [
     ("audioslave_original_fire", "01_Audioslave_Original_Fire"),
     ("memory_of_a_melody_mask", "02_Memory_of_a_Melody_Mask"),
     ("mudvayne_not_falling", "03_Mudvayne_Not_Falling"),
+    ("slipknot_duality", "04_Slipknot_Duality"),
 ]
 
 

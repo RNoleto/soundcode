@@ -1,0 +1,327 @@
+{
+  "slug": "slipknot_duality",
+  "artist": "Slipknot",
+  "track": "Duality",
+  "audio_start": 93.0,
+  "duration": 46.0,
+  "fps": 30,
+  "power_off_duration": 0.65,
+  "theme": {
+    "accent": "#ff2e55",
+    "accent_glow": "rgba(255, 46, 85, 0.90)",
+    "accent2": "#00d9ff",
+    "comment_bright": "#4ade80"
+  },
+  "editor": {
+    "active_tab": "duality.js",
+    "inactive_tab": "SoundCode.dev",
+    "breadcrumb": ["src", "JS duality.js", "() duality"],
+    "header_comment": "// SLIPKNOT · DUALITY",
+    "func_decl": "async function duality() {"
+  },
+  "thumb": {
+    "code_lines": [
+      "i.push(my.fingers).into(my.eyes);",
+      "onlyThing.slowlyStops(the.ache);",
+      "if (pain.goesOn) notGonna.makeIt();"
+    ]
+  },
+  "session_join": {
+    "at": 0.15,
+    "end_at": 1.05,
+    "user": "corey",
+    "color": "#ff2e55",
+    "text": "corey joined the session"
+  },
+  "inline_loading": [
+    {
+      "start_at": 4.70,
+      "fill_end": 7.55,
+      "end_at": 7.95,
+      "title": "BUILD · COMPILING",
+      "label": "loading duality.js · chorus()",
+      "done_label": "chorus ready · reality check"
+    }
+  ],
+  "inline_diagnostics": [
+    {
+      "start_at": 12.55,
+      "end_at": 15.20,
+      "anchor_line_no": 11,
+      "level": "error",
+      "squiggly": true,
+      "title": "ERROR · REALITY MISMATCH",
+      "message": "Found out the hard way — nothing is what it seems.",
+      "code": "soundcode(E_REALITY)",
+      "detail": "duality.js [11, 4] · SCREAM"
+    }
+  ],
+  "perf_live_panels": [
+    {
+      "start_at": 16.50,
+      "end_at": 26.50,
+      "anchor_line_no": 14,
+      "hl_line_no": 14,
+      "hl_word": "ache",
+      "title": "PERFORMANCE",
+      "left_label": "Pain",
+      "right_label": "Limit",
+      "foot_expr": "pain.stopped()",
+      "foot_val": "false",
+      "stages": [
+        {
+          "at": 16.50,
+          "badge": "LIVE",
+          "color": "#ffd166",
+          "glow": "rgba(255, 209, 102, 0.58)",
+          "hl_cls": "amber",
+          "left_from": 78,
+          "left_to": 98,
+          "left_suffix": "%",
+          "right_val": "100%",
+          "fill_from": 0.45,
+          "fill_to": 0.90,
+          "overflow_boost": 1.0
+        },
+        {
+          "at": 19.80,
+          "badge": "ACHE",
+          "color": "#ff8c42",
+          "glow": "rgba(255, 140, 66, 0.65)",
+          "hl_cls": "orange",
+          "left_from": 240,
+          "left_to": 640,
+          "left_suffix": "%",
+          "right_val": "1,000%",
+          "fill_from": 0.56,
+          "fill_to": 0.96,
+          "overflow_boost": 1.08
+        },
+        {
+          "at": 22.80,
+          "badge": "OVERLOAD",
+          "color": "#ff2e55",
+          "glow": "rgba(255, 46, 85, 0.90)",
+          "hl_cls": "",
+          "left_from": 2400,
+          "left_to": 9493,
+          "left_suffix": "%",
+          "right_val": "∞",
+          "fill_from": 1.02,
+          "fill_to": 1.44,
+          "overflow_boost": 1.32
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "l1",
+      "line_no": 3,
+      "t_start": 1.15,
+      "t_end": 2.50,
+      "user": "clean",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": "putMe.back(together)"
+    },
+    {
+      "id": "l2",
+      "line_no": 4,
+      "t_start": 2.60,
+      "t_end": 4.35,
+      "indent_guide": true,
+      "user": "clean",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": ".or(separate(skin, bone));"
+    },
+    {
+      "id": "l3",
+      "line_no": 6,
+      "t_start": 4.50,
+      "t_end": 5.90,
+      "user": "clean",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": "leaveMe(all.thePieces)"
+    },
+    {
+      "id": "l4",
+      "line_no": 7,
+      "t_start": 6.00,
+      "t_end": 7.55,
+      "indent_guide": true,
+      "user": "clean",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": ".then(leaveMe.alone);"
+    },
+    {
+      "id": "l5",
+      "line_no": 9,
+      "t_start": 7.75,
+      "t_end": 9.95,
+      "user": "clean",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": "tellMe(reality.beats(dream));"
+    },
+    {
+      "id": "l6",
+      "line_no": 10,
+      "t_start": 10.25,
+      "t_end": 12.35,
+      "user": "corey",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.85)",
+      "code": "foundOut(the.hardWay);"
+    },
+    {
+      "id": "l7",
+      "line_no": 11,
+      "t_start": 12.45,
+      "t_end": 14.85,
+      "indent_guide": true,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.90)",
+      "hl_word": "seems",
+      "code": "nothing.is(whatIt.seems);"
+    },
+    {
+      "id": "l8",
+      "line_no": 13,
+      "t_start": 15.40,
+      "t_end": 19.65,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.90)",
+      "hl_word": "eyes",
+      "code": "i.push(my.fingers).into(my.eyes);"
+    },
+    {
+      "id": "l9",
+      "line_no": 14,
+      "t_start": 20.30,
+      "t_end": 25.85,
+      "indent_guide": true,
+      "user": "scream",
+      "user_color": "#ff5400",
+      "user_glow": "rgba(255, 84, 0, 0.90)",
+      "hl_word": "ache",
+      "code": "onlyThing.slowlyStops(the.ache);"
+    },
+    {
+      "id": "l10",
+      "line_no": 16,
+      "t_start": 26.85,
+      "t_end": 32.55,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.90)",
+      "hl_word": "iTake",
+      "code": "madeOf(all.theThings.iTake);"
+    },
+    {
+      "id": "l11",
+      "line_no": 17,
+      "t_start": 33.30,
+      "t_end": 35.35,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.90)",
+      "code": "jesus.it(neverEnds);"
+    },
+    {
+      "id": "l12",
+      "line_no": 18,
+      "t_start": 35.50,
+      "t_end": 38.65,
+      "cursor_end": 39.40,
+      "indent_guide": true,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.90)",
+      "code": "pain.worksItsWay = \"inside\";",
+      "ts_error": {
+        "squiggly_at": 36.70,
+        "popup_at": 36.90,
+        "end_at": 39.40,
+        "target_expr": "pain.worksItsWay",
+        "message": "RangeError: Pain cannot be terminated — works its way inside.",
+        "code": "ts(2540)"
+      }
+    },
+    {
+      "id": "l13",
+      "line_no": 20,
+      "t_start": 39.85,
+      "t_end": 41.65,
+      "user": "corey",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.85)",
+      "code": "if (the.pain.goesOn)"
+    },
+    {
+      "id": "l14",
+      "line_no": 21,
+      "t_start": 41.80,
+      "t_end": 43.65,
+      "cursor_end": 45.35,
+      "indent_guide": true,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.90)",
+      "hl_word": "makeIt",
+      "code": "notGonna.makeIt();"
+    }
+  ],
+  "peek_definition": {
+    "start_at": 27.30,
+    "end_at": 33.10,
+    "anchor_line_no": 16,
+    "file": "duality.js",
+    "loc": "31:7",
+    "lines": [
+      {"no": 31, "code": "const duality = Object.freeze({"},
+      {"no": 32, "code": "  ache: \"temporary\","},
+      {"no": 33, "code": "  painEnds: false // never ends"},
+      {"no": 34, "code": "});"}
+    ]
+  },
+  "watch_panels": [
+    {
+      "start_at": 27.80,
+      "end_at": 33.10,
+      "items": [
+        {
+          "expr": "duality.ache",
+          "val": "\"slowing\"",
+          "color": "#ffd166",
+          "mutate_at": 30.40,
+          "mutated_val": "\"OVERFLOW\"",
+          "mutated_color": "#ff2e55"
+        },
+        {"expr": "pain.ends", "val": "false", "color": "#ff5400", "appear_at": 28.90}
+      ]
+    }
+  ],
+  "terminal": {
+    "start_at": 41.75,
+    "anchor_line_no": 21,
+    "problems_count": 1,
+    "command": "node duality.js",
+    "error_at": 42.10,
+    "error_level": "error",
+    "error_title": "Error",
+    "error_message": "Pain goes on — not gonna make it.",
+    "wave_start_at": 42.20,
+    "wave_color": "#ff2e55",
+    "wave_glow": "rgba(255, 46, 85, 0.90)",
+    "loop_at": 44.05,
+    "loop_command": "duality();",
+    "loop_sub_at": 44.55,
+    "loop_sub": "starting loop... // Slipknot"
+  }
+}
