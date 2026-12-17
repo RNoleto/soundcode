@@ -1,0 +1,246 @@
+{
+  "slug": "benson_boone_beautiful_things",
+  "artist": "Benson Boone",
+  "track": "Beautiful Things",
+  "audio_start": 70.0,
+  "duration": 42.0,
+  "fps": 30,
+  "power_off_duration": 0.65,
+  "theme": {
+    "accent": "#ff2e55",
+    "accent_glow": "rgba(255, 46, 85, 0.90)",
+    "accent2": "#00d9ff",
+    "comment_bright": "#4ade80"
+  },
+  "editor": {
+    "active_tab": "beautifulThings.js",
+    "inactive_tab": "SoundCode.dev",
+    "breadcrumb": ["src", "JS beautifulThings.js", "() holdOn"],
+    "header_comment": "// BENSON BOONE · BEAUTIFUL THINGS",
+    "func_decl": "async function holdOn() {"
+  },
+  "thumb": {
+    "code_lines": [
+      "await voice.plead(\"PLEASE STAY!\");",
+      "i.want(you).need(you).ohGod();",
+      "dontTake(these.beautifulThings);"
+    ]
+  },
+  "session_join": {
+    "at": 0.20,
+    "end_at": 1.60,
+    "user": "benson",
+    "color": "#00d9ff",
+    "text": "benson joined the session"
+  },
+  "inline_loading": [
+    {
+      "start_at": 0.50,
+      "fill_end": 2.45,
+      "end_at": 2.75,
+      "title": "BUILD · COMPILING",
+      "label": "loading beautifulThings.js · preChorus()",
+      "done_label": "heartbeat synced · don't lose you"
+    }
+  ],
+  "inline_diagnostics": [
+    {
+      "start_at": 13.00,
+      "end_at": 16.10,
+      "anchor_line_no": 6,
+      "level": "warning",
+      "squiggly": true,
+      "title": "WARNING · FRAGILE_STATE",
+      "message": "Fear of losing everything is rising.",
+      "code": "soundcode(W_FEAR)",
+      "detail": "beautifulThings.js [6, 2] · PRE-CHORUS"
+    }
+  ],
+  "perf_live_panels": [
+    {
+      "start_at": 16.40,
+      "end_at": 30.20,
+      "anchor_line_no": 10,
+      "hl_line_no": 10,
+      "hl_word": "beautifulThings",
+      "title": "PERFORMANCE",
+      "left_label": "Emotion",
+      "right_label": "Limit",
+      "foot_expr": "fear.resolved()",
+      "foot_val": "false",
+      "stages": [
+        {
+          "at": 16.40,
+          "badge": "LIVE",
+          "color": "#ffd166",
+          "glow": "rgba(255, 209, 102, 0.60)",
+          "hl_cls": "amber",
+          "left_from": 82,
+          "left_to": 98,
+          "left_suffix": "%",
+          "right_val": "100%",
+          "fill_from": 0.45,
+          "fill_to": 0.90,
+          "overflow_boost": 1.0
+        },
+        {
+          "at": 19.80,
+          "badge": "SURGE",
+          "color": "#ff8c42",
+          "glow": "rgba(255, 140, 66, 0.72)",
+          "hl_cls": "orange",
+          "left_from": 240,
+          "left_to": 720,
+          "left_suffix": "%",
+          "right_val": "1,000%",
+          "fill_from": 0.58,
+          "fill_to": 0.98,
+          "overflow_boost": 1.08
+        },
+        {
+          "at": 26.40,
+          "badge": "OVERLOAD",
+          "color": "#ff2e55",
+          "glow": "rgba(255, 46, 85, 0.92)",
+          "hl_cls": "",
+          "left_from": 2400,
+          "left_to": 9493,
+          "left_suffix": "%",
+          "right_val": "∞",
+          "fill_from": 1.02,
+          "fill_to": 1.44,
+          "overflow_boost": 1.32
+        }
+      ]
+    }
+  ],
+  "peek_definition": {
+    "start_at": 30.60,
+    "end_at": 36.40,
+    "anchor_line_no": 12,
+    "file": "memory.js",
+    "line_no": "14:5",
+    "code_lines": [
+      "const beautifulThings = Object.freeze({",
+      "  gratitude: true,",
+      "  fearOfLoss: Infinity",
+      "});"
+    ]
+  },
+  "watch_panels": [
+    {
+      "start_at": 31.20,
+      "end_at": 36.40,
+      "anchor_line_no": 12,
+      "expr": "you.stayed",
+      "val_before": "pending",
+      "val_after": "true",
+      "mutate_at": 34.00
+    }
+  ],
+  "terminal": {
+    "start_at": 37.20,
+    "problems_count": 1,
+    "command": "node beautifulThings.js",
+    "error_title": "RangeError: Cannot let go of beautifulThings",
+    "error_message": "at holdOn (beautifulThings.js:14:5) // please don't take",
+    "wave_start_at": 37.80,
+    "loop_at": 39.80,
+    "loop_command": "await prayer.repeat();",
+    "loop_sub": "holding on..."
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "line_no": 3,
+      "t_start": 2.80,
+      "t_end": 5.50,
+      "user": "benson",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": "please.stay();"
+    },
+    {
+      "id": "l2",
+      "line_no": 4,
+      "t_start": 6.80,
+      "t_end": 9.40,
+      "user": "benson",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": "i.want(you).need(you).ohGod();"
+    },
+    {
+      "id": "l3",
+      "line_no": 5,
+      "t_start": 9.60,
+      "t_end": 12.10,
+      "user": "benson",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": "dontTake("
+    },
+    {
+      "id": "l4",
+      "line_no": 6,
+      "t_start": 12.40,
+      "t_end": 15.90,
+      "indent_guide": true,
+      "user": "benson",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": "these.beautifulThings(i.haveGot));"
+    },
+    {
+      "id": "l5",
+      "line_no": 8,
+      "t_start": 16.40,
+      "t_end": 19.40,
+      "user": "benson",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "await voice.plead(\"PLEASE STAY!\");"
+    },
+    {
+      "id": "l6",
+      "line_no": 9,
+      "t_start": 19.80,
+      "t_end": 23.10,
+      "user": "benson",
+      "user_color": "#ff8c42",
+      "user_glow": "rgba(255, 140, 66, 0.90)",
+      "code": "i.want(you).need(you).ohGod();"
+    },
+    {
+      "id": "l7",
+      "line_no": 10,
+      "t_start": 23.40,
+      "t_end": 29.80,
+      "indent_guide": true,
+      "user": "benson",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.95)",
+      "code": "dontTake(these.beautifulThings(i.haveGot));"
+    },
+    {
+      "id": "l8",
+      "line_no": 12,
+      "t_start": 30.40,
+      "t_end": 36.20,
+      "user": "benson",
+      "user_color": "#4ade80",
+      "user_glow": "rgba(74, 222, 128, 0.85)",
+      "code": "// oh... ooh... (holding every moment)"
+    },
+    {
+      "id": "l9",
+      "line_no": 14,
+      "t_start": 37.00,
+      "t_end": 40.60,
+      "user": "benson",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": "return please.dontTake(them);"
+    }
+  ]
+}

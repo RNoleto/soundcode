@@ -503,7 +503,7 @@ body {{
 .ide-3d {{
   width: 920px; background: linear-gradient(180deg, #10182b 0%, #090d18 100%);
   border: 2px solid rgba(0, 217, 255, 0.34); border-top: 5px solid #FF7A00;
-  border-radius: 16px; overflow: visible;
+  border-radius: 16px; overflow: hidden;
   transform: perspective(1000px) rotateX(4deg) rotateY(-5deg) rotateZ(-1.5deg);
   box-shadow: 0 42px 110px rgba(0,0,0,0.95), 0 0 68px rgba(0, 217, 255, 0.18);
 }}
@@ -518,12 +518,12 @@ body {{
 .c-row {{ display: flex; align-items: center; gap: 22px; font-size: 33px; line-height: 54px; white-space: nowrap; overflow: hidden; }}
 .ln {{ color: #4b6282; font-size: 26px; width: 42px; text-align: right; }}
 .cd {{ color: #e8f4ff; font-weight: 700; }}
-.perf-blk {{ padding: 20px 30px 24px; position: relative; overflow: visible; }}
+.perf-blk {{ padding: 20px 30px 24px; position: relative; overflow: hidden; }}
 .metrics {{ display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 14px; }}
 .m-lbl {{ font-size: 23px; color: #8da9c9; font-weight: 700; }}
 .m-val-l {{ font-size: 68px; font-weight: 900; color: #ffffff; line-height: 1; }}
 .m-val-r {{ font-size: 96px; font-weight: 400; color: #FF7A00; line-height: 0.78; text-shadow: 0 0 32px rgba(255,122,0,0.85); }}
-.wave-overflow {{ margin: 10px -85px 14px 0; }}
+.wave-overflow {{ margin: 10px 0 14px 0; overflow: hidden; }}
 .foot-row {{
   display: flex; justify-content: space-between; padding-top: 14px;
   border-top: 1px solid rgba(255,255,255,0.09); font-size: 27px; font-weight: 800;
@@ -627,7 +627,7 @@ body {{
   width: 615px; z-index: 10;
   background: linear-gradient(180deg, #10182b 0%, #090d18 100%);
   border: 2px solid rgba(0,217,255,0.36); border-top: 5px solid #FF7A00;
-  border-radius: 16px; overflow: visible;
+  border-radius: 16px; overflow: hidden;
   transform: perspective(900px) rotateY(-9deg) rotateZ(1.5deg);
   box-shadow: 0 34px 96px rgba(0,0,0,0.94), 0 0 60px rgba(0,217,255,0.18);
 }}
@@ -641,12 +641,12 @@ body {{
 .c-row {{ display: flex; align-items: center; gap: 14px; font-size: 24px; line-height: 40px; white-space: nowrap; overflow: hidden; }}
 .ln {{ color: #4b6282; font-size: 20px; width: 32px; text-align: right; }}
 .cd {{ color: #e8f4ff; font-weight: 700; }}
-.perf-blk {{ padding: 16px 22px 20px; overflow: visible; }}
+.perf-blk {{ padding: 16px 22px 20px; overflow: hidden; }}
 .metrics {{ display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 10px; }}
 .m-lbl {{ font-size: 18px; color: #8da9c9; font-weight: 700; }}
 .m-val-l {{ font-size: 52px; font-weight: 900; color: #ffffff; line-height: 1; }}
 .m-val-r {{ font-size: 74px; font-weight: 400; color: #FF7A00; line-height: 0.78; text-shadow: 0 0 26px rgba(255,122,0,0.85); }}
-.wave-ov {{ margin: 8px -60px 10px 0; }}
+.wave-ov {{ margin: 8px 0 10px 0; overflow: hidden; }}
 .err-line {{ font-size: 21px; font-weight: 800; color: #FFD166; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); }}
 </style></head><body>
   <div class="dot-matrix"></div>
