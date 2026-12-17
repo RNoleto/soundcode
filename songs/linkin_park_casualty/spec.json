@@ -1,0 +1,327 @@
+{
+  "slug": "linkin_park_casualty",
+  "artist": "Linkin Park",
+  "track": "Casualty",
+  "audio_start": 36.2,
+  "duration": 39.5,
+  "fps": 30,
+  "power_off_duration": 0.65,
+  "theme": {
+    "accent": "#ff2e55",
+    "accent_glow": "rgba(255, 46, 85, 0.90)",
+    "accent2": "#00d9ff",
+    "comment_bright": "#4ade80"
+  },
+  "editor": {
+    "active_tab": "casualty.js",
+    "inactive_tab": "SoundCode.dev",
+    "breadcrumb": ["src", "JS casualty.js", "() letMeOut"],
+    "header_comment": "// LINKIN PARK · CASUALTY (MIKE & EMILY)",
+    "func_decl": "async function letMeOut() {"
+  },
+  "thumb": {
+    "code_lines": [
+      "letMeOut(); setMeFree();",
+      "knowAll(secrets.youKeep);",
+      "wontBe(your.casualty);"
+    ]
+  },
+  "session_join": {
+    "at": 0.06,
+    "end_at": 0.78,
+    "user": "mike",
+    "color": "#00d9ff",
+    "text": "mike & emily joined the session"
+  },
+  "inline_loading": [
+    {
+      "start_at": 0.08,
+      "fill_end": 0.65,
+      "end_at": 0.78,
+      "title": "BUILD · COMPILING",
+      "label": "establishing signal · casualty.js",
+      "done_label": "signal locked · Linkin Park",
+      "run_badge": "SYNCING",
+      "done_badge": "READY",
+      "color": "#00d9ff",
+      "glow": "rgba(0, 217, 255, 0.30)"
+    },
+    {
+      "start_at": 4.25,
+      "fill_end": 6.10,
+      "end_at": 6.30,
+      "title": "VOCAL_BUFFER · CHARGING_ESCAPE",
+      "label": "buffering matterOfTime -> overload()...",
+      "done_label": "MAX_GAIN_REACHED · DROP!",
+      "run_badge": "CHARGING",
+      "done_badge": "PEAK",
+      "color": "#ff2e55",
+      "glow": "rgba(255, 46, 85, 0.35)"
+    }
+  ],
+  "perf_live_panels": [
+    {
+      "start_at": 6.35,
+      "end_at": 19.80,
+      "anchor_line_no": 9,
+      "hl_line_no": 9,
+      "hl_word": "casualty",
+      "title": "PROFILER · CASUALTY_OVERLOAD",
+      "left_label": "scream.gain",
+      "right_label": "limit",
+      "foot_expr": "isCasualty()",
+      "foot_val": "false",
+      "stages": [
+        {
+          "at": 6.35,
+          "badge": "LIVE",
+          "color": "#ffd166",
+          "glow": "rgba(255, 209, 102, 0.60)",
+          "hl_cls": "amber",
+          "left_from": 88,
+          "left_to": 98,
+          "left_suffix": "%",
+          "right_val": "100%",
+          "fill_from": 0.50,
+          "fill_to": 0.92,
+          "overflow_boost": 1.0
+        },
+        {
+          "at": 10.00,
+          "badge": "SURGE",
+          "color": "#ff8c42",
+          "glow": "rgba(255, 140, 66, 0.72)",
+          "hl_cls": "orange",
+          "left_from": 340,
+          "left_to": 860,
+          "left_suffix": "%",
+          "right_val": "1,000%",
+          "fill_from": 0.64,
+          "fill_to": 0.98,
+          "overflow_boost": 1.12
+        },
+        {
+          "at": 15.60,
+          "badge": "OVERLOAD",
+          "color": "#ff2e55",
+          "glow": "rgba(255, 46, 85, 0.92)",
+          "hl_cls": "",
+          "left_from": 3100,
+          "left_to": 9493,
+          "left_suffix": "%",
+          "right_val": "∞",
+          "fill_from": 1.06,
+          "fill_to": 1.44,
+          "overflow_boost": 1.32
+        }
+      ]
+    }
+  ],
+  "inline_diagnostics": [
+    {
+      "start_at": 20.30,
+      "end_at": 25.80,
+      "anchor_line_no": 11,
+      "level": "warning",
+      "squiggly": true,
+      "title": "WARNING · FIRST_BLOOD",
+      "message": "Playing God — closing the doors.",
+      "code": "soundcode(W_DOOR)",
+      "detail": "casualty.js [11, 2] · VERSE_2"
+    }
+  ],
+  "peek_definition": {
+    "start_at": 26.20,
+    "end_at": 31.80,
+    "anchor_line_no": 12,
+    "file": "casualty.js",
+    "line_no": "18:4",
+    "code_lines": [
+      "const status = Object.freeze({",
+      "  doorsOpen: false,",
+      "  casualty: false",
+      "});"
+    ]
+  },
+  "watch_panels": [
+    {
+      "start_at": 26.50,
+      "end_at": 31.80,
+      "anchor_line_no": 12,
+      "expr": "fedToDogs",
+      "val_before": "false",
+      "val_after": "true",
+      "mutate_at": 29.00
+    }
+  ],
+  "terminal": {
+    "start_at": 35.40,
+    "problems_count": 1,
+    "command": "node casualty.js",
+    "error_title": "Error: LET ME OUT! (I won't be your casualty)",
+    "error_message": "at letMeOut (casualty.js:18:4) // matter of time",
+    "wave_start_at": 35.80,
+    "loop_at": 37.20,
+    "loop_command": "setMeFree();",
+    "loop_sub": "breaking out..."
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "line_no": 3,
+      "t_start": 0.80,
+      "type_end": 2.30,
+      "t_end": 2.40,
+      "user": "mike",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "code": "if (!running) {"
+    },
+    {
+      "id": "l2",
+      "line_no": 4,
+      "t_start": 2.50,
+      "type_end": 4.00,
+      "t_end": 4.10,
+      "indent_guide": true,
+      "user": "emily",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "warn(\"something's coming\");"
+    },
+    {
+      "id": "l3",
+      "line_no": 5,
+      "t_start": 4.20,
+      "type_end": 6.00,
+      "t_end": 6.20,
+      "user": "mike",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "code": "} // matter of time"
+    },
+    {
+      "id": "l4",
+      "line_no": 6,
+      "t_start": 6.35,
+      "type_end": 9.30,
+      "t_end": 9.80,
+      "user": "emily",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.92)",
+      "code": "letMeOut(); setMeFree();"
+    },
+    {
+      "id": "l5",
+      "line_no": 7,
+      "t_start": 9.90,
+      "type_end": 12.60,
+      "t_end": 13.00,
+      "user": "emily",
+      "user_color": "#ff8c42",
+      "user_glow": "rgba(255, 140, 66, 0.90)",
+      "code": "knowAll(secrets.youKeep);"
+    },
+    {
+      "id": "l6",
+      "line_no": 8,
+      "t_start": 13.10,
+      "type_end": 15.20,
+      "t_end": 15.60,
+      "user": "emily",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.92)",
+      "code": "iWontBe();"
+    },
+    {
+      "id": "l7",
+      "line_no": 9,
+      "t_start": 15.70,
+      "type_end": 18.80,
+      "t_end": 19.80,
+      "indent_guide": true,
+      "user": "emily",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.95)",
+      "code": "wontBe(your.casualty);"
+    },
+    {
+      "id": "l8",
+      "line_no": 10,
+      "t_start": 20.30,
+      "type_end": 22.80,
+      "t_end": 23.10,
+      "user": "mike",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "code": "firstBlood.drawn(byYou);"
+    },
+    {
+      "id": "l9",
+      "line_no": 11,
+      "t_start": 23.20,
+      "type_end": 25.60,
+      "t_end": 25.90,
+      "user": "mike",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "code": "play(god); // no mercy"
+    },
+    {
+      "id": "l10",
+      "line_no": 12,
+      "t_start": 26.00,
+      "type_end": 30.20,
+      "t_end": 31.80,
+      "indent_guide": true,
+      "user": "mike",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.90)",
+      "code": "doors.close(); fedTo(dogs);"
+    },
+    {
+      "id": "l11",
+      "line_no": 13,
+      "t_start": 32.10,
+      "type_end": 33.40,
+      "t_end": 33.60,
+      "user": "mike",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "code": "// !running"
+    },
+    {
+      "id": "l12",
+      "line_no": 14,
+      "t_start": 33.70,
+      "type_end": 35.00,
+      "t_end": 35.20,
+      "user": "emily",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "// something's coming!"
+    },
+    {
+      "id": "l13",
+      "line_no": 15,
+      "t_start": 35.30,
+      "type_end": 36.60,
+      "t_end": 36.80,
+      "user": "mike",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "code": "// matter of time"
+    },
+    {
+      "id": "l14",
+      "line_no": 16,
+      "t_start": 37.00,
+      "type_end": 38.60,
+      "t_end": 38.85,
+      "user": "emily",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.95)",
+      "code": "throw new Error(\"LET ME OUT!\");"
+    }
+  ]
+}

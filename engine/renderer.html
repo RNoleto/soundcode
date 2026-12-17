@@ -153,9 +153,11 @@
   #code-scroll { position: relative; will-change: transform; }
 
   .code-row {
-    display: flex; align-items: center;
-    min-height: 82px; font-size: 46px; line-height: 82px;
-    white-space: pre; position: relative; border-radius: 8px; padding-right: 24px;
+    display: flex; align-items: flex-start;
+    min-height: 82px; font-size: 46px; line-height: 76px;
+    white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word;
+    position: relative; border-radius: 8px; padding-right: 42px;
+    max-width: 1120px;
   }
   .code-row.active-row { background: rgba(255, 255, 255, 0.042); }
   .code-row.perf-active-row {
@@ -193,6 +195,7 @@
 
   .code-text {
     position: relative; display: inline-block; font-weight: 600;
+    max-width: 960px; white-space: pre-wrap; word-break: break-word;
     text-shadow: 0 0 14px rgba(255, 255, 255, 0.08);
   }
 
@@ -1426,14 +1429,16 @@ window.renderFrame = function(frameIdx) {
     targetRotY = (activeWatch ? -3.6 : 4.4) + Math.cos(t * 0.75) * 2.2;
     targetRotX = 2.8 + Math.sin(t * 0.65) * 0.9;
   } else {
-    targetScrollY = Math.max(0, (activeRowIndex - 4) * 82);
-    targetPanX = 92 - Math.min(26, cursorCharCol) * 5.2 + Math.sin(t * 0.95) * 18;
+    const wrappedCol = cursorCharCol % 34;
+    const extraWrapRows = Math.floor(cursorCharCol / 34);
+    targetScrollY = Math.max(0, (activeRowIndex + extraWrapRows - 4) * 80);
+    targetPanX = 128 - wrappedCol * 9.8 + Math.sin(t * 0.95) * 14;
     targetPanY = 85 - Math.min(4, activeRowIndex) * 12 + Math.cos(t * 0.85) * 14;
     const side = activeVerseIdx % 2 === 0 ? 1 : -1;
-    targetZoom = 1.12 + (cursorCharCol > 18 ? 0.035 : 0.0) + Math.sin(t * 1.25) * 0.035 + bass * 0.022;
-    targetRotZ = side * 2.6 + Math.sin(t * 1.05) * 1.6;
-    targetRotY = side * 5.4 + Math.cos(t * 0.9) * 2.8;
-    targetRotX = 3.0 + Math.sin(t * 0.75) * 1.2;
+    targetZoom = 1.13 + (wrappedCol > 14 ? 0.03 : 0.0) + Math.sin(t * 1.25) * 0.032 + bass * 0.022;
+    targetRotZ = side * 2.5 + Math.sin(t * 1.05) * 1.5;
+    targetRotY = side * 5.2 + Math.cos(t * 0.9) * 2.6;
+    targetRotX = 3.0 + Math.sin(t * 0.75) * 1.1;
   }
 
   const kCam = 0.16;
