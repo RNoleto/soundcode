@@ -5,16 +5,16 @@
 
 ## Legenda (copiar e colar)
 ```text
-[001] Original Fire — Audioslave
+[002] Original Fire — Audioslave (Lyrics as JavaScript Code)
 $ node fire.js
 
-Chris Cornell pushing the Riot monitor past 9,493% until the IDE throws an uncaught error.
-Which Audioslave or Soundgarden track compiles next?
+Chris Cornell's vocals pushing the Riot monitor past 9,493% inside a live 3D VS Code IDE until the runtime throws an uncaught error.
+Which Audioslave or Soundgarden classic should compile next? Drop it below: $ request("Artist - Song");
 
 #Audioslave #OriginalFire #ChrisCornell #JavaScript #SoundCodeDev
 ```
 
 ## Comentário Fixado (Pinned Comment)
 ```text
-Error: Original fire has died and gone. // Still throws goosebumps every runtime. Drop your next track: $ request("Artist - Song");
+Error: Original fire has died and gone. // Still gives goosebumps on every runtime. Which rock classic should compile next? $ request("Artist - Song");
 ```

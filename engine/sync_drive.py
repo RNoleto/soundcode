@@ -157,6 +157,7 @@ def collect_song_files(song_dir: Path, slug: str) -> list[Path]:
         song_dir / "publish_meta.json",
         song_dir / "instagram_pack.md",
         song_dir / "youtube_upload_log.json",
+        song_dir / "instagram_upload_log.json",
     ]
     return [p for p in candidates if p.exists()]
 
@@ -223,6 +224,7 @@ def main():
     brand_id = get_or_create_folder(service, ch_id, "Identidade do Canal")
     hl_id = get_or_create_folder(service, brand_id, "instagram_highlights")
 
+    existing_links = json.loads(LINKS_OUT_PATH.read_text(encoding="utf-8")) if LINKS_OUT_PATH.exists() else {}
     links_data = {
         "channel": CHANNEL_FOLDER_NAME,
         "root_folder_id": ch_id,
@@ -233,9 +235,9 @@ def main():
             "identidade_visual": {"id": brand_id, "url": f"https://drive.google.com/drive/folders/{brand_id}"},
             "instagram_highlights": {"id": hl_id, "url": f"https://drive.google.com/drive/folders/{hl_id}"},
         },
-        "identidade": {},
-        "config": {},
-        "songs": {},
+        "identidade": existing_links.get("identidade", {}) if args.song else {},
+        "config": existing_links.get("config", {}) if args.song else {},
+        "songs": existing_links.get("songs", {}) if args.song else {},
     }
 
     if not args.song:

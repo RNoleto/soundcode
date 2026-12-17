@@ -284,10 +284,11 @@ def publish_reel(slug: str, video_url: str | None = None, cover_url: str | None 
     if not data["mp4"].exists():
         raise FileNotFoundError(f"MP4 ausente: {data['mp4']}")
 
+    mp4_bytes = data["mp4"].read_bytes()
     print("=" * 72, flush=True)
     print(f"📱 INSTAGRAM REELS · {slug} (@soundcode.dev)", flush=True)
     print("=" * 72, flush=True)
-    print(f"  Vídeo : {data['mp4'].name} ({data['mp4'].stat().st_size / (1024 * 1024):.1f} MB)", flush=True)
+    print(f"  Vídeo : {data['mp4'].name} ({len(mp4_bytes) / (1024 * 1024):.1f} MB)", flush=True)
     print(f"  Capa  : {data['cover'].name if data['cover'].exists() else '(frame automático)'}", flush=True)
     print(f"  Legenda:\n{data['caption']}\n", flush=True)
 
@@ -299,92 +300,103 @@ def publish_reel(slug: str, video_url: str | None = None, cover_url: str | None 
     ig_id = creds["ig_user_id"]
     token = creds["access_token"].strip()
     base = get_graph_base(token)
-    gh_token = creds.get("github_token", "").strip()
-    temp_assets: list[int] = []
 
-    try:
-        if not video_url:
-            if not gh_token:
-                raise ValueError(
-                    "Informe --video-url (URL HTTPS direta do MP4) ou adicione 'github_token' em "
-                    "config/credentials/instagram_creds.json para staging gratuito via GitHub Releases."
-                )
-            print("⬆️  Hospedando MP4 temporariamente em GitHub Release (grátis)...", flush=True)
-            video_url, vid_aid = upload_temp_github_asset(gh_token, data["mp4"], "video/mp4")
-            temp_assets.append(vid_aid)
-            if not cover_url and data["cover"].exists():
-                # Capa já está versionada no GitHub main (raw URL gratuita!)
-                cover_url = f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/songs/{slug}/{data['cover'].name}"
+    if not cover_url and data["cover"].exists():
+        # Capa já está versionada no GitHub main (raw URL HTTPS direta e gratuita!)
+        cover_url = f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/songs/{slug}/{data['cover'].name}"
 
-        print(f"📦 Criando container de Reel na Meta API ({base})...", flush=True)
-        payload = {
-            "media_type": "REELS",
-            "video_url": video_url,
-            "caption": data["caption"],
-            "share_to_feed": "true",
-            "access_token": token,
-        }
-        if cover_url:
-            payload["cover_url"] = cover_url
+    payload = {
+        "media_type": "REELS",
+        "caption": data["caption"],
+        "share_to_feed": "true",
+        "access_token": token,
+    }
+    if cover_url:
+        payload["cover_url"] = cover_url
 
+    if video_url:
+        payload["video_url"] = video_url
+        print(f"📦 Criando container de Reel via URL ({base})...", flush=True)
         created = http_json(f"{base}/{ig_id}/media", method="POST", data=payload)
         creation_id = created["id"]
-        print(f"  Container criado: {creation_id}. Aguardando processamento da Meta...", flush=True)
-
-        for _ in range(45):
-            st = http_json(
-                f"{base}/{creation_id}?fields=status_code,status&access_token={urllib.parse.quote(token)}"
-            )
-            code = st.get("status_code")
-            if code == "FINISHED":
-                break
-            if code in ("ERROR", "EXPIRED"):
-                raise RuntimeError(f"Meta falhou ao processar vídeo: {st}")
-            time.sleep(5)
-        else:
-            raise TimeoutError("Tempo limite aguardando processamento do Reel pela Meta.")
-
-        print("🚀 Publicando Reel em @soundcode.dev...", flush=True)
-        pub = http_json(
-            f"{base}/{ig_id}/media_publish",
+    else:
+        payload["upload_type"] = "resumable"
+        print(f"📦 Criando container Resumable Upload na Meta ({base})...", flush=True)
+        created = http_json(f"{base}/{ig_id}/media", method="POST", data=payload)
+        creation_id = created["id"]
+        upload_uri = created.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v21.0/{creation_id}"
+        print(f"⬆️  Enviando MP4 direto para os servidores da Meta ({len(mp4_bytes) / (1024 * 1024):.1f} MB)...", flush=True)
+        up_req = urllib.request.Request(
+            upload_uri,
+            data=mp4_bytes,
+            headers={
+                "Authorization": f"OAuth {token}",
+                "offset": "0",
+                "file_size": str(len(mp4_bytes)),
+                "User-Agent": "SoundCodeDev-IG-Uploader/1.0",
+            },
             method="POST",
-            data={"creation_id": creation_id, "access_token": token},
         )
-        media_id = pub["id"]
-        permalink_info = http_json(
-            f"{base}/{media_id}?fields=id,permalink&access_token={urllib.parse.quote(token)}"
+        try:
+            with urllib.request.urlopen(up_req, timeout=300) as resp:
+                up_res = json.loads(resp.read().decode("utf-8") or "{}")
+                print(f"  ✓ Upload concluído: {up_res}", flush=True)
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="ignore")
+            raise RuntimeError(f"HTTP {e.code} no rupload.facebook.com: {err_body}") from e
+
+    print(f"  Container: {creation_id}. Aguardando processamento da Meta...", flush=True)
+
+    for _ in range(60):
+        st = http_json(
+            f"{base}/{creation_id}?fields=status_code,status&access_token={urllib.parse.quote(token)}"
         )
-        permalink = permalink_info.get("permalink", "")
+        code = st.get("status_code")
+        if code == "FINISHED":
+            break
+        if code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Meta falhou ao processar vídeo: {st}")
+        time.sleep(5)
+    else:
+        raise TimeoutError("Tempo limite aguardando processamento do Reel pela Meta.")
 
-        # Publica comentário fixado (pinned comment precisa ser fixado no app, mas já vai postado!)
-        comment_id = None
-        if data["pinned_comment"]:
-            try:
-                c_res = http_json(
-                    f"{base}/{media_id}/comments",
-                    method="POST",
-                    data={"message": data["pinned_comment"], "access_token": token},
-                )
-                comment_id = c_res.get("id")
-                print(f"💬 Comentário inicial postado (ID: {comment_id}) — basta fixar no app.", flush=True)
-            except Exception as e:
-                print(f"⚠️  Não foi possível postar o comentário automático: {e}", flush=True)
+    print("🚀 Publicando Reel em @soundcode.dev...", flush=True)
+    pub = http_json(
+        f"{base}/{ig_id}/media_publish",
+        method="POST",
+        data={"creation_id": creation_id, "access_token": token},
+    )
+    media_id = pub["id"]
+    permalink_info = http_json(
+        f"{base}/{media_id}?fields=id,permalink&access_token={urllib.parse.quote(token)}"
+    )
+    permalink = permalink_info.get("permalink", "")
 
-        result = {
-            "slug": slug,
-            "media_id": media_id,
-            "permalink": permalink,
-            "comment_id": comment_id,
-            "published_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        }
-        log_path = song_dir / "instagram_upload_log.json"
-        log_path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"\n✓ Reel publicado com sucesso! {permalink}", flush=True)
-        return result
-    finally:
-        if gh_token:
-            for aid in temp_assets:
-                delete_temp_github_asset(gh_token, aid)
+    # Publica comentário inicial (pinned comment precisa ser fixado no app, mas já vai postado se houver permissão)
+    comment_id = None
+    if data["pinned_comment"]:
+        try:
+            c_res = http_json(
+                f"{base}/{media_id}/comments",
+                method="POST",
+                data={"message": data["pinned_comment"], "access_token": token},
+            )
+            comment_id = c_res.get("id")
+            print(f"💬 Comentário inicial postado (ID: {comment_id}) — basta fixar no app.", flush=True)
+        except Exception as e:
+            print(f"⚠️  Comentário automático não postado (adicione 'instagram_manage_comments' se quiser): {e}", flush=True)
+
+    result = {
+        "slug": slug,
+        "media_id": media_id,
+        "permalink": permalink,
+        "comment_id": comment_id,
+        "published_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    log_path = song_dir / "instagram_upload_log.json"
+    log_path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"\n✓ Reel publicado com sucesso! {permalink}", flush=True)
+    return result
 
 
 def main():
