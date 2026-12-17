@@ -1410,13 +1410,13 @@ window.renderFrame = function(frameIdx) {
   cam.rotY = lerp(cam.rotY, targetRotY, 0.12);
   cam.rotX = lerp(cam.rotX, targetRotX, 0.12);
 
-  const breathX = Math.sin(t * 1.7) * 5.5 + Math.cos(t * 2.9) * 2.8;
-  const breathY = Math.cos(t * 1.4) * 4.8 + Math.sin(t * 2.3) * 2.5;
-  const punchScale = impact * 0.068 + watchChangedFlash * 0.055;
-  const shakeAmp = impact > 0.34 ? impact * 15 : 0;
+  const breathX = Math.sin(t * 1.7) * 2.4 + Math.cos(t * 2.9) * 1.1;
+  const breathY = Math.cos(t * 1.4) * 2.0 + Math.sin(t * 2.3) * 1.0;
+  const punchScale = impact * 0.032 + watchChangedFlash * 0.030;
+  const shakeAmp = impact > 0.45 ? impact * 4.5 : 0;
   const shakeX = Math.sin(frameIdx * 2.7 + 0.4) * shakeAmp;
   const shakeY = Math.cos(frameIdx * 3.3 + 1.1) * shakeAmp * 0.8;
-  const impactRotZ = Math.sin(frameIdx * 1.9) * impact * 1.4;
+  const impactRotZ = Math.sin(frameIdx * 1.9) * impact * 0.35;
 
   document.getElementById("code-scroll").style.transform = `translateY(${(-cam.scrollY).toFixed(1)}px)`;
 
