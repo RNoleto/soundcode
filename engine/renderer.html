@@ -1235,18 +1235,34 @@ window.renderFrame = function(frameIdx) {
     needPerfLiveDraw = { fillRatio, col, glow, overflowBoost: plStage.overflow_boost || 1.0 };
   }
 
-  // D. Inline Peek Definition (Screenshot 0)
+  // D. Inline Peek Definition
   if (peekActive) {
     const pf = easeOutCubic((t - peek.start_at) / 0.22);
-    const pLines = peek.lines.map(pl => `<div class="peek-line"><span class="peek-no">${pl.no}</span><span>${highlightJS(pl.code)}</span></div>`).join("");
-    widgetHtml += `<div class="peek-card" style="opacity:${pf.toFixed(3)};transform:translateY(${((1-pf)*22).toFixed(1)}px)"><div class="peek-header"><div>Peek Definition <span class="peek-meta">${esc(peek.file)}  ${esc(peek.loc)}</span></div><span style="color:#8b949e">×</span></div><div class="peek-body">${pLines}</div></div>`;
+    const rawLines = Array.isArray(peek.lines)
+      ? peek.lines
+      : (Array.isArray(peek.code_lines)
+          ? peek.code_lines.map((c, idx) => ({ no: idx + 1, code: c }))
+          : []);
+    const pLines = rawLines.map(pl => `<div class="peek-line"><span class="peek-no">${pl.no ?? ""}</span><span>${highlightJS(pl.code || "")}</span></div>`).join("");
+    const pLoc = peek.loc || peek.line_no || "";
+    widgetHtml += `<div class="peek-card" style="opacity:${pf.toFixed(3)};transform:translateY(${((1-pf)*22).toFixed(1)}px)"><div class="peek-header"><div>Peek Definition <span class="peek-meta">${esc(peek.file || "")}  ${esc(pLoc)}</span></div><span style="color:#8b949e">×</span></div><div class="peek-body">${pLines}</div></div>`;
   }
 
-  // E. Inline Reactive WATCH Card (Screenshot 0)
+  // E. Inline Reactive WATCH Card
   let watchChangedFlash = 0;
   if (activeWatch) {
     const wf = easeOutCubic((t - activeWatch.start_at) / 0.22);
-    const itemsHtml = activeWatch.items.map(it => {
+    const rawItems = Array.isArray(activeWatch.items)
+      ? activeWatch.items
+      : (activeWatch.expr ? [{
+          expr: activeWatch.expr,
+          val: activeWatch.val_before ?? "pending",
+          mutated_val: activeWatch.val_after ?? "true",
+          mutate_at: activeWatch.mutate_at,
+          color: activeWatch.color,
+          mutated_color: activeWatch.mutated_color
+        }] : []);
+    const itemsHtml = rawItems.map(it => {
       if (it.appear_at && t < it.appear_at) return "";
       let val = it.val, col = it.color || "#ffd166", bg = "transparent";
       if (it.mutate_at && t >= it.mutate_at) {
@@ -1386,11 +1402,12 @@ window.renderFrame = function(frameIdx) {
     targetRotX = 2.6;
   } else if (peekActive) {
     targetScrollY = Math.max(0, (rows.length - 5) * 82);
-    targetZoom = 0.93 + 0.02 * Math.sin(t * 0.8);
-    targetPanX = 46 + Math.sin(t * 0.7) * 12;
-    targetPanY = -75 + Math.cos(t * 0.6) * 10;
-    targetRotZ = -2.2 + Math.sin(t * 0.5) * 1.0;
-    targetRotY = -3.4 + Math.cos(t * 0.45) * 2.0;
+    targetZoom = 0.93 + 0.025 * Math.sin(t * 0.9) + bass * 0.02;
+    targetPanX = 46 + Math.sin(t * 0.8) * 14;
+    targetPanY = -75 + Math.cos(t * 0.7) * 12;
+    targetRotZ = -2.2 + Math.sin(t * 0.75) * 1.2;
+    targetRotY = -3.4 + Math.cos(t * 0.65) * 2.4;
+    targetRotX = 2.8 + Math.sin(t * 0.6) * 0.9;
   } else if (activeDiag || activeLoad) {
     // Frame active line + inline diagnostic/loading card cleanly inside viewport with continuous motion
     targetScrollY = Math.max(0, (rows.length - 5) * 82);

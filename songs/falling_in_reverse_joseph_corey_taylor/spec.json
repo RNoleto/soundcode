@@ -2,8 +2,8 @@
   "slug": "falling_in_reverse_joseph_corey_taylor",
   "artist": "Falling In Reverse ft. Corey Taylor",
   "track": "Joseph (Corey Taylor)",
-  "audio_start": 124.0,
-  "duration": 32.0,
+  "audio_start": 125.2,
+  "duration": 30.8,
   "fps": 30,
   "power_off_duration": 0.65,
   "theme": {
@@ -16,7 +16,7 @@
     "active_tab": "joseph_corey.js",
     "inactive_tab": "SoundCode.dev",
     "breadcrumb": ["src", "JS joseph_corey.js", "() cantEscape"],
-    "header_comment": "// FALLING IN REVERSE · JOSEPH (COREY TAYLOR)",
+    "header_comment": "// FALLING IN REVERSE · JOSEPH (COREY & RONNIE)",
     "func_decl": "async function cantEscape() {"
   },
   "thumb": {
@@ -27,29 +27,29 @@
     ]
   },
   "session_join": {
-    "at": 0.15,
-    "end_at": 1.40,
+    "at": 0.08,
+    "end_at": 0.90,
     "user": "corey",
-    "color": "#ff2e55",
-    "text": "corey joined the session"
+    "color": "#00d9ff",
+    "text": "corey & ronnie joined the session"
   },
   "inline_loading": [
     {
-      "start_at": 0.25,
-      "fill_end": 1.65,
-      "end_at": 1.85,
+      "start_at": 0.12,
+      "fill_end": 0.72,
+      "end_at": 0.88,
       "title": "BUILD · COMPILING",
-      "label": "loading joseph_corey.js · cantEscape()",
+      "label": "establishing signal · joseph_corey.js",
       "done_label": "signal locked · Corey Taylor",
-      "run_badge": "COMPILING",
+      "run_badge": "SYNCING",
       "done_badge": "READY",
       "color": "#00d9ff",
       "glow": "rgba(0, 217, 255, 0.30)"
     },
     {
-      "start_at": 10.80,
-      "fill_end": 14.45,
-      "end_at": 14.75,
+      "start_at": 9.60,
+      "fill_end": 13.25,
+      "end_at": 13.55,
       "title": "VOCAL_BUFFER · CHARGING_FATE",
       "label": "buffering chorus.overload()...",
       "done_label": "FATE_LOCKED · DROP!",
@@ -61,8 +61,8 @@
   ],
   "inline_diagnostics": [
     {
-      "start_at": 6.50,
-      "end_at": 10.40,
+      "start_at": 5.30,
+      "end_at": 9.20,
       "anchor_line_no": 6,
       "level": "warning",
       "squiggly": true,
@@ -74,8 +74,8 @@
   ],
   "perf_live_panels": [
     {
-      "start_at": 14.85,
-      "end_at": 20.60,
+      "start_at": 13.65,
+      "end_at": 19.40,
       "anchor_line_no": 10,
       "hl_line_no": 10,
       "hl_word": "fate",
@@ -86,7 +86,7 @@
       "foot_val": "false",
       "stages": [
         {
-          "at": 14.85,
+          "at": 13.65,
           "badge": "LIVE",
           "color": "#ffd166",
           "glow": "rgba(255, 209, 102, 0.60)",
@@ -100,7 +100,7 @@
           "overflow_boost": 1.0
         },
         {
-          "at": 16.50,
+          "at": 15.30,
           "badge": "SURGE",
           "color": "#ff8c42",
           "glow": "rgba(255, 140, 66, 0.72)",
@@ -114,7 +114,7 @@
           "overflow_boost": 1.12
         },
         {
-          "at": 18.00,
+          "at": 16.80,
           "badge": "OVERLOAD",
           "color": "#ff2e55",
           "glow": "rgba(255, 46, 85, 0.92)",
@@ -131,8 +131,8 @@
     }
   ],
   "peek_definition": {
-    "start_at": 20.80,
-    "end_at": 24.40,
+    "start_at": 19.60,
+    "end_at": 23.20,
     "anchor_line_no": 10,
     "file": "joseph_corey.js",
     "line_no": "25:7",
@@ -144,23 +144,23 @@
   },
   "watch_panels": [
     {
-      "start_at": 21.10,
-      "end_at": 24.40,
+      "start_at": 19.90,
+      "end_at": 23.20,
       "anchor_line_no": 10,
       "expr": "fate.end",
       "val_before": "\"pending\"",
       "val_after": "\"death\"",
-      "mutate_at": 22.60
+      "mutate_at": 21.40
     }
   ],
   "terminal": {
-    "start_at": 24.80,
+    "start_at": 23.60,
     "problems_count": 1,
     "command": "node joseph_corey.js",
     "error_title": "Error: You cannot escape your fate",
     "error_message": "at cantEscape (joseph_corey.js:25:7) // what are you gonna do?",
-    "wave_start_at": 25.30,
-    "loop_at": 27.80,
+    "wave_start_at": 24.10,
+    "loop_at": 26.60,
     "loop_command": "await whatAreYouGonnaDo();",
     "loop_sub": "fate = frozen..."
   },
@@ -168,9 +168,9 @@
     {
       "id": "l1",
       "line_no": 3,
-      "t_start": 1.90,
-      "type_end": 4.00,
-      "t_end": 4.10,
+      "t_start": 0.90,
+      "type_end": 2.90,
+      "t_end": 3.00,
       "user": "corey",
       "user_color": "#00d9ff",
       "user_glow": "rgba(0, 217, 255, 0.85)",
@@ -179,9 +179,9 @@
     {
       "id": "l2",
       "line_no": 4,
-      "t_start": 4.20,
-      "type_end": 6.10,
-      "t_end": 6.20,
+      "t_start": 3.05,
+      "type_end": 4.95,
+      "t_end": 5.05,
       "user": "corey",
       "user_color": "#00d9ff",
       "user_glow": "rgba(0, 217, 255, 0.85)",
@@ -190,55 +190,55 @@
     {
       "id": "l3",
       "line_no": 5,
-      "t_start": 6.30,
-      "type_end": 8.20,
-      "t_end": 8.30,
+      "t_start": 5.10,
+      "type_end": 7.00,
+      "t_end": 7.10,
       "user": "corey",
-      "user_color": "#ffd166",
-      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
       "code": "shootToKill(crowdedLot);"
     },
     {
       "id": "l4",
       "line_no": 6,
-      "t_start": 8.40,
-      "type_end": 10.40,
-      "t_end": 10.50,
+      "t_start": 7.20,
+      "type_end": 9.20,
+      "t_end": 9.30,
       "indent_guide": true,
       "user": "corey",
-      "user_color": "#ff2e55",
-      "user_glow": "rgba(255, 46, 85, 0.92)",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.90)",
       "code": "while (oneByOne) bodies.drop();"
     },
     {
       "id": "l5",
       "line_no": 7,
-      "t_start": 10.60,
-      "type_end": 12.40,
-      "t_end": 12.60,
-      "user": "corey",
-      "user_color": "#ffd166",
-      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "t_start": 9.40,
+      "type_end": 11.20,
+      "t_end": 11.40,
+      "user": "ronnie",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.90)",
       "code": "now(you.areOnYourOwn());"
     },
     {
       "id": "l6",
       "line_no": 8,
-      "t_start": 12.70,
-      "type_end": 14.50,
-      "t_end": 14.70,
+      "t_start": 11.50,
+      "type_end": 13.30,
+      "t_end": 13.50,
       "user": "corey",
-      "user_color": "#ff8c42",
-      "user_glow": "rgba(255, 140, 66, 0.90)",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.90)",
       "code": "this.bullet.knows(your.name);"
     },
     {
       "id": "l7",
       "line_no": 9,
-      "t_start": 14.80,
-      "type_end": 16.50,
-      "t_end": 16.60,
-      "user": "corey",
+      "t_start": 13.60,
+      "type_end": 15.30,
+      "t_end": 15.40,
+      "user": "ronnie",
       "user_color": "#ff2e55",
       "user_glow": "rgba(255, 46, 85, 0.92)",
       "code": "walls.breakDown();"
@@ -246,21 +246,21 @@
     {
       "id": "l8",
       "line_no": 10,
-      "t_start": 16.70,
-      "type_end": 19.00,
-      "t_end": 24.30,
+      "t_start": 15.50,
+      "type_end": 17.80,
+      "t_end": 23.10,
       "indent_guide": true,
       "user": "corey",
-      "user_color": "#ff2e55",
-      "user_glow": "rgba(255, 46, 85, 0.95)",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.95)",
       "code": "you.cantEscape(fate);"
     },
     {
       "id": "l9",
       "line_no": 12,
-      "t_start": 24.60,
-      "type_end": 27.60,
-      "t_end": 28.00,
+      "t_start": 23.40,
+      "type_end": 26.40,
+      "t_end": 26.80,
       "user": "corey",
       "user_color": "#00d9ff",
       "user_glow": "rgba(0, 217, 255, 0.90)",

@@ -24,6 +24,7 @@ Todos os widgets abaixo renderizam **100% dentro do plano 3D da IDE (`#camera-ri
   1. **Digitação 1:1 com a letra:** usar `type_end` sempre que a linha continuar na tela após o término da frase cantada (ex: durante sustains ou widgets), garantindo que a digitação termine junto com a voz.
   2. **Loading antes do Scream/Drop:** preceder picos de `perf_live_panels` (`OVERLOAD`) com um bloco `inline_loading` de pré-carregamento (`VOCAL_BUFFER · CHARGING_SCREAM`, `color: "#ff2e55"`) sincronizado ao buildup, entrando o card `PROFILER` exatamente no pico real do áudio (`audio_features.json`).
   3. **Movimento contínuo e corte limpo:** nunca iniciar o clipe em intro/estática desconexa do trecho; manter a câmera 3D da IDE em movimento contínuo do início ao fim (`renderer.html`).
+  4. **Multi-vocalista:** quando houver mais de 1 vocalista na faixa, alternar `user` e `user_color` por linha para mudar o nome e a cor no cursor do código.
 
 ## 2. Comandos Oficiais
 ```powershell
