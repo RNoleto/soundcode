@@ -3,6 +3,7 @@
 # ==========================================
 
 # 1. Tokens e credenciais (CRÍTICO)
+config/credentials/
 .env
 *.env
 client_secrets.json

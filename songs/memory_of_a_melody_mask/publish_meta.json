@@ -1,0 +1,24 @@
+{
+  "title": "Memory of a Melody - Mask compiled to JavaScript #Shorts",
+  "description": "[002] Mask — Memory of a Melody\n$ node mask.js\n\nTrying to reassign a read-only property mid-scream: ts(2540) — mask.face cannot be overwritten.\nWatch with sound ON.\n\n$ request(\"Artist - Song\");\n\n#MemoryOfAMelody #Mask #AlternativeMetal #JavaScript #SoundCodeDev #Shorts",
+  "tags": [
+    "SoundCode.dev",
+    "Memory of a Melody",
+    "Mask",
+    "Alternative Metal",
+    "Hard Rock",
+    "Metal",
+    "JavaScript",
+    "TypeScript",
+    "VS Code",
+    "Lyrics as Code",
+    "Coding",
+    "Programming",
+    "Developer",
+    "Shorts",
+    "Metal Shorts"
+  ],
+  "category_id": "10",
+  "default_language": "en",
+  "pinned_comment": "ts(2540): Cannot assign to 'face' because it is a read-only property. Which heavy track should break the IDE next? > request(\"Artist - Song\");"
+}

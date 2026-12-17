@@ -1,0 +1,24 @@
+{
+  "title": "Audioslave - Original Fire compiled to JavaScript #Shorts",
+  "description": "[001] Original Fire — Audioslave\n$ node fire.js\n\nChris Cornell's vocals pushing the Riot monitor past 9,493% until the IDE hits an uncaught error.\nWhich Audioslave or Soundgarden track should compile next?\n\n$ request(\"Artist - Song\");\n\n#Audioslave #OriginalFire #ChrisCornell #JavaScript #SoundCodeDev #Shorts",
+  "tags": [
+    "SoundCode.dev",
+    "Audioslave",
+    "Original Fire",
+    "Chris Cornell",
+    "Tom Morello",
+    "Rock",
+    "Alternative Rock",
+    "JavaScript",
+    "VS Code",
+    "Lyrics as Code",
+    "Coding",
+    "Programming",
+    "Music Code",
+    "Shorts",
+    "Rock Shorts"
+  ],
+  "category_id": "10",
+  "default_language": "en",
+  "pinned_comment": "Error: Original fire has died and gone. // Still throws goosebumps every runtime. Drop your next track: request(\"Artist - Song\");"
+}

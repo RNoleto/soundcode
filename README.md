@@ -23,4 +23,11 @@ python -u "D:\Documents\Canal\soundcode-dev\engine\render_assets.py" brand
 
 # Sincronizar entregáveis finais (MP4, thumbs, identidade e configs) com o Google Drive
 python -u "D:\Documents\Canal\soundcode-dev\engine\sync_drive.py"
+
+# Autenticar canal YouTube SoundCode.dev (OAuth isolado)
+python -u "D:\Documents\Canal\soundcode-dev\engine\auth_youtube.py"
+
+# Subir ou agendar Short no YouTube (horário de Brasília)
+python -u "D:\Documents\Canal\soundcode-dev\engine\upload_youtube.py" --song <slug> --privacy private
+python -u "D:\Documents\Canal\soundcode-dev\engine\upload_youtube.py" --song <slug> --schedule "YYYY-MM-DD HH:MM"
 ```
