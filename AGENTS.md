@@ -22,7 +22,7 @@ Este arquivo define as regras inegociáveis para qualquer agente ou automação 
 - Nenhum vídeo ou thumbnail pode ser entregue ao usuário sem antes gerar uma prancha de auditoria visual (`audit_v4_in_ide.jpg` / `brand_showcase_sheet.jpg`) e inspecioná-la diretamente via `read_file` para confirmar:
   - Zero textos cortados nas bordas.
   - Todos os widgets alinhados dentro da IDE 3D.
-  - Waveform do `PERFORMANCE | LIVE` vazando intencionalmente apenas pela borda direita no clímax (`∞`).
+  - Waveform do `PERFORMANCE | LIVE` vazando intencionalmente apenas pela borda direita no clímax (`∞`) **durante o vídeo animado**; já nas **thumbnails/capas estáticas** (`thumb_9x16` / `thumb_16x9`), ondas e barras devem ficar **100% contidas dentro do card 3D da IDE** (sem vazar pela borda).
   - `TERMINAL` com `PROBLEMS (1)` e waveform vocal visíveis acima da área de legenda do Shorts/Reels.
 
 ## 6. 📦 Entrega Padrão de Cada Música
