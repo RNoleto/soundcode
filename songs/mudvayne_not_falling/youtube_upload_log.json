@@ -9,5 +9,18 @@
   "publish_at_utc": "2026-12-17T18:00:00Z",
   "thumbnail_applied": false,
   "thumbnail_note": "",
-  "uploaded_at_utc": "2026-12-17T00:18:15Z"
+  "uploaded_at_utc": "2026-12-17T00:18:15Z",
+  "region_check": {
+    "video_id": "kzZM7CjcBow",
+    "title": "Mudvayne - Not Falling compiled to JavaScript #Shorts",
+    "upload_status": "processed",
+    "privacy_status": "private",
+    "publish_at": "2026-12-17T18:00:00Z",
+    "blocked": [
+      "RU"
+    ],
+    "allowed": [],
+    "priority_blocked": [],
+    "checked_at_utc": "2026-12-17T00:38:30Z"
+  }
 }

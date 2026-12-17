@@ -27,7 +27,12 @@ python -u "D:\Documents\Canal\soundcode-dev\engine\sync_drive.py"
 # Autenticar canal YouTube SoundCode.dev (OAuth isolado)
 python -u "D:\Documents\Canal\soundcode-dev\engine\auth_youtube.py"
 
-# Subir ou agendar Short no YouTube (horário de Brasília)
+# Subir, agendar ou auditar bloqueios regionais (Content ID) no YouTube
 python -u "D:\Documents\Canal\soundcode-dev\engine\upload_youtube.py" --song <slug> --privacy private
 python -u "D:\Documents\Canal\soundcode-dev\engine\upload_youtube.py" --song <slug> --schedule "YYYY-MM-DD HH:MM"
+python -u "D:\Documents\Canal\soundcode-dev\engine\upload_youtube.py" --check
+
+# Gerar pacotes prontos ou publicar Reels no Instagram (@soundcode.dev — 100% gratuito)
+python -u "D:\Documents\Canal\soundcode-dev\engine\upload_instagram.py" --pack
+python -u "D:\Documents\Canal\soundcode-dev\engine\upload_instagram.py" --song <slug>
 ```

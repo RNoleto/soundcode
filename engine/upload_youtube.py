@@ -10,6 +10,8 @@ Características:
 
 Uso:
     python -u engine/upload_youtube.py --verify
+    python -u engine/upload_youtube.py --check
+    python -u engine/upload_youtube.py --check --song audioslave_original_fire
     python -u engine/upload_youtube.py --song audioslave_original_fire --dry-run
     python -u engine/upload_youtube.py --song audioslave_original_fire --privacy private
     python -u engine/upload_youtube.py --song audioslave_original_fire --schedule "2026-12-17 19:00"
@@ -18,6 +20,7 @@ Uso:
 import argparse
 import json
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -242,12 +245,96 @@ def upload_song(
     log_path = song_dir / "youtube_upload_log.json"
     log_path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"✓ Log salvo em: {log_path}", flush=True)
+
+    # Checagem inicial rápida de processamento/bloqueio regional (aguarda até 45s)
+    print("\n🔍 Verificando processamento e restrições regionais (Content ID)...", flush=True)
+    region_info = inspect_video_restrictions(service, video_id, wait_seconds=45)
+    result["region_check"] = region_info
+    log_path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+    print_region_report(slug, region_info)
     return result
+
+
+PRIORITY_MARKETS = {"US", "BR", "GB", "CA", "DE", "AU"}
+
+
+def inspect_video_restrictions(service, video_id: str, wait_seconds: int = 0) -> dict:
+    deadline = time.time() + max(0, wait_seconds)
+    last_info = {}
+    while True:
+        res = service.videos().list(part="snippet,contentDetails,status", id=video_id).execute()
+        items = res.get("items", [])
+        if not items:
+            return {"video_id": video_id, "error": "Vídeo não encontrado na API"}
+        item = items[0]
+        cd = item.get("contentDetails", {})
+        st = item.get("status", {})
+        sn = item.get("snippet", {})
+        rr = cd.get("regionRestriction", {})
+        blocked = sorted(rr.get("blocked", []))
+        allowed = sorted(rr.get("allowed", []))
+        priority_blocked = sorted(PRIORITY_MARKETS.intersection(blocked))
+
+        last_info = {
+            "video_id": video_id,
+            "title": sn.get("title", ""),
+            "upload_status": st.get("uploadStatus", ""),
+            "privacy_status": st.get("privacyStatus", ""),
+            "publish_at": st.get("publishAt"),
+            "blocked": blocked,
+            "allowed": allowed,
+            "priority_blocked": priority_blocked,
+            "checked_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        }
+        if last_info["upload_status"] == "processed" or time.time() >= deadline:
+            return last_info
+        time.sleep(8)
+
+
+def print_region_report(slug: str, info: dict) -> None:
+    blocked = info.get("blocked", [])
+    prio = info.get("priority_blocked", [])
+    up_st = info.get("upload_status", "?")
+    priv = info.get("privacy_status", "?")
+    pub = info.get("publish_at") or "imediato"
+    print(f"  [{slug}] ID={info.get('video_id')} | status={up_st} | {priv} ({pub})", flush=True)
+    if not blocked:
+        print("    ✅ ZERO bloqueios regionais (100% liberado no mundo inteiro).", flush=True)
+    elif prio:
+        print(f"    ⚠️  ATENÇÃO — Bloqueio em mercado prioritário ({', '.join(prio)})! Total bloqueado: {blocked}", flush=True)
+    else:
+        print(f"    ✅ Liberado nos mercados prioritários (US/BR/EU). Bloqueado apenas em: {blocked}", flush=True)
+
+
+def run_region_checks(service, filter_slug: str | None = None) -> None:
+    songs_root = PROJECT_ROOT / "songs"
+    checked = 0
+    print("\n=== AUDITORIA DE BLOQUEIO REGIONAL (CONTENT ID) ===", flush=True)
+    for song_dir in sorted(songs_root.iterdir()):
+        if not song_dir.is_dir():
+            continue
+        if filter_slug and song_dir.name != filter_slug:
+            continue
+        log_path = song_dir / "youtube_upload_log.json"
+        if not log_path.exists():
+            continue
+        data = json.loads(log_path.read_text(encoding="utf-8"))
+        vid = data.get("video_id")
+        if not vid:
+            continue
+        info = inspect_video_restrictions(service, vid, wait_seconds=0)
+        data["region_check"] = info
+        log_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+        print_region_report(song_dir.name, info)
+        checked += 1
+    if checked == 0:
+        print("Nenhum vídeo enviado encontrado em songs/*/youtube_upload_log.json.", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description="Uploader & Agendador YouTube · SoundCode.dev")
     parser.add_argument("--verify", action="store_true", help="Verifica conexão OAuth e exibe info do canal")
+    parser.add_argument("--check", action="store_true", help="Audita bloqueios regionais (regionRestriction) dos vídeos já enviados")
     parser.add_argument("--song", type=str, help="Slug da música em songs/<slug>")
     parser.add_argument("--privacy", default="private", choices=["private", "unlisted", "public"])
     parser.add_argument("--schedule", type=str, help="Data/hora BRT para agendamento: 'YYYY-MM-DD HH:MM'")
@@ -262,6 +349,10 @@ def main():
     service, ch = authenticate()
     snippet = ch.get("snippet", {})
     stats = ch.get("statistics", {})
+
+    if args.check:
+        run_region_checks(service, filter_slug=args.song)
+        return
 
     if args.verify or not args.song:
         print("\n=== CANAL SOUNDCODE.DEV CONECTADO ===")

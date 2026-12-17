@@ -9,5 +9,27 @@
   "publish_at_utc": null,
   "thumbnail_applied": false,
   "thumbnail_note": "Thumbnail não aplicada (verifique verificação por telefone no YT Studio): The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
-  "uploaded_at_utc": "2026-12-17T00:14:03Z"
+  "uploaded_at_utc": "2026-12-17T00:14:03Z",
+  "region_check": {
+    "video_id": "ddkwMTCYl8c",
+    "title": "Audioslave - Original Fire compiled to JavaScript #Shorts",
+    "upload_status": "processed",
+    "privacy_status": "public",
+    "publish_at": null,
+    "blocked": [
+      "AS",
+      "GU",
+      "MP",
+      "PR",
+      "RU",
+      "UM",
+      "US",
+      "VI"
+    ],
+    "allowed": [],
+    "priority_blocked": [
+      "US"
+    ],
+    "checked_at_utc": "2026-12-17T00:38:30Z"
+  }
 }

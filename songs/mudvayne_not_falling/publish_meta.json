@@ -20,5 +20,6 @@
   ],
   "category_id": "10",
   "default_language": "en",
-  "pinned_comment": "ConflictError: Cannot merge conflicting personalities. // Return live(my.ownLife); — Which nu-metal classic compiles next? > request(\"Artist - Song\");"
+  "instagram_caption": "[003] Not Falling — Mudvayne\n$ node notFalling.js\n\nDefiance hits OVERLOAD ∞ while Chad Gray's scream triggers a ConflictError inside the IDE.\nWhich nu-metal classic should compile next?\n\n#Mudvayne #NotFalling #NuMetal #JavaScript #SoundCodeDev",
+  "pinned_comment": "ConflictError: Cannot merge conflicting personalities. // Return live(my.ownLife); — Which nu-metal classic compiles next? $ request(\"Artist - Song\");"
 }

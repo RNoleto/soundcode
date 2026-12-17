@@ -20,5 +20,6 @@
   ],
   "category_id": "10",
   "default_language": "en",
-  "pinned_comment": "Error: Original fire has died and gone. // Still throws goosebumps every runtime. Drop your next track: request(\"Artist - Song\");"
+  "instagram_caption": "[001] Original Fire — Audioslave\n$ node fire.js\n\nChris Cornell pushing the Riot monitor past 9,493% until the IDE throws an uncaught error.\nWhich Audioslave or Soundgarden track compiles next?\n\n#Audioslave #OriginalFire #ChrisCornell #JavaScript #SoundCodeDev",
+  "pinned_comment": "Error: Original fire has died and gone. // Still throws goosebumps every runtime. Drop your next track: $ request(\"Artist - Song\");"
 }
