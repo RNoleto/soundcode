@@ -1,0 +1,255 @@
+{
+  "slug": "falling_in_reverse_joseph_corey_taylor",
+  "artist": "Falling In Reverse ft. Corey Taylor",
+  "track": "Joseph (Corey Taylor)",
+  "audio_start": 120.0,
+  "duration": 36.0,
+  "fps": 30,
+  "power_off_duration": 0.65,
+  "theme": {
+    "accent": "#ff2e55",
+    "accent_glow": "rgba(255, 46, 85, 0.90)",
+    "accent2": "#00d9ff",
+    "comment_bright": "#4ade80"
+  },
+  "editor": {
+    "active_tab": "joseph_corey.js",
+    "inactive_tab": "SoundCode.dev",
+    "breadcrumb": ["src", "JS joseph_corey.js", "() cantEscape"],
+    "header_comment": "// FALLING IN REVERSE · JOSEPH (COREY TAYLOR)",
+    "func_decl": "async function cantEscape() {"
+  },
+  "thumb": {
+    "code_lines": [
+      "you.cantEscape(fate);",
+      "const fate = freeze({ end: death });",
+      "await whatAreYouGonnaDo();"
+    ]
+  },
+  "session_join": {
+    "at": 0.20,
+    "end_at": 1.60,
+    "user": "corey",
+    "color": "#ff2e55",
+    "text": "corey joined the session"
+  },
+  "inline_loading": [
+    {
+      "start_at": 0.45,
+      "fill_end": 4.80,
+      "end_at": 5.20,
+      "title": "BUILD · COMPILING",
+      "label": "loading joseph_corey.js · cantEscape()",
+      "done_label": "signal locked · Corey Taylor"
+    }
+  ],
+  "inline_diagnostics": [
+    {
+      "start_at": 10.40,
+      "end_at": 14.50,
+      "anchor_line_no": 7,
+      "level": "warning",
+      "squiggly": true,
+      "title": "WARNING · CROWDED_LOT",
+      "message": "One by one until the bodies drop.",
+      "code": "soundcode(W_FATE)",
+      "detail": "joseph_corey.js [7, 2] · VERSE_3"
+    }
+  ],
+  "perf_live_panels": [
+    {
+      "start_at": 14.80,
+      "end_at": 23.40,
+      "anchor_line_no": 11,
+      "hl_line_no": 11,
+      "hl_word": "fate",
+      "title": "PERFORMANCE",
+      "left_label": "Vocal",
+      "right_label": "Limit",
+      "foot_expr": "fate.escapable()",
+      "foot_val": "false",
+      "stages": [
+        {
+          "at": 14.80,
+          "badge": "LIVE",
+          "color": "#ffd166",
+          "glow": "rgba(255, 209, 102, 0.60)",
+          "hl_cls": "amber",
+          "left_from": 86,
+          "left_to": 98,
+          "left_suffix": "%",
+          "right_val": "100%",
+          "fill_from": 0.48,
+          "fill_to": 0.90,
+          "overflow_boost": 1.0
+        },
+        {
+          "at": 17.20,
+          "badge": "SURGE",
+          "color": "#ff8c42",
+          "glow": "rgba(255, 140, 66, 0.72)",
+          "hl_cls": "orange",
+          "left_from": 240,
+          "left_to": 780,
+          "left_suffix": "%",
+          "right_val": "1,000%",
+          "fill_from": 0.60,
+          "fill_to": 0.98,
+          "overflow_boost": 1.10
+        },
+        {
+          "at": 20.60,
+          "badge": "OVERLOAD",
+          "color": "#ff2e55",
+          "glow": "rgba(255, 46, 85, 0.92)",
+          "hl_cls": "",
+          "left_from": 2600,
+          "left_to": 9493,
+          "left_suffix": "%",
+          "right_val": "∞",
+          "fill_from": 1.04,
+          "fill_to": 1.44,
+          "overflow_boost": 1.32
+        }
+      ]
+    }
+  ],
+  "peek_definition": {
+    "start_at": 23.60,
+    "end_at": 27.60,
+    "anchor_line_no": 11,
+    "file": "joseph_corey.js",
+    "line_no": "25:7",
+    "code_lines": [
+      "const fate = Object.freeze({",
+      "  end: death",
+      "});"
+    ]
+  },
+  "watch_panels": [
+    {
+      "start_at": 24.00,
+      "end_at": 27.60,
+      "anchor_line_no": 11,
+      "expr": "fate.end",
+      "val_before": "\"pending\"",
+      "val_after": "\"death\"",
+      "mutate_at": 25.60
+    }
+  ],
+  "terminal": {
+    "start_at": 27.80,
+    "problems_count": 1,
+    "command": "node joseph_corey.js",
+    "error_title": "Error: You cannot escape your fate",
+    "error_message": "at cantEscape (joseph_corey.js:25:7) // what are you gonna do?",
+    "wave_start_at": 28.40,
+    "loop_at": 31.20,
+    "loop_command": "await whatAreYouGonnaDo();",
+    "loop_sub": "fate = frozen..."
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "line_no": 3,
+      "t_start": 5.30,
+      "t_end": 6.10,
+      "user": "corey",
+      "user_color": "#ff8c42",
+      "user_glow": "rgba(255, 140, 66, 0.90)",
+      "code": "// [SIGNAL_DROP :: COREY_TAYLOR]"
+    },
+    {
+      "id": "l2",
+      "line_no": 4,
+      "t_start": 6.20,
+      "t_end": 8.20,
+      "user": "corey",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": "sickAndTired(way.weLive);"
+    },
+    {
+      "id": "l3",
+      "line_no": 5,
+      "t_start": 8.30,
+      "t_end": 10.30,
+      "user": "corey",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.85)",
+      "code": "schools.bomb(); // build(prison)"
+    },
+    {
+      "id": "l4",
+      "line_no": 6,
+      "t_start": 10.40,
+      "t_end": 12.40,
+      "user": "corey",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "shootToKill(crowdedLot);"
+    },
+    {
+      "id": "l5",
+      "line_no": 7,
+      "t_start": 12.50,
+      "t_end": 14.50,
+      "indent_guide": true,
+      "user": "corey",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.92)",
+      "code": "while (oneByOne) bodies.drop();"
+    },
+    {
+      "id": "l6",
+      "line_no": 8,
+      "t_start": 14.80,
+      "t_end": 16.80,
+      "user": "corey",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "now(you.areOnYourOwn());"
+    },
+    {
+      "id": "l7",
+      "line_no": 9,
+      "t_start": 16.90,
+      "t_end": 18.80,
+      "user": "corey",
+      "user_color": "#ff8c42",
+      "user_glow": "rgba(255, 140, 66, 0.90)",
+      "code": "this.bullet.knows(your.name);"
+    },
+    {
+      "id": "l8",
+      "line_no": 10,
+      "t_start": 18.90,
+      "t_end": 20.70,
+      "user": "corey",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.92)",
+      "code": "walls.breakDown();"
+    },
+    {
+      "id": "l9",
+      "line_no": 11,
+      "t_start": 20.80,
+      "t_end": 27.50,
+      "indent_guide": true,
+      "user": "corey",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.95)",
+      "code": "you.cantEscape(fate);"
+    },
+    {
+      "id": "l10",
+      "line_no": 13,
+      "t_start": 27.80,
+      "t_end": 32.00,
+      "user": "corey",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.90)",
+      "code": "await whatAreYouGonnaDo();"
+    }
+  ]
+}
