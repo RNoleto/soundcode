@@ -8,12 +8,13 @@ Também gera pacotes prontos (--pack) para uso no Meta Business Suite (grátis).
 
 Credenciais (fora do Git, em config/credentials/instagram_creds.json):
 {
-  "ig_user_id": "17841400000000000",
-  "access_token": "EAAG...",
+  "ig_user_id": "2692468247832289",
+  "access_token":"EAAmQyR17JuEBTfg7jqkcQqb1W2FCQWidCZCrs91UvPUbhjUAIab15FZBFkL1s4rB5EQx8tnQeCZAL3zLYIjnkfSshmgOVGZBwFHZCITDigyKtCWOIEca4gCbtGdMZCr28Rjtm9ZBwrj69VG6MsWdyzZADe53NNEtGrcSX9hZCO7IeYuwhRV0yDQsV7tX5gk1bwfZBBKTUXTiZApkSIQwXs2f3l7IgtmDnZARBdZCNHWLWVphIOWM6rbpO7HYee5yEYDzm8zlaFSThgEG5qA6Rytjp2qo8H9jZCuZAMZD",
   "github_token": "ghp_... (opcional, para hospedar MP4 temporariamente em GitHub Releases grátis)"
 }
 
 Uso:
+    python -u engine/upload_instagram.py --exchange-long-lived
     python -u engine/upload_instagram.py --pack
     python -u engine/upload_instagram.py --verify
     python -u engine/upload_instagram.py --song audioslave_original_fire --dry-run
@@ -33,9 +34,15 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CREDS_PATH = PROJECT_ROOT / "config" / "credentials" / "instagram_creds.json"
-GRAPH_BASE = "https://graph.facebook.com/v21.0"
+GRAPH_FB_BASE = "https://graph.facebook.com/v21.0"
+GRAPH_IG_BASE = "https://graph.instagram.com/v21.0"
 GITHUB_REPO = "RNoleto/soundcode"
 TEMP_RELEASE_TAG = "ig-staging-temp"
+
+
+def get_graph_base(token: str) -> str:
+    """Detecta automaticamente se o token é Instagram Login (IGAA...) ou Facebook Login (EAAG...)."""
+    return GRAPH_IG_BASE if token.strip().startswith("IG") else GRAPH_FB_BASE
 
 
 def http_json(url: str, method: str = "GET", data: dict | None = None, headers: dict | None = None) -> dict:
@@ -66,11 +73,22 @@ def load_creds() -> dict:
         raise FileNotFoundError(
             f"Arquivo de credenciais ausente: {CREDS_PATH}\n"
             "Crie config/credentials/instagram_creds.json com:\n"
-            '  {\n    "ig_user_id": "SEU_IG_USER_ID",\n    "access_token": "SEU_LONG_LIVED_TOKEN"\n  }'
+            '  {\n    "access_token": "SEU_TOKEN_IGAA_OU_EAAG",\n    "ig_user_id": "OPCIONAL_PARA_IGAA"\n  }'
         )
     creds = json.loads(CREDS_PATH.read_text(encoding="utf-8"))
-    if not creds.get("ig_user_id") or not creds.get("access_token"):
-        raise ValueError("instagram_creds.json precisa conter 'ig_user_id' e 'access_token'.")
+    if not creds.get("access_token"):
+        raise ValueError("instagram_creds.json precisa conter 'access_token'.")
+    token = creds["access_token"].strip()
+    if not creds.get("ig_user_id"):
+        if token.startswith("IG"):
+            me = http_json(
+                f"{GRAPH_IG_BASE}/me?fields=user_id,id,username&access_token={urllib.parse.quote(token)}"
+            )
+            creds["ig_user_id"] = str(me.get("user_id") or me.get("id") or "")
+            if creds["ig_user_id"]:
+                CREDS_PATH.write_text(json.dumps(creds, indent=2, ensure_ascii=False), encoding="utf-8")
+        else:
+            raise ValueError("instagram_creds.json precisa conter 'ig_user_id' para tokens Facebook Login.")
     return creds
 
 
@@ -157,18 +175,79 @@ def delete_temp_github_asset(gh_token: str, asset_id: int) -> None:
         pass
 
 
+def exchange_long_lived_token() -> dict:
+    """Converte token curto (~1h) do Graph API Explorer em Long-Lived Token de 60 dias e descobre o ig_user_id."""
+    if not CREDS_PATH.exists():
+        raise FileNotFoundError(f"Arquivo ausente: {CREDS_PATH}")
+    creds = json.loads(CREDS_PATH.read_text(encoding="utf-8"))
+    app_id = str(creds.get("app_id", "")).strip()
+    app_secret = str(creds.get("app_secret", "")).strip()
+    short_token = str(creds.get("access_token", "")).strip()
+
+    if not app_id or not app_secret or not short_token:
+        raise ValueError(
+            "Preencha 'app_id', 'app_secret' e 'access_token' em config/credentials/instagram_creds.json "
+            "antes de rodar --exchange-long-lived."
+        )
+
+    params = urllib.parse.urlencode({
+        "grant_type": "fb_exchange_token",
+        "client_id": app_id,
+        "client_secret": app_secret,
+        "fb_exchange_token": short_token,
+    })
+    res = http_json(f"{GRAPH_FB_BASE}/oauth/access_token?{params}")
+    long_token = res.get("access_token")
+    if not long_token:
+        raise RuntimeError(f"Meta não retornou access_token: {res}")
+
+    expires_sec = int(res.get("expires_in", 60 * 86400))
+    creds["access_token"] = long_token
+    creds["expires_in_days"] = round(expires_sec / 86400, 1)
+    creds["token_updated_at_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # Descobre automaticamente o ig_user_id se estiver vazio
+    if not str(creds.get("ig_user_id", "")).strip():
+        accts = http_json(
+            f"{GRAPH_FB_BASE}/me/accounts"
+            f"?fields=name,instagram_business_account{{id,username}}"
+            f"&access_token={urllib.parse.quote(long_token)}"
+        )
+        for page in accts.get("data", []):
+            ig_acc = page.get("instagram_business_account")
+            if ig_acc and ig_acc.get("id"):
+                creds["ig_user_id"] = str(ig_acc["id"])
+                creds["ig_username"] = ig_acc.get("username", "")
+                print(f"✓ Conta encontrada: @{ig_acc.get('username')} (ID: {ig_acc['id']})", flush=True)
+                break
+
+    CREDS_PATH.write_text(json.dumps(creds, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"✓ Token convertido para Long-Lived ({creds['expires_in_days']} dias) e salvo em: {CREDS_PATH}", flush=True)
+    return creds
+
+
 def verify_account() -> dict:
     creds = load_creds()
-    url = (
-        f"{GRAPH_BASE}/{creds['ig_user_id']}"
-        f"?fields=id,username,name,followers_count,media_count"
-        f"&access_token={urllib.parse.quote(creds['access_token'])}"
-    )
+    token = creds["access_token"].strip()
+    base = get_graph_base(token)
+    if base == GRAPH_IG_BASE:
+        url = (
+            f"{base}/me"
+            f"?fields=user_id,id,username,name,followers_count,media_count"
+            f"&access_token={urllib.parse.quote(token)}"
+        )
+    else:
+        url = (
+            f"{base}/{creds['ig_user_id']}"
+            f"?fields=id,username,name,followers_count,media_count"
+            f"&access_token={urllib.parse.quote(token)}"
+        )
     info = http_json(url)
     print("\n=== CONTA INSTAGRAM CONECTADA ===")
+    print(f"  API Base  : {base}")
     print(f"  Username  : @{info.get('username')}")
     print(f"  Nome      : {info.get('name')}")
-    print(f"  IG ID     : {info.get('id')}")
+    print(f"  IG ID     : {info.get('user_id') or info.get('id')}")
     print(f"  Seguidores: {info.get('followers_count', 0)}")
     print(f"  Posts     : {info.get('media_count', 0)}")
     return info
@@ -218,7 +297,8 @@ def publish_reel(slug: str, video_url: str | None = None, cover_url: str | None 
 
     creds = load_creds()
     ig_id = creds["ig_user_id"]
-    token = creds["access_token"]
+    token = creds["access_token"].strip()
+    base = get_graph_base(token)
     gh_token = creds.get("github_token", "").strip()
     temp_assets: list[int] = []
 
@@ -236,7 +316,7 @@ def publish_reel(slug: str, video_url: str | None = None, cover_url: str | None 
                 # Capa já está versionada no GitHub main (raw URL gratuita!)
                 cover_url = f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/songs/{slug}/{data['cover'].name}"
 
-        print("📦 Criando container de Reel na Meta Graph API...", flush=True)
+        print(f"📦 Criando container de Reel na Meta API ({base})...", flush=True)
         payload = {
             "media_type": "REELS",
             "video_url": video_url,
@@ -247,13 +327,13 @@ def publish_reel(slug: str, video_url: str | None = None, cover_url: str | None 
         if cover_url:
             payload["cover_url"] = cover_url
 
-        created = http_json(f"{GRAPH_BASE}/{ig_id}/media", method="POST", data=payload)
+        created = http_json(f"{base}/{ig_id}/media", method="POST", data=payload)
         creation_id = created["id"]
         print(f"  Container criado: {creation_id}. Aguardando processamento da Meta...", flush=True)
 
         for _ in range(45):
             st = http_json(
-                f"{GRAPH_BASE}/{creation_id}?fields=status_code,status&access_token={urllib.parse.quote(token)}"
+                f"{base}/{creation_id}?fields=status_code,status&access_token={urllib.parse.quote(token)}"
             )
             code = st.get("status_code")
             if code == "FINISHED":
@@ -266,13 +346,13 @@ def publish_reel(slug: str, video_url: str | None = None, cover_url: str | None 
 
         print("🚀 Publicando Reel em @soundcode.dev...", flush=True)
         pub = http_json(
-            f"{GRAPH_BASE}/{ig_id}/media_publish",
+            f"{base}/{ig_id}/media_publish",
             method="POST",
             data={"creation_id": creation_id, "access_token": token},
         )
         media_id = pub["id"]
         permalink_info = http_json(
-            f"{GRAPH_BASE}/{media_id}?fields=id,permalink&access_token={urllib.parse.quote(token)}"
+            f"{base}/{media_id}?fields=id,permalink&access_token={urllib.parse.quote(token)}"
         )
         permalink = permalink_info.get("permalink", "")
 
@@ -281,7 +361,7 @@ def publish_reel(slug: str, video_url: str | None = None, cover_url: str | None 
         if data["pinned_comment"]:
             try:
                 c_res = http_json(
-                    f"{GRAPH_BASE}/{media_id}/comments",
+                    f"{base}/{media_id}/comments",
                     method="POST",
                     data={"message": data["pinned_comment"], "access_token": token},
                 )
@@ -309,6 +389,7 @@ def publish_reel(slug: str, video_url: str | None = None, cover_url: str | None 
 
 def main():
     parser = argparse.ArgumentParser(description="Uploader Instagram Reels (100% Grátis) · SoundCode.dev")
+    parser.add_argument("--exchange-long-lived", action="store_true", help="Converte token curto (~1h) em token de 60 dias e descobre ig_user_id")
     parser.add_argument("--verify", action="store_true", help="Verifica conexão com @soundcode.dev na Meta Graph API")
     parser.add_argument("--pack", action="store_true", help="Gera instagram_pack.md pronto para copiar/colar (Meta Business Suite)")
     parser.add_argument("--song", type=str, help="Slug da música em songs/<slug>")
@@ -316,6 +397,11 @@ def main():
     parser.add_argument("--cover-url", type=str, help="URL HTTPS direta opcional da capa 9:16")
     parser.add_argument("--dry-run", action="store_true", help="Mostra legenda e plano sem publicar")
     args = parser.parse_args()
+
+    if args.exchange_long_lived:
+        exchange_long_lived_token()
+        verify_account()
+        return
 
     if args.pack:
         generate_packs(filter_slug=args.song)
