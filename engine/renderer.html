@@ -350,37 +350,48 @@
   .watch-eq { color: #6e7681; }
   .watch-val-pill { font-weight: 900; padding: 2px 14px; border-radius: 8px; }
 
-  /* 3. Inline COMPILING / LOADING Task Card (Inside the IDE flow!) */
+  /* 3. Inline COMPILING / LOADING Task Card (Inside the IDE flow — VS Code Task/Terminal synergy) */
   .inline-load-card {
     margin: 16px 20px 14px 86px; width: 920px;
-    background: linear-gradient(180deg, #141726 0%, #0e1019 100%);
-    border: 1.5px solid rgba(255, 255, 255, 0.16);
-    border-top: 4px solid #38bdf8;
-    border-radius: 10px;
-    padding: 20px 28px 24px;
-    box-shadow: 0 26px 76px rgba(0, 0, 0, 0.88), 0 0 38px rgba(56, 189, 248, 0.14);
+    background: linear-gradient(180deg, #0d111a 0%, #090c12 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: 4px solid var(--il-color, var(--accent2, #00d9ff));
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 24px 68px rgba(0, 0, 0, 0.88), 0 0 34px var(--il-glow, rgba(0, 217, 255, 0.14));
   }
   .il-head {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 22px; letter-spacing: 2px; font-weight: 800; color: #dce4ee;
-    margin-bottom: 16px;
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 21px; letter-spacing: 2px; font-weight: 800; color: #dce4ee;
   }
   .il-head-left { display: flex; align-items: center; gap: 12px; }
-  .il-dot { width: 13px; height: 13px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 16px #38bdf8; }
+  .il-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--il-color, var(--accent2, #00d9ff)); box-shadow: 0 0 14px var(--il-color, var(--accent2, #00d9ff)); }
+  .il-body { padding: 18px 26px 22px; }
   .il-sub {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 28px; color: #c7d2e0; margin-bottom: 14px; font-weight: 600;
+    font-size: 27px; color: #c7d2e0; margin-bottom: 14px; font-weight: 600;
   }
-  .il-pct { font-size: 34px; font-weight: 900; color: #38bdf8; font-variant-numeric: tabular-nums; }
+  .il-cmd-prefix { color: var(--il-color, var(--accent2, #00d9ff)); font-weight: 800; margin-right: 10px; }
+  .il-pct { font-size: 32px; font-weight: 900; color: var(--il-color, var(--accent2, #00d9ff)); font-variant-numeric: tabular-nums; }
   .il-track {
-    width: 100%; height: 18px; border-radius: 6px;
-    background: rgba(255, 255, 255, 0.07); overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    width: 100%; height: 16px; border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05); overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    padding: 2px;
   }
   .il-fill {
-    height: 100%; width: 0%; border-radius: 5px;
-    background: linear-gradient(90deg, #38bdf8, #a855f7, #ff2e55);
-    box-shadow: 0 0 20px rgba(255, 46, 85, 0.65);
+    height: 100%; width: 0%; border-radius: 2px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--il-color, var(--accent2, #00d9ff)) 0px,
+      var(--il-color, var(--accent2, #00d9ff)) 14px,
+      transparent 14px,
+      transparent 18px
+    );
+    box-shadow: 0 0 18px var(--il-glow, rgba(0, 217, 255, 0.55));
   }
 
   /* 4. Inline WARNING / ERROR / ALERT Diagnostic Card (Inside the code flow!) */
@@ -421,24 +432,25 @@
     border-top: 1px solid rgba(255, 255, 255, 0.07);
   }
 
-  /* 5. SIGNATURE WIDGET: Inline PERFORMANCE | LIVE Escalation Card (Screenshots 4, 5, 6!) */
+  /* 5. SIGNATURE WIDGET: Inline PERFORMANCE | PROFILER Card (IDE Code Synergy!) */
   .perf-live-card {
     margin: 18px 0 14px 86px;
     width: 900px;
     position: relative;
-    background: linear-gradient(180deg, #1b1d2b 0%, #11131e 100%);
-    border: 1.5px solid rgba(255, 255, 255, 0.22);
-    border-top: 4px solid var(--pl-color, #ffd166);
+    background: linear-gradient(180deg, #0d111a 0%, #090c12 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: 4px solid var(--pl-color, #ffd166);
+    border-top: 2px solid var(--pl-color, #ffd166);
     border-radius: 6px;
     box-shadow: 0 32px 92px rgba(0, 0, 0, 0.92), 0 0 56px var(--pl-glow, rgba(255, 209, 102, 0.22));
     overflow: visible; /* CRITICAL: allows live audio waveform to burst out the right edge! */
   }
   .pl-head {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 28px;
+    padding: 15px 26px;
     background: rgba(255, 255, 255, 0.035);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-    font-size: 25px; letter-spacing: 2px; font-weight: 800; color: #eef2f8;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 22px; letter-spacing: 2px; font-weight: 800; color: #eef2f8;
   }
   .pl-head-left { display: flex; align-items: center; gap: 14px; }
   .pl-dot {
@@ -1009,10 +1021,11 @@ window.renderFrame = function(frameIdx) {
     }
     lastLineNo = ln.line_no;
 
-    const frac = Math.max(0, Math.min(1, (t - ln.t_start) / Math.max(0.05, ln.t_end - ln.t_start)));
+    const typeEnd = ln.type_end || ln.t_end;
+    const frac = Math.max(0, Math.min(1, (t - ln.t_start) / Math.max(0.05, typeEnd - ln.t_start)));
     const chars = Math.floor(frac * ln.code.length);
     const typed = ln.code.slice(0, chars);
-    const isTyping = t >= ln.t_start && t <= (ln.cursor_end || (ln.t_end + 0.35));
+    const isTyping = t >= ln.t_start && t <= (ln.cursor_end || (typeEnd + 0.35));
 
     let hlWord = null, hlCls = "";
     if (ln.is_perf_line && chars >= ln.code.length) { hlWord = ln.perf_word; hlCls = (perf && t > perf.end_at) ? "done" : ""; }
@@ -1130,14 +1143,19 @@ window.renderFrame = function(frameIdx) {
     const lf = easeOutCubic((t - activeLoad.start_at) / 0.20);
     const pct = Math.min(100, Math.round(easeOutCubic((t - activeLoad.start_at) / Math.max(0.1, activeLoad.fill_end - activeLoad.start_at)) * 100));
     const subText = pct >= 100 ? (activeLoad.done_label || activeLoad.label) : activeLoad.label;
+    const ilCol = activeLoad.color || "var(--accent2, #00d9ff)";
+    const ilGlow = activeLoad.glow || "rgba(0, 217, 255, 0.35)";
+    const statusText = pct >= 100 ? (activeLoad.done_badge || "READY") : (activeLoad.run_badge || "RUNNING");
     widgetHtml += `
-      <div class="inline-load-card" style="opacity:${lf.toFixed(3)};transform:translateY(${((1-lf)*18).toFixed(1)}px)">
+      <div class="inline-load-card" style="--il-color:${ilCol};--il-glow:${ilGlow};opacity:${lf.toFixed(3)};transform:translateY(${((1-lf)*18).toFixed(1)}px)">
         <div class="il-head">
           <div class="il-head-left"><span class="il-dot"></span><span>${esc(activeLoad.title || "BUILD · COMPILING")}</span></div>
-          <span style="color:#38bdf8">${pct >= 100 ? "READY" : "RUNNING"}</span>
+          <span style="color:${ilCol}">${esc(statusText)}</span>
         </div>
-        <div class="il-sub"><span>${esc(subText)}</span><span class="il-pct">${pct}%</span></div>
-        <div class="il-track"><div class="il-fill" style="width:${pct}%"></div></div>
+        <div class="il-body">
+          <div class="il-sub"><span><span class="il-cmd-prefix">$</span>${esc(subText)}</span><span class="il-pct">${pct}%</span></div>
+          <div class="il-track"><div class="il-fill" style="width:${pct}%"></div></div>
+        </div>
       </div>`;
   }
 
@@ -1197,11 +1215,11 @@ window.renderFrame = function(frameIdx) {
         <div class="pl-body">
           <div class="pl-metrics">
             <div class="pl-col">
-              <span class="pl-label">${esc(activePerfLive.left_label || "Given")}</span>
+              <span class="pl-label">// ${esc(activePerfLive.left_label || "metric")}</span>
               <span class="pl-val-left">${esc(leftDisplay)}</span>
             </div>
             <div class="pl-col right">
-              <span class="pl-label">${esc(activePerfLive.right_label || "Required")}</span>
+              <span class="pl-label">// ${esc(activePerfLive.right_label || "limit")}</span>
               <span class="pl-val-right ${isInf ? 'inf' : ''}">${esc(rightDisplay)}</span>
             </div>
           </div>
@@ -1374,31 +1392,31 @@ window.renderFrame = function(frameIdx) {
     targetRotZ = -2.2 + Math.sin(t * 0.5) * 1.0;
     targetRotY = -3.4 + Math.cos(t * 0.45) * 2.0;
   } else if (activeDiag || activeLoad) {
-    // Frame active line + inline diagnostic/loading card cleanly inside viewport
+    // Frame active line + inline diagnostic/loading card cleanly inside viewport with continuous motion
     targetScrollY = Math.max(0, (rows.length - 5) * 82);
-    targetZoom = 0.98;
-    targetPanX = 48;
-    targetPanY = 12;
-    targetRotZ = -1.9 + Math.sin(t * 0.7) * 0.9;
-    targetRotY = 3.8 + Math.cos(t * 0.6) * 1.6;
-    targetRotX = 2.8;
+    targetZoom = 0.97 + Math.sin(t * 1.1) * 0.025 + bass * 0.018;
+    targetPanX = 48 + Math.sin(t * 0.85) * 14;
+    targetPanY = 12 + Math.cos(t * 0.75) * 12;
+    targetRotZ = -1.9 + Math.sin(t * 0.95) * 1.3;
+    targetRotY = 3.8 + Math.cos(t * 0.8) * 2.4;
+    targetRotX = 2.8 + Math.sin(t * 0.65) * 0.9;
   } else if (inSecondFn) {
     targetScrollY = 0;
-    targetZoom = activeWatch ? 0.96 : 1.08;
-    targetPanX = activeWatch ? 52 : (84 - Math.min(22, cursorCharCol) * 4.2);
-    targetPanY = activeWatch ? -45 : 55;
-    targetRotZ = activeWatch ? 1.8 : -2.3;
-    targetRotY = activeWatch ? -3.6 : 4.4;
-    targetRotX = 2.8;
+    targetZoom = (activeWatch ? 0.96 : 1.08) + Math.sin(t * 1.1) * 0.025 + bass * 0.02;
+    targetPanX = (activeWatch ? 52 : (84 - Math.min(22, cursorCharCol) * 4.2)) + Math.sin(t * 0.8) * 12;
+    targetPanY = (activeWatch ? -45 : 55) + Math.cos(t * 0.7) * 10;
+    targetRotZ = (activeWatch ? 1.8 : -2.3) + Math.sin(t * 0.9) * 1.2;
+    targetRotY = (activeWatch ? -3.6 : 4.4) + Math.cos(t * 0.75) * 2.2;
+    targetRotX = 2.8 + Math.sin(t * 0.65) * 0.9;
   } else {
     targetScrollY = Math.max(0, (activeRowIndex - 4) * 82);
-    targetPanX = 92 - Math.min(26, cursorCharCol) * 5.2;
-    targetPanY = 85 - Math.min(4, activeRowIndex) * 12;
+    targetPanX = 92 - Math.min(26, cursorCharCol) * 5.2 + Math.sin(t * 0.95) * 18;
+    targetPanY = 85 - Math.min(4, activeRowIndex) * 12 + Math.cos(t * 0.85) * 14;
     const side = activeVerseIdx % 2 === 0 ? 1 : -1;
-    targetZoom = 1.13 + (cursorCharCol > 18 ? 0.035 : 0.0) + Math.sin(t * 1.1) * 0.025;
-    targetRotZ = side * 2.4 + Math.sin(t * 0.85) * 0.9;
-    targetRotY = side * 5.2 + Math.cos(t * 0.75) * 1.8;
-    targetRotX = 3.0 + Math.sin(t * 0.6) * 0.9;
+    targetZoom = 1.12 + (cursorCharCol > 18 ? 0.035 : 0.0) + Math.sin(t * 1.25) * 0.035 + bass * 0.022;
+    targetRotZ = side * 2.6 + Math.sin(t * 1.05) * 1.6;
+    targetRotY = side * 5.4 + Math.cos(t * 0.9) * 2.8;
+    targetRotX = 3.0 + Math.sin(t * 0.75) * 1.2;
   }
 
   const kCam = 0.16;

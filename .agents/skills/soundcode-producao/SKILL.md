@@ -20,6 +20,10 @@ Todos os widgets abaixo renderizam **100% dentro do plano 3D da IDE (`#camera-ri
 - **`function_jump` + `breadcrumb_changes`**: salto `F12` para segunda função + erro `ts(2540)` com tentativa rejeitada e substituída.
 - **`terminal`**: drawer acoplado logo abaixo das últimas linhas de código (`problems_count: 1`, `command`, `error_title`, `error_message`, `wave_start_at`, `loop_at`, `loop_command`, `loop_sub`).
 - **Catálogo Modular Opcional (`brand/WIDGET_CATALOG.md` · v4.1):** `telemetry_bar`, `sustain_milestones`, `action_modal`, `muted_gitignore`, `resource_meter`, `pointer_tags` / `autocomplete_popup`, `watch_async_state`, `domain_hud_tracker`. **Regra:** escolher apenas **1 a 3** com sinergia direta à música (nunca usar todos ao mesmo tempo).
+- **Regras de Sincronia e Ritmo (obrigatórias em todos os vídeos):**
+  1. **Digitação 1:1 com a letra:** usar `type_end` sempre que a linha continuar na tela após o término da frase cantada (ex: durante sustains ou widgets), garantindo que a digitação termine junto com a voz.
+  2. **Loading antes do Scream/Drop:** preceder picos de `perf_live_panels` (`OVERLOAD`) com um bloco `inline_loading` de pré-carregamento (`VOCAL_BUFFER · CHARGING_SCREAM`, `color: "#ff2e55"`) sincronizado ao buildup, entrando o card `PROFILER` exatamente no pico real do áudio (`audio_features.json`).
+  3. **Movimento contínuo e corte limpo:** nunca iniciar o clipe em intro/estática desconexa do trecho; manter a câmera 3D da IDE em movimento contínuo do início ao fim (`renderer.html`).
 
 ## 2. Comandos Oficiais
 ```powershell
