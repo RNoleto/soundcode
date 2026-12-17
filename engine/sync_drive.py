@@ -17,6 +17,7 @@ Uso:
 """
 
 import argparse
+import hashlib
 import json
 import mimetypes
 import sys
@@ -95,10 +96,25 @@ def get_or_create_folder(service, parent_id: str, name: str) -> str:
     return fid
 
 
-def upload_or_update(service, local_path: Path, folder_id: str) -> dict:
+def file_md5(path: Path) -> str:
+    h = hashlib.md5()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def upload_or_update(service, local_path: Path, folder_id: str, force: bool = False) -> dict:
     safe = local_path.name.replace("'", "\\'")
     q = f"'{folder_id}' in parents and name = '{safe}' and trashed = false"
-    existing = service.files().list(q=q, fields="files(id, name)").execute().get("files", [])
+    existing = service.files().list(q=q, fields="files(id, name, webViewLink, md5Checksum)").execute().get("files", [])
+
+    if existing and not force:
+        rem = existing[0]
+        if rem.get("md5Checksum") and rem["md5Checksum"] == file_md5(local_path):
+            fid = rem["id"]
+            link = rem.get("webViewLink", f"https://drive.google.com/file/d/{fid}/view")
+            return {"id": fid, "name": local_path.name, "link": link, "status": "Inalterado"}
 
     mime_type, _ = mimetypes.guess_type(str(local_path))
     if not mime_type:
@@ -130,6 +146,7 @@ def upload_or_update(service, local_path: Path, folder_id: str) -> dict:
 def collect_song_files(song_dir: Path, slug: str) -> list[Path]:
     candidates = [
         song_dir / f"{slug}_code_9x16.mp4",
+        song_dir / f"{slug}_silent_9x16.mp4",
         song_dir / f"thumb_9x16_{slug}.jpg",
         song_dir / f"thumb_16x9_{slug}.jpg",
         song_dir / "audit_v4_in_ide.jpg",
@@ -137,6 +154,9 @@ def collect_song_files(song_dir: Path, slug: str) -> list[Path]:
         song_dir / "spec.json",
         song_dir / "lyrics.lrc",
         song_dir / "clip.mp3",
+        song_dir / "publish_meta.json",
+        song_dir / "instagram_pack.md",
+        song_dir / "youtube_upload_log.json",
     ]
     return [p for p in candidates if p.exists()]
 
@@ -166,6 +186,7 @@ def resolve_songs(filter_slug: str | None) -> list[tuple[str, str, Path]]:
 def main():
     parser = argparse.ArgumentParser(description="Sincroniza SoundCode.dev com Google Drive")
     parser.add_argument("--song", help="Sincroniza apenas uma música específica (slug)")
+    parser.add_argument("--force", action="store_true", help="Força re-upload mesmo quando MD5 é idêntico")
     parser.add_argument("--dry-run", action="store_true", help="Apenas lista os arquivos sem enviar")
     args = parser.parse_args()
 
@@ -173,7 +194,10 @@ def main():
     brand_root_files = sorted([p for p in brand_dir.iterdir() if p.is_file()]) if brand_dir.exists() else []
     highlights_dir = brand_dir / "instagram_highlights"
     highlight_files = sorted([p for p in highlights_dir.iterdir() if p.is_file()]) if highlights_dir.exists() else []
-    config_files = [p for p in [PROJECT_ROOT / "AGENTS.md", PROJECT_ROOT / "README.md"] if p.exists()]
+    config_files = [
+        p for p in [PROJECT_ROOT / "AGENTS.md", PROJECT_ROOT / "README.md", PROJECT_ROOT / "canal.json"]
+        if p.exists()
+    ]
     songs = resolve_songs(args.song)
 
     print("=" * 70)
@@ -217,17 +241,17 @@ def main():
     if not args.song:
         print("\n[1/3] Enviando Identidade do Canal...")
         for f in brand_root_files:
-            res = upload_or_update(service, f, brand_id)
+            res = upload_or_update(service, f, brand_id, force=args.force)
             links_data["identidade"][f.name] = res["link"]
             print(f"  [{res['status']}] {f.name}")
         for f in highlight_files:
-            res = upload_or_update(service, f, hl_id)
+            res = upload_or_update(service, f, hl_id, force=args.force)
             links_data["identidade"][f"instagram_highlights/{f.name}"] = res["link"]
             print(f"  [{res['status']}] instagram_highlights/{f.name}")
 
         print("\n[2/3] Enviando Arq. Config do Canal...")
         for f in config_files:
-            res = upload_or_update(service, f, cfg_id)
+            res = upload_or_update(service, f, cfg_id, force=args.force)
             links_data["config"][f.name] = res["link"]
             print(f"  [{res['status']}] {f.name}")
 
@@ -243,14 +267,14 @@ def main():
         print(f"\n  📁 {label}")
         for f in collect_song_files(sdir, slug):
             mb = f.stat().st_size / (1024 * 1024)
-            res = upload_or_update(service, f, song_folder_id)
+            res = upload_or_update(service, f, song_folder_id, force=args.force)
             song_entry["files"][f.name] = res["link"]
             print(f"     [{res['status']}] {f.name} ({mb:.1f} MB)")
         links_data["songs"][slug] = song_entry
 
     LINKS_OUT_PATH.write_text(json.dumps(links_data, indent=2, ensure_ascii=False), encoding="utf-8")
     # Também envia o DRIVE_LINKS.json para Arq. Config do Canal
-    upload_or_update(service, LINKS_OUT_PATH, cfg_id)
+    upload_or_update(service, LINKS_OUT_PATH, cfg_id, force=args.force)
 
     # Atualiza drive_registry.json do Studio se existir
     if DRIVE_REGISTRY_PATH.exists():

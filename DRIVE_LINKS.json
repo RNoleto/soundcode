@@ -34,7 +34,8 @@
   },
   "config": {
     "AGENTS.md": "https://docs.google.com/document/d/15IwdSOaYEjOKdDKWY-cbSsOTZhTu837Y/edit?usp=drivesdk&ouid=116621162668399247813&rtpof=true&sd=true",
-    "README.md": "https://docs.google.com/document/d/1Kywqe59xXHhtGZcgnCO3GDOayVdNCWwB/edit?usp=drivesdk&ouid=116621162668399247813&rtpof=true&sd=true"
+    "README.md": "https://docs.google.com/document/d/1Kywqe59xXHhtGZcgnCO3GDOayVdNCWwB/edit?usp=drivesdk&ouid=116621162668399247813&rtpof=true&sd=true",
+    "canal.json": "https://drive.google.com/file/d/1tiitu24zWPQCcOFmN_vUuUDoT9tzWfQQ/view?usp=drivesdk"
   },
   "songs": {
     "audioslave_original_fire": {
@@ -43,13 +44,17 @@
       "folder_url": "https://drive.google.com/drive/folders/1VhhTr9NfGmjwhxQfyN8RfkBxD5hBSll2",
       "files": {
         "audioslave_original_fire_code_9x16.mp4": "https://drive.google.com/file/d/1hgUxsR2gN-G6oBcuvn0SSVJqpb6XCYuK/view?usp=drivesdk",
+        "audioslave_original_fire_silent_9x16.mp4": "https://drive.google.com/file/d/1b1oDo_CeHhzki70tVyNUkmuN_BOf6b1s/view?usp=drivesdk",
         "thumb_9x16_audioslave_original_fire.jpg": "https://drive.google.com/file/d/1EOxVkWiq2Tbe49PDjMezLfwSsG0HBFPi/view?usp=drivesdk",
         "thumb_16x9_audioslave_original_fire.jpg": "https://drive.google.com/file/d/1kfRZXCe6FPSUvV-xISAc_DO1CCAr4Idi/view?usp=drivesdk",
         "audit_v4_in_ide.jpg": "https://drive.google.com/file/d/1EYEBiEGyR-aFYHz4dgGuRKI-578kwHt0/view?usp=drivesdk",
         "preview_6frames_audioslave_original_fire.jpg": "https://drive.google.com/file/d/1upwSCo5XTCtRFdXU3UR0o1nYK98p6Vte/view?usp=drivesdk",
         "spec.json": "https://drive.google.com/file/d/1MJpvOzKGH0HZlrNSTEuNzuw55nRV6ZET/view?usp=drivesdk",
         "lyrics.lrc": "https://drive.google.com/file/d/1M7PA4_EvQbVQsxbDKu_q8kSLrYPxbqny/view?usp=drivesdk",
-        "clip.mp3": "https://drive.google.com/file/d/12w2x7w0sA8IwXHf6bOvBaG4vEb_32p5G/view?usp=drivesdk"
+        "clip.mp3": "https://drive.google.com/file/d/12w2x7w0sA8IwXHf6bOvBaG4vEb_32p5G/view?usp=drivesdk",
+        "publish_meta.json": "https://drive.google.com/file/d/1oJ0H35GrBE_ZmiOXqpwsLX4ozr7wmdhU/view?usp=drivesdk",
+        "instagram_pack.md": "https://docs.google.com/document/d/1KQDMZdQENyFQz0VJ5Qp_Yi4EfOFew8RX/edit?usp=drivesdk&ouid=116621162668399247813&rtpof=true&sd=true",
+        "youtube_upload_log.json": "https://drive.google.com/file/d/1WQ4cB60gl3fBFZCAs8MKOW90irobcMU-/view?usp=drivesdk"
       }
     },
     "memory_of_a_melody_mask": {
@@ -64,7 +69,10 @@
         "preview_6frames_memory_of_a_melody_mask.jpg": "https://drive.google.com/file/d/1EsmXNvXU0JCBB7dQDozTd6pdVsJghc-j/view?usp=drivesdk",
         "spec.json": "https://drive.google.com/file/d/1iMoQg9uftv45Qz_Ki5JxAp6eYUlr97DR/view?usp=drivesdk",
         "lyrics.lrc": "https://drive.google.com/file/d/1VmRC9wWCrjeRCPqrZUiztOSJpZbu34-4/view?usp=drivesdk",
-        "clip.mp3": "https://drive.google.com/file/d/1cKx-wIK9KWSffI9mDwKQUa1_lTntcvpV/view?usp=drivesdk"
+        "clip.mp3": "https://drive.google.com/file/d/1cKx-wIK9KWSffI9mDwKQUa1_lTntcvpV/view?usp=drivesdk",
+        "publish_meta.json": "https://drive.google.com/file/d/1oIzRgDC4B9IW2TS7si2UMCjbVk8VWqAb/view?usp=drivesdk",
+        "instagram_pack.md": "https://docs.google.com/document/d/1Z-ITbuiRnVQeiS0NSN-QU5NZjZXwgONa/edit?usp=drivesdk&ouid=116621162668399247813&rtpof=true&sd=true",
+        "youtube_upload_log.json": "https://drive.google.com/file/d/12ozdXPL2Kys3KUKbQLniK7YyP84Ipkwe/view?usp=drivesdk"
       }
     },
     "mudvayne_not_falling": {
@@ -79,7 +87,10 @@
         "preview_6frames_mudvayne_not_falling.jpg": "https://drive.google.com/file/d/1lf7Kg623xPqHoez1Kpkb96FpEwG5jBeo/view?usp=drivesdk",
         "spec.json": "https://drive.google.com/file/d/1uezhAsznxZSa1g4sBbytWdNxa47HKZvc/view?usp=drivesdk",
         "lyrics.lrc": "https://drive.google.com/file/d/1N8ErtEDycVGF3yIrkhbHfWutuBpFFU9A/view?usp=drivesdk",
-        "clip.mp3": "https://drive.google.com/file/d/1HMSalv5De9KbaSWNDnmfa2_vIrOhwbzJ/view?usp=drivesdk"
+        "clip.mp3": "https://drive.google.com/file/d/1HMSalv5De9KbaSWNDnmfa2_vIrOhwbzJ/view?usp=drivesdk",
+        "publish_meta.json": "https://drive.google.com/file/d/1vTCjkxhDOIaXjA0J5Jo_3y2VQJs-SErC/view?usp=drivesdk",
+        "instagram_pack.md": "https://docs.google.com/document/d/1i4_RhRJESdD-WRIHQ-4oYv_LoUDt14Cf/edit?usp=drivesdk&ouid=116621162668399247813&rtpof=true&sd=true",
+        "youtube_upload_log.json": "https://drive.google.com/file/d/11ADRkThRNOypdeVxWtr-9jvxi2AXFhTn/view?usp=drivesdk"
       }
     }
   }
