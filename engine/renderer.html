@@ -659,7 +659,9 @@
   .tel-segs { display: flex; gap: 8px; flex: 1; }
   .tel-seg { height: 28px; flex: 1; border-radius: 4px; background: rgba(255,255,255,0.07); }
   .tel-val { width: 110px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 900; }
-  .sus-time { font-size: 56px; font-weight: 900; color: #ffffff; letter-spacing: 1px; margin-bottom: 16px; font-variant-numeric: tabular-nums; }
+  .sus-time { font-size: 56px; font-weight: 900; color: #ffffff; letter-spacing: 1px; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+  .sus-wave { display: flex; align-items: flex-end; gap: 6px; height: 92px; padding: 8px 6px; margin-bottom: 14px; background: #060910; border-radius: 5px; border: 1px solid rgba(255,255,255,0.07); }
+  .sus-bar { flex: 1; border-radius: 3px 3px 0 0; min-height: 8px; }
   .sus-pills { display: flex; gap: 10px; }
   .sus-pill { flex: 1; padding: 10px 8px; border-radius: 5px; text-align: center; font-size: 21px; font-weight: 800; background: rgba(255,255,255,0.06); color: #6e7681; border: 1px solid rgba(255,255,255,0.08); }
   .sus-pill.on { background: rgba(94,242,165,0.16); color: #5ef2a5; border-color: rgba(94,242,165,0.55); box-shadow: 0 0 18px rgba(94,242,165,0.25); }
@@ -1472,8 +1474,34 @@ window.renderFrame = function(frameIdx) {
     const mf = easeOutCubic((t - modSus.start_at) / 0.18);
     const elap = Math.max(0, t - modSus.start_at);
     const ms = modSus.milestones || [2, 4, 6, 8];
-    const pills = ms.map(sec => `<div class="sus-pill ${elap >= sec ? 'on' : ''}">${elap >= sec ? '✓' : '·'} ${sec}s</div>`).join("");
-    widgetHtml += `<div class="mod-card" style="--mod-color:#5ef2a5;--mod-glow:rgba(94,242,165,0.24);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>● ${esc(modSus.label || 'voice.sustain()')}</span><span style="color:#5ef2a5">${elap >= ms[ms.length-1] ? 'COMPLETE' : 'HOLDING'}</span></div><div class="mod-body"><div class="sus-time">00:${elap.toFixed(2).padStart(5,'0')} s</div><div class="sus-pills">${pills}</div></div></div>`;
+    const maxMs = ms[ms.length - 1] || 10;
+    const prog = Math.max(0, Math.min(1, elap / maxMs));
+
+    let sCol = '#00d9ff', sGlow = 'rgba(0,217,255,0.28)', sBadge = 'HOLDING';
+    if (prog >= 0.88) {
+      sCol = '#ff2e55'; sGlow = 'rgba(255,46,85,0.58)'; sBadge = elap >= maxMs ? 'COMPLETE !' : 'CRITICAL !';
+    } else if (prog >= 0.62) {
+      sCol = '#ff8c42'; sGlow = 'rgba(255,140,66,0.45)'; sBadge = 'SURGING';
+    } else if (prog >= 0.34) {
+      sCol = '#ffd166'; sGlow = 'rgba(255,209,102,0.36)'; sBadge = 'RISING';
+    }
+
+    const bArr = (AUDIO.bands && AUDIO.bands[idx]) ? AUDIO.bands[idx] : [0.4,0.6,0.8,0.7,0.5,0.6,0.8,0.9,0.7,0.5,0.6,0.8];
+    const grow = 0.25 + 0.75 * prog;
+    const barsHtml = Array.from({length: 24}, (_, bi) => {
+      const bv = bArr[bi % bArr.length] ?? 0.5;
+      const jitter = 0.75 + 0.25 * Math.sin(t * 28 + bi * 0.9);
+      const h = Math.max(10, Math.min(100, Math.round((bv * 0.85 + 0.25) * grow * jitter * 100)));
+      return `<div class="sus-bar" style="height:${h}%;background:${sCol};box-shadow:0 0 ${Math.round(6 + 14*prog)}px ${sCol}"></div>`;
+    }).join("");
+
+    const pills = ms.map(sec => {
+      const on = elap >= sec;
+      return `<div class="sus-pill ${on ? 'on' : ''}" style="${on ? `color:${sCol};border-color:${sCol};background:rgba(255,255,255,0.06);box-shadow:0 0 16px ${sGlow}` : ''}">${on ? '✓' : '·'} ${sec}s</div>`;
+    }).join("");
+
+    const shake = prog >= 0.85 ? `translate(${(Math.sin(t*70)*3.5).toFixed(1)}px, ${(Math.cos(t*63)*2.5).toFixed(1)}px)` : '';
+    widgetHtml += `<div class="mod-card" style="--mod-color:${sCol};--mod-glow:${sGlow};opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px) ${shake}"><div class="mod-head"><span>● ${esc(modSus.label || 'voice.sustain()')}</span><span style="color:${sCol}">${sBadge}</span></div><div class="mod-body"><div class="sus-time" style="color:${prog>=0.88?'#ff4d6d':'#ffffff'};text-shadow:0 0 22px ${sGlow}">00:${elap.toFixed(2).padStart(5,'0')} s</div><div class="sus-wave">${barsHtml}</div><div class="sus-pills">${pills}</div></div></div>`;
   }
   if (modAct) {
     const mf = easeOutCubic((t - modAct.start_at) / 0.18);
