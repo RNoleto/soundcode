@@ -685,18 +685,18 @@
   .sig-row { font-size: 27px; line-height: 1.55; display: flex; align-items: center; gap: 14px; }
   .sig-tab-pill { margin-left: auto; padding: 3px 12px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.28); font-size: 20px; color: #d0d7de; background: rgba(255,255,255,0.06); }
   .gtab-wrap { position: relative; padding: 20px 26px 22px; background: #070a10; overflow: hidden; }
-  .gtab-str { display: flex; align-items: center; height: 52px; position: relative; font-size: 26px; }
+  .gtab-str { display: flex; align-items: center; height: 54px; position: relative; font-size: 26px; }
   .gtab-num { width: 24px; color: #4a5260; font-size: 22px; font-weight: 700; }
   .gtab-lbl { width: 34px; color: #8b949e; font-weight: 800; }
-  .gtab-wire { flex: 1; height: 2px; background: rgba(255,255,255,0.16); position: relative; transition: background 0.12s; }
-  .gtab-str.active .gtab-lbl { color: #ffffff; }
-  .gtab-str.active .gtab-wire { height: 3px; background: linear-gradient(90deg, rgba(255,46,85,0.25), #ff2e55 50%, rgba(255,46,85,0.25)); box-shadow: 0 0 16px rgba(255,46,85,0.55); }
+  .gtab-wire { flex: 1; height: 34px; position: relative; overflow: visible; }
+  .gtab-svg { position: absolute; left: 0; top: 0; width: 100%; height: 34px; overflow: visible; pointer-events: none; }
+  .gtab-str.active .gtab-lbl { color: #ffffff; text-shadow: 0 0 12px #ff2e55; }
   .gtab-barline { position: absolute; top: 20px; bottom: 72px; width: 2px; background: rgba(255,255,255,0.10); pointer-events: none; }
-  .gtab-note { position: absolute; top: -18px; transform: translateX(-50%); padding: 2px 11px; border-radius: 5px; font-size: 26px; font-weight: 900; background: #121722; color: #7cc4ff; border: 1px solid rgba(255,255,255,0.18); }
-  .gtab-note.vib { color: #d291ff; }
+  .gtab-note { position: absolute; top: 1px; transform: translateX(-50%); padding: 2px 11px; border-radius: 5px; font-size: 25px; font-weight: 900; background: #121722; color: #7cc4ff; border: 1.5px solid rgba(124,196,255,0.32); z-index: 2; }
+  .gtab-note.vib { color: #d291ff; border-color: rgba(210,145,255,0.45); }
   .gtab-note.vib::before { content: "∿"; position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 22px; color: #d291ff; }
-  .gtab-note.bend::after { content: "↑"; position: absolute; top: -16px; right: -22px; font-size: 24px; font-weight: 900; color: #ffd166; text-shadow: 0 0 12px rgba(255,209,102,0.8); }
-  .gtab-note.hit { background: #ff2e55; color: #fff; border-color: #ff6482; box-shadow: 0 0 28px rgba(255,46,85,0.92); transform: translateX(-50%) scale(1.12); }
+  .gtab-note.bend::after { content: "↑"; position: absolute; top: -16px; right: -22px; font-size: 24px; font-weight: 900; color: #ffd166; text-shadow: 0 0 12px rgba(255,209,102,0.85); }
+  .gtab-note.hit { background: #ff2e55; color: #fff; border-color: #ff8fa3; box-shadow: 0 0 28px #ff2e55, 0 0 56px rgba(255,46,85,0.75); transform: translateX(-50%) scale(1.22); z-index: 4; }
   .gtab-playhead { position: absolute; top: 16px; bottom: 70px; left: 50%; width: 3px; background: linear-gradient(180deg, transparent, #ff2e55 18%, #ff2e55 82%, transparent); box-shadow: 0 0 18px #ff2e55; z-index: 3; }
   .gtab-tech { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 28px; font-weight: 800; color: #7cc4ff; display: flex; align-items: center; gap: 10px; }
   .gtab-cur { display: inline-block; width: 16px; height: 32px; background: #ff2e55; border-radius: 2px; box-shadow: 0 0 14px #ff2e55; }
@@ -1493,28 +1493,49 @@ window.renderFrame = function(frameIdx) {
     widgetHtml += `<div class="mod-card" style="--mod-color:#ffd166;--mod-glow:rgba(255,209,102,0.22);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>TERMINAL</span><span style="color:#ffd166">$ ${esc(modSig.command || 'node track.js')}</span></div><div class="mod-body"><div class="sig-row" style="color:#ffd166">⚠ WARN ${esc(modSig.warn_text || 'Vocal signal lost.')}</div><div class="sig-row" style="color:#7cc4ff;margin-top:8px"><span>${det ? 'ılılı ' + esc(modSig.detected_text || 'Lead guitar detected.') : 'ılılı Listening...'}</span></div>${det ? `<div class="sig-row" style="margin-top:10px;color:#fff">&gt; ${esc(modSig.tab_cmd || 'guitar.solo()')}<span class="sig-tab-pill">TAB</span></div>` : ''}</div></div>`;
   }
   if (modTab) {
-    const mf = easeOutCubic((t - modTab.start_at) / 0.18);
+    const mf = easeOutCubic((t - modTab.start_at) / 0.14);
     const strs = ['e','B','G','D','A','E'];
     const notes = modTab.notes || [{s:2,f:'9',t:0.5,vib:true},{s:1,f:'7',t:1.1},{s:1,f:'7',t:1.7,bend:true},{s:2,f:'9',t:2.3},{s:1,f:'10',t:2.9,bend:true}];
     const localT = t - modTab.start_at;
-    let activeStr = -1;
-    notes.forEach(n => { if (Math.abs(n.t - localT) < 0.24) activeStr = n.s; });
-    const barHtml = [0, 1, 2, 3, 4].map(bi => {
-      const bt = bi * (modTab.bar_sec || 1.6);
-      const bx = 50 + ((bt - localT) * 160) / 8.0;
+    const speed = modTab.scroll_speed || 235;
+
+    const barHtml = Array.from({length: 16}, (_, bi) => {
+      const bt = bi * (modTab.bar_sec || 1.4);
+      const bx = 50 + ((bt - localT) * speed) / 8.0;
       return (bx >= 10 && bx <= 95) ? `<div class="gtab-barline" style="left:${bx.toFixed(1)}%"></div>` : '';
     }).join('');
+
     const strHtml = strs.map((st, si) => {
+      let ringEnergy = 0;
+      let isBend = false;
       const sNotes = notes.filter(n => n.s === si).map(n => {
-        const dx = (n.t - localT) * 160;
-        if (dx < -340 || dx > 340) return '';
+        const dt = localT - n.t;
+        if (dt >= -0.08 && dt < 0.75) {
+          const dec = Math.exp(-Math.max(0, dt) * 4.2);
+          if (dec > ringEnergy) { ringEnergy = dec; isBend = !!n.bend; }
+        }
+        const dx = (n.t - localT) * speed;
+        if (dx < -350 || dx > 350) return '';
         const pct = 50 + (dx / 8.0);
-        const hit = Math.abs(n.t - localT) < 0.22;
+        const hit = Math.abs(n.t - localT) < 0.18;
         const cls = ['gtab-note', hit ? 'hit' : '', n.bend ? 'bend' : '', n.vib ? 'vib' : ''].filter(Boolean).join(' ');
         return `<span class="${cls}" style="left:${pct.toFixed(1)}%">${esc(n.f)}</span>`;
       }).join('');
-      const vibY = (si === activeStr) ? Math.sin(t * 52) * 2.2 : 0;
-      return `<div class="gtab-str ${si === activeStr ? 'active' : ''}"><span class="gtab-num">${si+1}</span><span class="gtab-lbl">${st}</span><div class="gtab-wire" style="transform:translateY(${vibY.toFixed(2)}px)">${sNotes}</div></div>`;
+
+      const active = ringEnergy > 0.18;
+      const amp = active ? (Math.sin(t * 95 + si * 2.1) * 11 * ringEnergy) : 0;
+      const bendY = (active && isBend) ? -6 * ringEnergy : 0;
+      const cy = (17 + bendY).toFixed(1);
+      const q1 = (17 + bendY + amp).toFixed(1);
+      const q2 = (17 + bendY - amp).toFixed(1);
+      const pathD = active
+        ? `M 0 17 Q 200 ${q1} 400 ${cy} T 800 17`
+        : `M 0 17 L 800 17`;
+      const strokeCol = active ? (isBend ? '#ffd166' : '#ff2e55') : 'rgba(255,255,255,0.18)';
+      const strokeW = active ? '3.5' : '1.8';
+      const glowStyle = active ? `filter:drop-shadow(0 0 8px ${strokeCol});` : '';
+
+      return `<div class="gtab-str ${active ? 'active' : ''}"><span class="gtab-num">${si+1}</span><span class="gtab-lbl">${st}</span><div class="gtab-wire"><svg class="gtab-svg" viewBox="0 0 800 34" preserveAspectRatio="none"><path d="${pathD}" fill="none" stroke="${strokeCol}" stroke-width="${strokeW}" style="${glowStyle}"/></svg>${sNotes}</div></div>`;
     }).join('');
     const tech = (modTab.techniques || []).find(tc => t >= tc.at && t <= tc.end_at);
     const techCode = tech ? tech.code : (modTab.default_tech || 'guitar.solo();');
