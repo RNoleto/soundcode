@@ -26,6 +26,15 @@ Todos os widgets abaixo renderizam **100% dentro do plano 3D da IDE (`#camera-ri
   3. **Movimento contínuo e corte limpo:** nunca iniciar o clipe em intro/estática desconexa do trecho; manter a câmera 3D da IDE em movimento contínuo do início ao fim (`renderer.html`).
   4. **Multi-vocalista:** quando houver mais de 1 vocalista na faixa, alternar `user` e `user_color` por linha para mudar o nome e a cor no cursor do código.
 
+## 4. Diretrizes v4.3 (Variedade, Instrumentais, Efeitos de Letra e Finalização)
+- **Variar widgets entre vídeos:** nunca repetir sempre o mesmo combo `BUILD + PROFILER + TERMINAL`. Alternar usando o acervo vivo em `renderer.html`:
+  - Abertura: `inline_loading` ou `package_stream` (`$ npm run compile:track`)
+  - Meio/Transição: `telemetry_bar`, `git_conflict`, `sustain_milestones`, `action_modal`, `muted_gitignore`, `resource_meter`, `autocomplete_popup`
+  - Clímax/Drop: `perf_live_panels` ou `fft_spectrum` (`AudioWorkletNode`)
+- **Trechos instrumentais / sem vocal:** nunca deixar a tela parada! Usar `signal_lost_detector` (`⚠ WARN Vocal signal lost. -> Listening... -> Lead guitar/beat detected`) e/ou `guitar_tab` (`solo.tab` com tablatura animada de 6 cordas + técnicas `vibrato()`, `bend()`, `pick()`).
+- **Efeitos ligados à letra (`lyric_fx`):** quando a letra citar luz, fogo, escuridão, queda ou troca de clima, aplicar `lyric_fx` na linha para pulsar brilho/tema na IDE.
+- **Finalização com CTA (`execution_summary`):** encerrar com resumo limpo (`✓ Execution completed.`, métricas da faixa, `Exit code 0`) + linha comentada final de engajamento (ex: `// Which song compiles next?`).
+
 ## 2. Comandos Oficiais
 ```powershell
 # 1. Renderizar vídeo completo (extrai features de áudio automaticamente + gera MP4 + preview)

@@ -682,6 +682,19 @@
   .fft-bar { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #ff2e55 0%, #ffd166 48%, #00d9ff 100%); box-shadow: 0 0 14px rgba(0,217,255,0.25); }
   .fft-foot { display: flex; justify-content: space-between; margin-top: 12px; font-size: 22px; color: #8b949e; font-weight: 700; }
   .pkg-line { font-size: 26px; line-height: 1.65; color: #c9d1d9; }
+  .sig-row { font-size: 27px; line-height: 1.55; display: flex; align-items: center; gap: 14px; }
+  .sig-tab-pill { margin-left: auto; padding: 3px 12px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.28); font-size: 20px; color: #d0d7de; background: rgba(255,255,255,0.06); }
+  .gtab-wrap { position: relative; padding: 14px 22px 18px; background: #070a10; }
+  .gtab-str { display: flex; align-items: center; height: 40px; position: relative; font-size: 24px; }
+  .gtab-lbl { width: 36px; color: #6e7681; font-weight: 800; }
+  .gtab-wire { flex: 1; height: 2px; background: rgba(255,255,255,0.14); position: relative; }
+  .gtab-note { position: absolute; top: -15px; transform: translateX(-50%); padding: 1px 9px; border-radius: 4px; font-size: 22px; font-weight: 900; background: #141a26; color: #d0d7de; border: 1px solid rgba(255,255,255,0.18); }
+  .gtab-note.hit { background: #ff2e55; color: #fff; border-color: #ff6482; box-shadow: 0 0 22px rgba(255,46,85,0.85); }
+  .gtab-playhead { position: absolute; top: 12px; bottom: 16px; left: 50%; width: 2px; background: rgba(255,46,85,0.85); box-shadow: 0 0 16px #ff2e55; }
+  .gtab-tech { margin-top: 12px; font-size: 26px; font-weight: 700; color: #7cc4ff; }
+  .exec-row { display: flex; justify-content: space-between; font-size: 26px; line-height: 1.6; color: #c9d1d9; }
+  .exec-val { color: #00d9ff; font-weight: 800; }
+  .lyric-fx-row { background: radial-gradient(circle at 38% 50%, var(--lfx-glow, rgba(255,209,102,0.22)) 0%, transparent 72%) !important; }
 </style>
 </head>
 <body>
@@ -1048,7 +1061,10 @@ window.renderFrame = function(frameIdx) {
   const modGit = pickMod(SPEC.git_conflict);
   const modFft = pickMod(SPEC.fft_spectrum);
   const modPkg = pickMod(SPEC.package_stream);
-  const activeMod = !!(modTel || modSus || modAct || modIgn || modRes || modAc || modGit || modFft || modPkg);
+  const modSig = pickMod(SPEC.signal_lost_detector);
+  const modTab = pickMod(SPEC.guitar_tab);
+  const modSum = pickMod(SPEC.execution_summary);
+  const activeMod = !!(modTel || modSus || modAct || modIgn || modRes || modAc || modGit || modFft || modPkg || modSig || modTab || modSum);
 
   // Active Inline Warning/Error/Alert diagnostic card (inside IDE!)
   const activeDiag = (SPEC.inline_diagnostics || []).find(dg => t >= dg.start_at && t <= dg.end_at) || null;
@@ -1106,6 +1122,9 @@ window.renderFrame = function(frameIdx) {
     }
 
     let rowCls = "", arrow = false;
+    if (ln.lyric_fx && t >= ln.lyric_fx.at && t <= (ln.lyric_fx.end_at || ln.t_end)) {
+      rowCls = "lyric-fx-row";
+    }
     if (ln.is_perf_line && perfActive) { rowCls = "perf-active-row"; arrow = true; }
     else if (activePerfLive && activePerfLive.anchor_line_no === ln.line_no) { rowCls = "perf-active-row"; arrow = true; }
     else if (termActive && term.anchor_line_no === ln.line_no) { rowCls = "perf-active-row"; arrow = true; }
@@ -1405,6 +1424,34 @@ window.renderFrame = function(frameIdx) {
     const mf = easeOutCubic((t - modAc.start_at) / 0.18);
     const opts = (modAc.options || []).map((o, idxO) => `<div class="ac-item ${idxO === (modAc.selected ?? 1) ? 'sel' : ''}"><span>${idxO === (modAc.selected ?? 1) ? '◆' : '◇'} ${esc(o)}</span><span>${idxO === (modAc.selected ?? 1) ? '✓ Tab' : ''}</span></div>`).join("");
     widgetHtml += `<div class="mod-card" style="--mod-color:#00d9ff;--mod-glow:rgba(0,217,255,0.20);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>INTELLISENSE</span><span style="color:#00d9ff">SUGGEST</span></div><div class="mod-body">${opts}</div></div>`;
+  }
+  if (modSig) {
+    const mf = easeOutCubic((t - modSig.start_at) / 0.18);
+    const det = t >= (modSig.detected_at ?? (modSig.start_at + 1.2));
+    widgetHtml += `<div class="mod-card" style="--mod-color:#ffd166;--mod-glow:rgba(255,209,102,0.22);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>TERMINAL</span><span style="color:#ffd166">$ ${esc(modSig.command || 'node track.js')}</span></div><div class="mod-body"><div class="sig-row" style="color:#ffd166">⚠ WARN ${esc(modSig.warn_text || 'Vocal signal lost.')}</div><div class="sig-row" style="color:#7cc4ff;margin-top:8px"><span>${det ? 'ılılı ' + esc(modSig.detected_text || 'Lead guitar detected.') : 'ılılı Listening...'}</span></div>${det ? `<div class="sig-row" style="margin-top:10px;color:#fff">&gt; ${esc(modSig.tab_cmd || 'guitar.solo()')}<span class="sig-tab-pill">TAB</span></div>` : ''}</div></div>`;
+  }
+  if (modTab) {
+    const mf = easeOutCubic((t - modTab.start_at) / 0.18);
+    const strs = ['e','B','G','D','A','E'];
+    const notes = modTab.notes || [{s:2,f:'9',t:0.5},{s:2,f:'7',t:1.2},{s:1,f:'10',t:2.0},{s:1,f:'8',t:2.8}];
+    const localT = t - modTab.start_at;
+    const strHtml = strs.map((st, si) => {
+      const sNotes = notes.filter(n => n.s === si).map(n => {
+        const dx = (n.t - localT) * 160;
+        if (dx < -380 || dx > 380) return '';
+        const pct = 50 + (dx / 8.0);
+        const hit = Math.abs(n.t - localT) < 0.22;
+        return `<span class="gtab-note ${hit ? 'hit' : ''}" style="left:${pct.toFixed(1)}%">${esc(n.f)}</span>`;
+      }).join('');
+      return `<div class="gtab-str"><span class="gtab-lbl">${st}</span><div class="gtab-wire">${sNotes}</div></div>`;
+    }).join('');
+    const tech = (modTab.techniques || []).find(tc => t >= tc.at && t <= tc.end_at);
+    widgetHtml += `<div class="mod-card" style="--mod-color:#ff2e55;--mod-glow:rgba(255,46,85,0.28);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>🎸 ${esc(modTab.tab_name || 'solo.tab')}</span><span style="color:#ff4d6d">LIVE_TAB</span></div><div class="gtab-wrap"><div class="gtab-playhead"></div>${strHtml}<div class="gtab-tech">&gt; ${esc(tech ? tech.code : (modTab.default_tech || 'guitar.solo();'))}</div></div></div>`;
+  }
+  if (modSum) {
+    const mf = easeOutCubic((t - modSum.start_at) / 0.18);
+    const rowsS = (modSum.metrics || [{k:'Vocal lines',v:'12'},{k:'Peak gain',v:'9,493%'},{k:'Exit code',v:'0'}]).map(m => `<div class="exec-row"><span>${esc(m.k)}</span><span class="exec-val">${esc(m.v)}</span></div>`).join('');
+    widgetHtml += `<div class="mod-card" style="--mod-color:#5ef2a5;--mod-glow:rgba(94,242,165,0.22);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>TERMINAL</span><span style="color:#5ef2a5">✓ Execution completed.</span></div><div class="mod-body">${rowsS}</div></div>`;
   }
 
   document.getElementById("inline-widgets").innerHTML = widgetHtml;
