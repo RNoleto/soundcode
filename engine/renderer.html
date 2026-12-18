@@ -696,7 +696,16 @@
   .gtab-note.vib { color: #d291ff; border-color: rgba(210,145,255,0.45); }
   .gtab-note.vib::before { content: "∿"; position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 22px; color: #d291ff; }
   .gtab-note.bend::after { content: "↑"; position: absolute; top: -16px; right: -22px; font-size: 24px; font-weight: 900; color: #ffd166; text-shadow: 0 0 12px rgba(255,209,102,0.85); }
+  .gtab-note.ho { color: #5ef2a5; border-color: rgba(94,242,165,0.55); background: rgba(94,242,165,0.12); }
+  .gtab-note.po { color: #00d9ff; border-color: rgba(0,217,255,0.55); background: rgba(0,217,255,0.12); }
   .gtab-note.hit { background: #ff2e55; color: #fff; border-color: #ff8fa3; box-shadow: 0 0 28px #ff2e55, 0 0 56px rgba(255,46,85,0.75); transform: translateX(-50%) scale(1.22); z-index: 4; }
+  .gtab-rhythm { display: flex; align-items: center; justify-content: space-between; padding: 9px 22px; background: rgba(0,217,255,0.06); border-bottom: 1px solid rgba(0,217,255,0.16); font-size: 20px; color: #7cc4ff; font-weight: 700; }
+  .gtab-rhythm-pulse { display: inline-flex; gap: 5px; align-items: center; }
+  .gtab-rhythm-pulse span { width: 8px; height: 18px; border-radius: 2px; background: #00d9ff; }
+  .gtab-telem { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 10px 22px; background: #090d14; border-top: 1px solid rgba(255,255,255,0.08); font-size: 19px; }
+  .gtab-tm-k { color: #6e7681; font-size: 16px; display: block; }
+  .gtab-tm-v { color: #f4f7fb; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .gtab-toast { margin-top: 10px; padding: 8px 16px; border-radius: 5px; background: rgba(255,209,102,0.14); border: 1px solid rgba(255,209,102,0.55); color: #ffd166; font-size: 21px; font-weight: 800; display: flex; justify-content: space-between; }
   .gtab-playhead { position: absolute; top: 16px; bottom: 70px; left: 50%; width: 3px; background: linear-gradient(180deg, transparent, #ff2e55 18%, #ff2e55 82%, transparent); box-shadow: 0 0 18px #ff2e55; z-index: 3; }
   .gtab-tech { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 28px; font-weight: 800; color: #7cc4ff; display: flex; align-items: center; gap: 10px; }
   .gtab-cur { display: inline-block; width: 16px; height: 32px; background: #ff2e55; border-radius: 2px; box-shadow: 0 0 14px #ff2e55; }
@@ -1539,7 +1548,59 @@ window.renderFrame = function(frameIdx) {
     }).join('');
     const tech = (modTab.techniques || []).find(tc => t >= tc.at && t <= tc.end_at);
     const techCode = tech ? tech.code : (modTab.default_tech || 'guitar.solo();');
-    widgetHtml += `<div class="mod-card" style="--mod-color:#ff2e55;--mod-glow:rgba(255,46,85,0.28);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>🎸 ${esc(modTab.tab_name || 'solo.tab')}</span><span style="color:#ff4d6d">${esc(modTab.soloist || 'LEAD_GUITAR')}</span></div><div class="gtab-wrap"><div class="gtab-playhead"></div>${barHtml}${strHtml}<div class="gtab-tech"><span style="color:#ff4d6d">&gt;</span><span>${highlightJS(techCode)}</span><span class="gtab-cur"></span></div></div></div>`;
+    const commitTag = (tech && tech.commit) ? tech.commit : (modTab.soloist || 'LEAD_GUITAR');
+    const isHarmonic = tech && tech.toast;
+
+    let hitIdx = 0;
+    let curBend = false;
+    notes.forEach((n, ni) => {
+      if (Math.abs(n.t - localT) < 0.20) { hitIdx = ni; curBend = !!n.bend; }
+    });
+    const pickDir = (tech && tech.pick_mode) ? tech.pick_mode : (hitIdx % 2 === 0 ? 'DOWN ↓' : 'UP ↑');
+    const pitchCents = curBend ? `+${Math.round(140 + 60 * Math.abs(Math.sin(t * 14)))}c` : (isHarmonic ? '+2400c' : '+0c');
+    const bpmVal = modTab.bpm || 212;
+    const latVal = `${(0.7 + 0.2 * Math.abs(Math.sin(t * 7))).toFixed(1)}ms`;
+
+    const rhythmHtml = modTab.rhythm_branch ? `<div class="gtab-rhythm"><span>⎇ ${esc(modTab.rhythm_branch)} · DOWNPICKING</span><span class="gtab-rhythm-pulse">${Array.from({length:4},(_,bi)=>`<span style="opacity:${((Math.floor(t*7)+bi)%4===0)?'1':'0.25'}"></span>`).join('')}</span></div>` : '';
+
+    const strHtmlWithLegato = strs.map((st, si) => {
+      let ringEnergy = 0;
+      let isBend = false;
+      const sNotes = notes.filter(n => n.s === si).map(n => {
+        const dt = localT - n.t;
+        if (dt >= -0.08 && dt < 0.75) {
+          const dec = Math.exp(-Math.max(0, dt) * 4.2);
+          if (dec > ringEnergy) { ringEnergy = dec; isBend = !!n.bend; }
+        }
+        const dx = (n.t - localT) * speed;
+        if (dx < -350 || dx > 350) return '';
+        const pct = 50 + (dx / 8.0);
+        const hit = Math.abs(n.t - localT) < 0.18;
+        const cls = ['gtab-note', hit ? 'hit' : '', n.bend ? 'bend' : '', n.vib ? 'vib' : '', n.ho ? 'ho' : '', n.po ? 'po' : ''].filter(Boolean).join(' ');
+        const lbl = n.ho ? `${n.f}h` : (n.po ? `${n.f}p` : n.f);
+        return `<span class="${cls}" style="left:${pct.toFixed(1)}%">${esc(lbl)}</span>`;
+      }).join('');
+
+      const active = ringEnergy > 0.18;
+      const amp = active ? (Math.sin(t * 95 + si * 2.1) * 11 * ringEnergy) : 0;
+      const bendY = (active && isBend) ? -6 * ringEnergy : 0;
+      const cy = (17 + bendY).toFixed(1);
+      const q1 = (17 + bendY + amp).toFixed(1);
+      const q2 = (17 + bendY - amp).toFixed(1);
+      const pathD = active
+        ? `M 0 17 Q 200 ${q1} 400 ${cy} T 800 17`
+        : `M 0 17 L 800 17`;
+      const strokeCol = active ? (isBend ? '#ffd166' : '#ff2e55') : 'rgba(255,255,255,0.18)';
+      const strokeW = active ? '3.5' : '1.8';
+      const glowStyle = active ? `filter:drop-shadow(0 0 8px ${strokeCol});` : '';
+
+      return `<div class="gtab-str ${active ? 'active' : ''}"><span class="gtab-num">${si+1}</span><span class="gtab-lbl">${st}</span><div class="gtab-wire"><svg class="gtab-svg" viewBox="0 0 800 34" preserveAspectRatio="none"><path d="${pathD}" fill="none" stroke="${strokeCol}" stroke-width="${strokeW}" style="${glowStyle}"/></svg>${sNotes}</div></div>`;
+    }).join('');
+
+    const telemHtml = `<div class="gtab-telem"><div><span class="gtab-tm-k">BPM</span><span class="gtab-tm-v" style="color:#00d9ff">${bpmVal}</span></div><div><span class="gtab-tm-k">PICK</span><span class="gtab-tm-v" style="color:#ffd166">${pickDir}</span></div><div><span class="gtab-tm-k">PITCH</span><span class="gtab-tm-v" style="color:#ff4d6d">${pitchCents}</span></div><div><span class="gtab-tm-k">LATENCY</span><span class="gtab-tm-v" style="color:#5ef2a5">${latVal}</span></div></div>`;
+    const toastHtml = isHarmonic ? `<div class="gtab-toast"><span>⚠ ${esc(tech.toast)}</span><span>HARMONIC</span></div>` : '';
+
+    widgetHtml += `<div class="mod-card" style="--mod-color:#ff2e55;--mod-glow:rgba(255,46,85,0.28);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>🎸 ${esc(modTab.tab_name || 'solo.tab')}</span><span style="color:#ffd166">${esc(commitTag)}</span></div>${rhythmHtml}<div class="gtab-wrap"><div class="gtab-playhead"></div>${barHtml}${strHtmlWithLegato}<div class="gtab-tech"><span style="color:#ff4d6d">&gt;</span><span style="font-size:23px">${highlightJS(techCode)}</span><span class="gtab-cur"></span></div>${toastHtml}</div>${telemHtml}</div>`;
   }
   if (modSum) {
     const mf = easeOutCubic((t - modSum.start_at) / 0.18);
