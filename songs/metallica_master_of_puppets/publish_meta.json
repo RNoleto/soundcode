@@ -1,0 +1,23 @@
+{
+  "title": "Metallica - Master of Puppets (Guitar Solo) compiled to JavaScript #Shorts",
+  "description": "[013] Master of Puppets — Metallica (James Hetfield & Kirk Hammett Solo)\n$ node puppets.js\n\nMaster, master — FIX ME! Then vocal signal drops and solo.tab takes over for Kirk Hammett's iconic guitar solo inside a live 3D VS Code IDE.\nWatch with sound ON.\n\n$ request(\"Artist - Song\");\n\n#Metallica #MasterOfPuppets #KirkHammett #GuitarSolo #Metal #JavaScript #VSCode #SoundCodeDev #Shorts",
+  "tags": [
+    "SoundCode.dev",
+    "Metallica",
+    "Master of Puppets",
+    "Kirk Hammett",
+    "Guitar Solo",
+    "Thrash Metal",
+    "JavaScript",
+    "VS Code",
+    "Lyrics as Code",
+    "Coding",
+    "Programming",
+    "Developer",
+    "Shorts"
+  ],
+  "category_id": "10",
+  "default_language": "en",
+  "instagram_caption": "[013] Master of Puppets — Metallica (Lyrics + solo.tab in JavaScript)\n$ node puppets.js\n\nFIX ME! -> Vocal signal lost -> Lead guitar detected (solo.tab).\nName a better guitar solo below! $ request(\"Artist - Song\");\n\n#Metallica #MasterOfPuppets #KirkHammett #GuitarSolo #JavaScript #SoundCodeDev",
+  "pinned_comment": "Name a better guitar solo. // Drop the next track to compile: $ request(\"Artist - Song\");"
+}
