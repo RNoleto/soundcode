@@ -1506,7 +1506,7 @@ window.renderFrame = function(frameIdx) {
     const strs = ['e','B','G','D','A','E'];
     const notes = modTab.notes || [{s:2,f:'9',t:0.5,vib:true},{s:1,f:'7',t:1.1},{s:1,f:'7',t:1.7,bend:true},{s:2,f:'9',t:2.3},{s:1,f:'10',t:2.9,bend:true}];
     const localT = t - modTab.start_at;
-    const speed = modTab.scroll_speed || 235;
+    const speed = modTab.scroll_speed || 420;
 
     const barHtml = Array.from({length: 16}, (_, bi) => {
       const bt = bi * (modTab.bar_sec || 1.4);
@@ -1568,33 +1568,36 @@ window.renderFrame = function(frameIdx) {
       let isBend = false;
       const sNotes = notes.filter(n => n.s === si).map(n => {
         const dt = localT - n.t;
-        if (dt >= -0.08 && dt < 0.75) {
-          const dec = Math.exp(-Math.max(0, dt) * 4.2);
+        if (dt >= -0.06 && dt < 1.05) {
+          const dec = Math.exp(-Math.max(0, dt) * 2.3);
           if (dec > ringEnergy) { ringEnergy = dec; isBend = !!n.bend; }
         }
         const dx = (n.t - localT) * speed;
-        if (dx < -350 || dx > 350) return '';
+        if (dx < -370 || dx > 370) return '';
         const pct = 50 + (dx / 8.0);
-        const hit = Math.abs(n.t - localT) < 0.18;
+        const hit = Math.abs(n.t - localT) < 0.14;
         const cls = ['gtab-note', hit ? 'hit' : '', n.bend ? 'bend' : '', n.vib ? 'vib' : '', n.ho ? 'ho' : '', n.po ? 'po' : ''].filter(Boolean).join(' ');
         const lbl = n.ho ? `${n.f}h` : (n.po ? `${n.f}p` : n.f);
         return `<span class="${cls}" style="left:${pct.toFixed(1)}%">${esc(lbl)}</span>`;
       }).join('');
 
-      const active = ringEnergy > 0.18;
-      const amp = active ? (Math.sin(t * 95 + si * 2.1) * 11 * ringEnergy) : 0;
-      const bendY = (active && isBend) ? -6 * ringEnergy : 0;
+      const active = ringEnergy > 0.14;
+      const amp = active ? (Math.sin(t * 115 + si * 2.3) * 24 * ringEnergy) : 0;
+      const ampGhost = active ? (-amp * 0.85) : 0;
+      const bendY = (active && isBend) ? -10 * ringEnergy : 0;
       const cy = (17 + bendY).toFixed(1);
       const q1 = (17 + bendY + amp).toFixed(1);
-      const q2 = (17 + bendY - amp).toFixed(1);
+      const g1 = (17 + bendY + ampGhost).toFixed(1);
       const pathD = active
         ? `M 0 17 Q 200 ${q1} 400 ${cy} T 800 17`
         : `M 0 17 L 800 17`;
+      const ghostD = active ? `M 0 17 Q 200 ${g1} 400 ${cy} T 800 17` : '';
       const strokeCol = active ? (isBend ? '#ffd166' : '#ff2e55') : 'rgba(255,255,255,0.18)';
-      const strokeW = active ? '3.5' : '1.8';
-      const glowStyle = active ? `filter:drop-shadow(0 0 8px ${strokeCol});` : '';
+      const strokeW = active ? '4.5' : '1.8';
+      const glowStyle = active ? `filter:drop-shadow(0 0 14px ${strokeCol});` : '';
+      const ghostPath = active ? `<path d="${ghostD}" fill="none" stroke="${strokeCol}" stroke-width="2.5" opacity="0.45"/>` : '';
 
-      return `<div class="gtab-str ${active ? 'active' : ''}"><span class="gtab-num">${si+1}</span><span class="gtab-lbl">${st}</span><div class="gtab-wire"><svg class="gtab-svg" viewBox="0 0 800 34" preserveAspectRatio="none"><path d="${pathD}" fill="none" stroke="${strokeCol}" stroke-width="${strokeW}" style="${glowStyle}"/></svg>${sNotes}</div></div>`;
+      return `<div class="gtab-str ${active ? 'active' : ''}"><span class="gtab-num">${si+1}</span><span class="gtab-lbl">${st}</span><div class="gtab-wire"><svg class="gtab-svg" viewBox="0 0 800 34" preserveAspectRatio="none">${ghostPath}<path d="${pathD}" fill="none" stroke="${strokeCol}" stroke-width="${strokeW}" style="${glowStyle}"/></svg>${sNotes}</div></div>`;
     }).join('');
 
     const telemHtml = `<div class="gtab-telem"><div><span class="gtab-tm-k">BPM</span><span class="gtab-tm-v" style="color:#00d9ff">${bpmVal}</span></div><div><span class="gtab-tm-k">PICK</span><span class="gtab-tm-v" style="color:#ffd166">${pickDir}</span></div><div><span class="gtab-tm-k">PITCH</span><span class="gtab-tm-v" style="color:#ff4d6d">${pitchCents}</span></div><div><span class="gtab-tm-k">LATENCY</span><span class="gtab-tm-v" style="color:#5ef2a5">${latVal}</span></div></div>`;

@@ -60,9 +60,9 @@
   ],
   "signal_lost_detector": [
     {
-      "start_at": 25.30,
-      "end_at": 26.75,
-      "detected_at": 26.00,
+      "start_at": 25.10,
+      "end_at": 26.45,
+      "detected_at": 25.75,
       "command": "node puppets.js",
       "warn_text": "Vocal signal lost.",
       "detected_text": "Lead guitar detected (KIRK).",
@@ -71,14 +71,14 @@
   ],
   "guitar_tab": [
     {
-      "start_at": 26.80,
+      "start_at": 26.50,
       "end_at": 46.20,
       "tab_name": "solo.tab",
       "soloist": "KIRK_HAMMETT",
       "rhythm_branch": "hetfield-riff",
       "bpm": 212,
-      "bar_sec": 1.4,
-      "scroll_speed": 245,
+      "bar_sec": 1.1,
+      "scroll_speed": 440,
       "default_tech": "guitar.bend({ semitones: 2, sustain: true });",
       "notes": [
         { "s": 2, "f": "12", "t": 0.10 },
