@@ -1,0 +1,395 @@
+{
+  "slug": "spiderbait_black_betty",
+  "artist": "Spiderbait",
+  "track": "Black Betty",
+  "audio_start": 29.0,
+  "duration": 48.8,
+  "fps": 30,
+  "power_off_duration": 0.65,
+  "theme": {
+    "accent": "#ff6b00",
+    "accent_glow": "rgba(255, 107, 0, 0.90)",
+    "accent2": "#00d9ff",
+    "comment_bright": "#4ade80"
+  },
+  "editor": {
+    "active_tab": "blackBetty.js",
+    "inactive_tab": "SoundCode.dev",
+    "breadcrumb": ["src", "JS blackBetty.js", "() bamBaLam"],
+    "header_comment": "// SPIDERBAIT · BLACK BETTY",
+    "func_decl": "async function bamBaLam() {"
+  },
+  "thumb": {
+    "code_lines": [
+      "whoa(blackBetty); // bam-ba-lam",
+      "blackBetty.had(a.child);",
+      "damnThing.gone(\"wild\");"
+    ]
+  },
+  "session_join": {
+    "at": 0.05,
+    "end_at": 0.85,
+    "user": "kram",
+    "color": "#ff6b00",
+    "text": "kram joined the session"
+  },
+  "inline_diagnostics": [
+    {
+      "start_at": 6.20,
+      "end_at": 9.40,
+      "anchor_line_no": 7,
+      "level": "warning",
+      "squiggly": true,
+      "title": "WARNING · UNCAUGHT WILDNESS",
+      "message": "Black Betty had a child — damn thing gone wild!",
+      "code": "soundcode(W_WILD)",
+      "detail": "blackBetty.js [7, 4] · BAM-BA-LAM"
+    }
+  ],
+  "inline_loading": [
+    {
+      "start_at": 22.50,
+      "fill_end": 27.30,
+      "end_at": 27.75,
+      "title": "BUILD · COMPILING_RIFF",
+      "label": "revving guitars · blackBetty.js",
+      "done_label": "riff locked · full throttle",
+      "run_badge": "REVVING",
+      "done_badge": "READY",
+      "color": "#00d9ff",
+      "glow": "rgba(0, 217, 255, 0.35)"
+    },
+    {
+      "start_at": 28.00,
+      "fill_end": 32.85,
+      "end_at": 33.05,
+      "title": "VOCAL_BUFFER · CHARGING_BAM_BA_LAM",
+      "label": "buffering overdrive -> overload()...",
+      "done_label": "MAX_RPM_REACHED · DROP!",
+      "run_badge": "CHARGING",
+      "done_badge": "DROP!",
+      "color": "#ff2e55",
+      "glow": "rgba(255, 46, 85, 0.40)"
+    }
+  ],
+  "perf_live_panels": [
+    {
+      "start_at": 33.10,
+      "end_at": 44.30,
+      "anchor_line_no": 23,
+      "hl_line_no": 23,
+      "hl_word": "rockSteady",
+      "title": "PROFILER · BAM_BA_LAM_OVERLOAD",
+      "left_label": "Overdrive",
+      "right_label": "Limit",
+      "foot_expr": "blackBetty.tamed()",
+      "foot_val": "false",
+      "stages": [
+        {
+          "at": 33.10,
+          "badge": "LIVE",
+          "color": "#ffd166",
+          "glow": "rgba(255, 209, 102, 0.60)",
+          "hl_cls": "amber",
+          "left_from": 82,
+          "left_to": 98,
+          "left_suffix": "%",
+          "right_val": "100%",
+          "fill_from": 0.48,
+          "fill_to": 0.92,
+          "overflow_boost": 1.0
+        },
+        {
+          "at": 36.90,
+          "badge": "WILD",
+          "color": "#ff8c42",
+          "glow": "rgba(255, 140, 66, 0.72)",
+          "hl_cls": "orange",
+          "left_from": 280,
+          "left_to": 720,
+          "left_suffix": "%",
+          "right_val": "1,000%",
+          "fill_from": 0.60,
+          "fill_to": 0.98,
+          "overflow_boost": 1.12
+        },
+        {
+          "at": 40.60,
+          "badge": "OVERLOAD",
+          "color": "#ff2e55",
+          "glow": "rgba(255, 46, 85, 0.92)",
+          "hl_cls": "",
+          "left_from": 2600,
+          "left_to": 9493,
+          "left_suffix": "%",
+          "right_val": "∞",
+          "fill_from": 1.04,
+          "fill_to": 1.44,
+          "overflow_boost": 1.32
+        }
+      ]
+    }
+  ],
+  "peek_definition": {
+    "start_at": 16.20,
+    "end_at": 20.65,
+    "anchor_line_no": 13,
+    "file": "blackBetty.js",
+    "loc": "31:7",
+    "lines": [
+      {"no": 31, "code": "const blackBetty = Object.freeze({"},
+      {"no": 32, "code": "  ready: true, // rock steady"},
+      {"no": 33, "code": "  goneWild: true"},
+      {"no": 34, "code": "});"}
+    ]
+  },
+  "watch_panels": [
+    {
+      "start_at": 16.65,
+      "end_at": 20.65,
+      "items": [
+        {"expr": "blackBetty.ready", "val": "true", "color": "#4ade80"},
+        {
+          "expr": "engine.rpm",
+          "val": "\"4,200 RPM\"",
+          "color": "#ffd166",
+          "mutate_at": 18.50,
+          "mutated_val": "\"9,800 RPM\"",
+          "mutated_color": "#ff2e55"
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "l1",
+      "line_no": 3,
+      "t_start": 0.30,
+      "type_end": 1.95,
+      "t_end": 2.10,
+      "user": "kram",
+      "user_color": "#ff6b00",
+      "user_glow": "rgba(255, 107, 0, 0.90)",
+      "code": "whoa(blackBetty); // bam-ba-lam"
+    },
+    {
+      "id": "l2",
+      "line_no": 4,
+      "t_start": 2.20,
+      "type_end": 3.90,
+      "t_end": 4.05,
+      "indent_guide": true,
+      "user": "bam",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "code": "yeah(blackBetty); // bam-ba-lam"
+    },
+    {
+      "id": "l3",
+      "line_no": 6,
+      "t_start": 4.15,
+      "type_end": 5.80,
+      "t_end": 5.95,
+      "user": "kram",
+      "user_color": "#ff6b00",
+      "user_glow": "rgba(255, 107, 0, 0.90)",
+      "code": "blackBetty.had(a.child);"
+    },
+    {
+      "id": "l4",
+      "line_no": 7,
+      "t_start": 6.05,
+      "type_end": 7.65,
+      "t_end": 7.85,
+      "indent_guide": true,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.92)",
+      "hl_word": "wild",
+      "code": "damnThing.gone(\"wild\");"
+    },
+    {
+      "id": "l5",
+      "line_no": 9,
+      "t_start": 7.95,
+      "type_end": 9.65,
+      "t_end": 9.80,
+      "user": "kram",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "she.isAlways(ready);"
+    },
+    {
+      "id": "l6",
+      "line_no": 10,
+      "t_start": 9.90,
+      "type_end": 11.60,
+      "t_end": 11.75,
+      "indent_guide": true,
+      "user": "bam",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "code": "she.isSo(rockSteady);"
+    },
+    {
+      "id": "l7",
+      "line_no": 12,
+      "t_start": 11.85,
+      "type_end": 13.55,
+      "t_end": 13.70,
+      "user": "kram",
+      "user_color": "#ff6b00",
+      "user_glow": "rgba(255, 107, 0, 0.90)",
+      "code": "whoa(blackBetty).bamBaLam();"
+    },
+    {
+      "id": "l8",
+      "line_no": 13,
+      "t_start": 13.80,
+      "type_end": 15.50,
+      "t_end": 15.85,
+      "indent_guide": true,
+      "user": "bam",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "code": "yeah(blackBetty).bamBaLam();"
+    },
+    {
+      "id": "l9",
+      "line_no": 15,
+      "t_start": 20.75,
+      "type_end": 21.85,
+      "t_end": 22.15,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.92)",
+      "code": "shout(\"ALL RIGHT!\"); // drop"
+    },
+    {
+      "id": "l10",
+      "line_no": 16,
+      "t_start": 22.40,
+      "type_end": 25.00,
+      "t_end": 25.60,
+      "indent_guide": true,
+      "user": "kram",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "await engine.revUp(Infinity);"
+    },
+    {
+      "id": "l11",
+      "line_no": 18,
+      "t_start": 33.10,
+      "type_end": 34.75,
+      "t_end": 34.95,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.92)",
+      "code": "whoa(blackBetty); // bam-ba-lam"
+    },
+    {
+      "id": "l12",
+      "line_no": 19,
+      "t_start": 35.05,
+      "type_end": 36.70,
+      "t_end": 36.85,
+      "indent_guide": true,
+      "user": "bam",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "code": "go(blackBetty); // bam-ba-lam"
+    },
+    {
+      "id": "l13",
+      "line_no": 20,
+      "t_start": 36.95,
+      "type_end": 38.60,
+      "t_end": 38.75,
+      "user": "kram",
+      "user_color": "#ff8c42",
+      "user_glow": "rgba(255, 140, 66, 0.90)",
+      "hl_word": "high",
+      "code": "reallyGetsMe(high); // bam-ba-lam"
+    },
+    {
+      "id": "l14",
+      "line_no": 21,
+      "t_start": 38.85,
+      "type_end": 40.50,
+      "t_end": 40.65,
+      "indent_guide": true,
+      "user": "bam",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "code": "yeah(thats.noLie); // bam-ba-lam"
+    },
+    {
+      "id": "l15",
+      "line_no": 22,
+      "t_start": 40.75,
+      "type_end": 42.40,
+      "t_end": 42.55,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.92)",
+      "code": "always(ready); // bam-ba-lam"
+    },
+    {
+      "id": "l16",
+      "line_no": 23,
+      "t_start": 42.65,
+      "type_end": 44.25,
+      "t_end": 44.45,
+      "indent_guide": true,
+      "user": "bam",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "hl_word": "rockSteady",
+      "code": "she.isSo(rockSteady);"
+    },
+    {
+      "id": "l17",
+      "line_no": 25,
+      "t_start": 44.50,
+      "type_end": 46.10,
+      "t_end": 46.25,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.92)",
+      "hl_word": "blackBetty",
+      "code": "whoa(blackBetty); // bam-ba-lam"
+    },
+    {
+      "id": "l18",
+      "line_no": 26,
+      "t_start": 46.30,
+      "type_end": 47.65,
+      "t_end": 47.80,
+      "cursor_end": 48.15,
+      "indent_guide": true,
+      "user": "scream",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.92)",
+      "hl_word": "bamBaLam",
+      "code": "return bamBaLam();"
+    }
+  ],
+  "terminal": {
+    "start_at": 44.55,
+    "anchor_line_no": 26,
+    "problems_count": 1,
+    "command": "node blackBetty.js",
+    "error_at": 44.90,
+    "error_level": "error",
+    "error_title": "Error",
+    "error_message": "Damn thing gone wild. // Bam-ba-lam!",
+    "wave_start_at": 45.00,
+    "wave_color": "#ff2e55",
+    "wave_glow": "rgba(255, 46, 85, 0.90)",
+    "loop_at": 46.70,
+    "loop_command": "bamBaLam();",
+    "loop_sub_at": 47.20,
+    "loop_sub": "starting loop... // Spiderbait"
+  }
+}
