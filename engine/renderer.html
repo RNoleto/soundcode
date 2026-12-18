@@ -636,6 +636,52 @@
     z-index: 200;
     transform-origin: 50% 50%;
   }
+
+  /* 8. MODULAR WIDGET ARSENAL (v4.1 + v4.2 Variety Pack) */
+  .mod-card {
+    margin: 16px 20px 14px 86px; width: 920px;
+    background: linear-gradient(180deg, #0d111a 0%, #090c12 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: 4px solid var(--mod-color, #00d9ff);
+    border-radius: 6px; overflow: hidden;
+    box-shadow: 0 26px 76px rgba(0, 0, 0, 0.90), 0 0 42px var(--mod-glow, rgba(0, 217, 255, 0.18));
+  }
+  .mod-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 24px; background: rgba(255, 255, 255, 0.035);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 21px; letter-spacing: 2px; font-weight: 800; color: #eef2f8;
+  }
+  .mod-body { padding: 20px 26px 22px; }
+  .tel-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 14px; font-size: 28px; font-weight: 700; }
+  .tel-row:last-child { margin-bottom: 0; }
+  .tel-lbl { width: 110px; color: #8b949e; }
+  .tel-segs { display: flex; gap: 8px; flex: 1; }
+  .tel-seg { height: 28px; flex: 1; border-radius: 4px; background: rgba(255,255,255,0.07); }
+  .tel-val { width: 110px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 900; }
+  .sus-time { font-size: 56px; font-weight: 900; color: #ffffff; letter-spacing: 1px; margin-bottom: 16px; font-variant-numeric: tabular-nums; }
+  .sus-pills { display: flex; gap: 10px; }
+  .sus-pill { flex: 1; padding: 10px 8px; border-radius: 5px; text-align: center; font-size: 21px; font-weight: 800; background: rgba(255,255,255,0.06); color: #6e7681; border: 1px solid rgba(255,255,255,0.08); }
+  .sus-pill.on { background: rgba(94,242,165,0.16); color: #5ef2a5; border-color: rgba(94,242,165,0.55); box-shadow: 0 0 18px rgba(94,242,165,0.25); }
+  .act-msg { font-size: 30px; font-weight: 700; color: #f3f6fb; margin-bottom: 18px; }
+  .act-btns { display: flex; gap: 16px; }
+  .act-btn { padding: 10px 26px; border-radius: 6px; font-size: 24px; font-weight: 800; border: 1.5px solid rgba(255,255,255,0.20); color: #c9d1d9; background: rgba(255,255,255,0.04); }
+  .act-btn.hot { border-color: #ff2e55; color: #ff6482; background: rgba(255,46,85,0.20); box-shadow: 0 0 24px rgba(255,46,85,0.35); }
+  .gitign-row { display: flex; align-items: center; justify-content: space-between; font-size: 30px; font-weight: 700; }
+  .gitign-badge { padding: 6px 16px; border-radius: 5px; background: rgba(255,46,85,0.22); border: 1px solid rgba(255,46,85,0.55); color: #ff6482; font-size: 22px; font-weight: 900; }
+  .ac-item { display: flex; justify-content: space-between; padding: 10px 16px; border-radius: 5px; font-size: 27px; color: #8b949e; }
+  .ac-item.sel { background: rgba(0,217,255,0.16); color: #ffffff; border: 1px solid rgba(0,217,255,0.45); }
+  .gc-bar { display: flex; gap: 12px; padding: 10px 22px; background: rgba(255,255,255,0.04); font-size: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .gc-btn { padding: 4px 12px; border-radius: 4px; background: rgba(0,217,255,0.14); color: #00d9ff; border: 1px solid rgba(0,217,255,0.4); }
+  .gc-btn.hot { background: rgba(255,46,85,0.22); color: #ff6482; border-color: rgba(255,46,85,0.55); }
+  .gc-head { padding: 9px 22px; background: rgba(0,217,255,0.12); color: #7cc4ff; border-left: 4px solid #00d9ff; font-size: 24px; font-weight: 700; }
+  .gc-code { padding: 10px 26px; font-size: 28px; color: #e6edf3; }
+  .gc-sep { padding: 4px 22px; background: rgba(255,255,255,0.04); color: #8b949e; font-size: 22px; }
+  .gc-inc { padding: 9px 22px; background: rgba(255,46,85,0.16); color: #ff8fa3; border-left: 4px solid #ff2e55; font-size: 24px; font-weight: 700; }
+  .fft-bars { display: flex; align-items: flex-end; gap: 9px; height: 150px; padding: 12px 10px; background: #060910; border-radius: 5px; border: 1px solid rgba(255,255,255,0.07); }
+  .fft-bar { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #ff2e55 0%, #ffd166 48%, #00d9ff 100%); box-shadow: 0 0 14px rgba(0,217,255,0.25); }
+  .fft-foot { display: flex; justify-content: space-between; margin-top: 12px; font-size: 22px; color: #8b949e; font-weight: 700; }
+  .pkg-line { font-size: 26px; line-height: 1.65; color: #c9d1d9; }
 </style>
 </head>
 <body>
@@ -987,6 +1033,23 @@ window.renderFrame = function(frameIdx) {
   // Active Inline Loading/Compiling card (inside IDE!)
   const activeLoad = (SPEC.inline_loading || []).find(lb => t >= lb.start_at && t <= lb.end_at) || null;
 
+  // Modular v4.1 + v4.2 Variety Widgets
+  const pickMod = (val) => {
+    if (!val) return null;
+    if (Array.isArray(val)) return val.find(x => t >= x.start_at && t <= x.end_at) || null;
+    return (t >= val.start_at && t <= val.end_at) ? val : null;
+  };
+  const modTel = pickMod(SPEC.telemetry_bar);
+  const modSus = pickMod(SPEC.sustain_milestones);
+  const modAct = pickMod(SPEC.action_modal);
+  const modIgn = pickMod(SPEC.muted_gitignore);
+  const modRes = pickMod(SPEC.resource_meter);
+  const modAc  = pickMod(SPEC.autocomplete_popup);
+  const modGit = pickMod(SPEC.git_conflict);
+  const modFft = pickMod(SPEC.fft_spectrum);
+  const modPkg = pickMod(SPEC.package_stream);
+  const activeMod = !!(modTel || modSus || modAct || modIgn || modRes || modAc || modGit || modFft || modPkg);
+
   // Active Inline Warning/Error/Alert diagnostic card (inside IDE!)
   const activeDiag = (SPEC.inline_diagnostics || []).find(dg => t >= dg.start_at && t <= dg.end_at) || null;
 
@@ -1279,6 +1342,71 @@ window.renderFrame = function(frameIdx) {
     widgetHtml += `<div class="watch-card" style="opacity:${wf.toFixed(3)};transform:translateY(${((1-wf)*22).toFixed(1)}px)"><div class="watch-card-head"><span>⌄ WATCH</span><span>+   ⋯</span></div><div class="watch-card-body">${itemsHtml}</div></div>`;
   }
 
+  // F. Modular v4.1 + v4.2 Widgets
+  if (modPkg) {
+    const mf = easeOutCubic((t - modPkg.start_at) / 0.18);
+    const items = modPkg.modules || [];
+    const lines = items.map(m => {
+      const done = t >= (m.done_at ?? (modPkg.start_at + 0.8));
+      return `<div class="pkg-line" style="color:${done ? '#5ef2a5' : '#ffd166'}">${done ? '✓' : '⠋'} ${esc(m.name)} <span style="color:#8b949e">${done ? (m.ms || '18ms') : '[SYNCING...]'}</span></div>`;
+    }).join("");
+    widgetHtml += `<div class="mod-card" style="--mod-color:#00d9ff;--mod-glow:rgba(0,217,255,0.22);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>$ ${esc(modPkg.command || 'npm run compile:track')}</span><span style="color:#00d9ff">PACKAGE_STREAM</span></div><div class="mod-body">${lines}</div></div>`;
+  }
+  if (modGit) {
+    const mf = easeOutCubic((t - modGit.start_at) / 0.18);
+    const accepted = modGit.accept_at && t >= modGit.accept_at;
+    widgetHtml += `<div class="mod-card" style="--mod-color:#ff2e55;--mod-glow:rgba(255,46,85,0.28);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="gc-bar"><span class="gc-btn">Accept Current</span><span class="gc-btn hot">${accepted ? '✓ Accepted Incoming' : 'Accept Incoming'}</span></div><div class="gc-head">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (${esc(modGit.head_label || 'current')})</div><div class="gc-code">${esc(modGit.head_code || '')}</div><div class="gc-sep">=======</div><div class="gc-code" style="color:#ff8fa3">${esc(modGit.incoming_code || '')}</div><div class="gc-inc">&gt;&gt;&gt;&gt;&gt;&gt;&gt; ${esc(modGit.incoming_label || 'drop/overload')}</div></div>`;
+  }
+  if (modFft) {
+    const mf = easeOutCubic((t - modFft.start_at) / 0.18);
+    const bArr = (AUDIO.bands && AUDIO.bands[idx]) ? AUDIO.bands[idx] : [0.3,0.5,0.7,0.8,0.6,0.4,0.6,0.8,0.9,0.7,0.5,0.6,0.8,0.6,0.4,0.5];
+    const bars16 = Array.from({length: 16}, (_, i) => {
+      const v = bArr[i % bArr.length] ?? 0.4;
+      const h = Math.max(12, Math.min(100, Math.round((v * 1.15 + 0.12) * 100)));
+      return `<div class="fft-bar" style="height:${h}%"></div>`;
+    }).join("");
+    widgetHtml += `<div class="mod-card" style="--mod-color:#00d9ff;--mod-glow:rgba(0,217,255,0.25);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>${esc(modFft.title || 'AudioWorkletNode · FFT_SPECTRUM')}</span><span style="color:#ff4d6d">${dbVal > -4 ? 'CLIPPING' : 'LIVE'}</span></div><div class="mod-body"><div class="fft-bars">${bars16}</div><div class="fft-foot"><span>SUB: ${(bass*100).toFixed(0)}%</span><span>VOCAL: ${(vocal*100).toFixed(0)}%</span><span>${dbVal.toFixed(1)} dB</span></div></div></div>`;
+  }
+  if (modTel) {
+    const mf = easeOutCubic((t - modTel.start_at) / 0.18);
+    const cpu = Math.min(100, Math.round(58 + rms * 42 + bass * 18));
+    const ram = Math.min(100, Math.round(52 + rms * 38 + vocal * 16));
+    const mkSegs = (val) => Array.from({length: 12}, (_, i) => {
+      const on = (i + 1) / 12 <= val / 100;
+      const c = i >= 9 ? '#ff2e55' : (i >= 6 ? '#ffd166' : '#00d9ff');
+      return `<div class="tel-seg" style="${on ? `background:${c};box-shadow:0 0 10px ${c}` : ''}"></div>`;
+    }).join("");
+    widgetHtml += `<div class="mod-card" style="--mod-color:#ff7a00;--mod-glow:rgba(255,122,0,0.24);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>${esc(modTel.title || 'TELEMETRY_BAR')}</span><span style="color:#ff7a00">LIVE</span></div><div class="mod-body"><div class="tel-row"><span class="tel-lbl">CPU</span><div class="tel-segs">${mkSegs(cpu)}</div><span class="tel-val" style="color:#ff4d6d">${cpu}%</span></div><div class="tel-row"><span class="tel-lbl">RAM</span><div class="tel-segs">${mkSegs(ram)}</div><span class="tel-val" style="color:#ffd166">${ram}%</span></div></div></div>`;
+  }
+  if (modSus) {
+    const mf = easeOutCubic((t - modSus.start_at) / 0.18);
+    const elap = Math.max(0, t - modSus.start_at);
+    const ms = modSus.milestones || [2, 4, 6, 8];
+    const pills = ms.map(sec => `<div class="sus-pill ${elap >= sec ? 'on' : ''}">${elap >= sec ? '✓' : '·'} ${sec}s</div>`).join("");
+    widgetHtml += `<div class="mod-card" style="--mod-color:#5ef2a5;--mod-glow:rgba(94,242,165,0.24);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>● ${esc(modSus.label || 'voice.sustain()')}</span><span style="color:#5ef2a5">${elap >= ms[ms.length-1] ? 'COMPLETE' : 'HOLDING'}</span></div><div class="mod-body"><div class="sus-time">00:${elap.toFixed(2).padStart(5,'0')} s</div><div class="sus-pills">${pills}</div></div></div>`;
+  }
+  if (modAct) {
+    const mf = easeOutCubic((t - modAct.start_at) / 0.18);
+    const clicked = modAct.action_at && t >= modAct.action_at;
+    widgetHtml += `<div class="mod-card" style="--mod-color:#ff2e55;--mod-glow:rgba(255,46,85,0.28);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>⚠ ${esc(modAct.title || 'ACTION_REQUIRED')}</span><span style="color:#ff4d6d">MODAL</span></div><div class="mod-body"><div class="act-msg">${esc(modAct.message || '')}</div><div class="act-btns"><span class="act-btn ${clicked ? 'hot' : ''}">${esc(modAct.primary || 'Confirm')}</span><span class="act-btn">${esc(modAct.secondary || 'Cancel')}</span></div></div></div>`;
+  }
+  if (modIgn) {
+    const mf = easeOutCubic((t - modIgn.start_at) / 0.18);
+    widgetHtml += `<div class="mod-card" style="--mod-color:#8b949e;--mod-glow:rgba(139,148,158,0.18);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>.gitignore</span><span style="color:#8b949e">MUTED</span></div><div class="mod-body"><div class="gitign-row"><span>🔇 ${esc(modIgn.file || 'voice.wav')}</span><span class="gitign-badge">${esc(modIgn.badge || 'IGNORED')}</span></div></div></div>`;
+  }
+  if (modRes) {
+    const mf = easeOutCubic((t - modRes.start_at) / 0.18);
+    const prog = Math.max(0, Math.min(1, (t - modRes.start_at) / Math.max(0.2, modRes.end_at - modRes.start_at)));
+    const val = Math.round(lerp(modRes.from ?? 100, modRes.to ?? 15, prog));
+    const segs = Array.from({length: 10}, (_, i) => `<div class="tel-seg" style="${(i+1)/10 <= val/100 ? 'background:#ffd166;box-shadow:0 0 10px rgba(255,209,102,0.5)' : ''}"></div>`).join("");
+    widgetHtml += `<div class="mod-card" style="--mod-color:#ffd166;--mod-glow:rgba(255,209,102,0.22);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>☀ ${esc(modRes.label || 'energy')}</span><span style="color:#ffd166">${val}%</span></div><div class="mod-body"><div class="tel-segs">${segs}</div></div></div>`;
+  }
+  if (modAc) {
+    const mf = easeOutCubic((t - modAc.start_at) / 0.18);
+    const opts = (modAc.options || []).map((o, idxO) => `<div class="ac-item ${idxO === (modAc.selected ?? 1) ? 'sel' : ''}"><span>${idxO === (modAc.selected ?? 1) ? '◆' : '◇'} ${esc(o)}</span><span>${idxO === (modAc.selected ?? 1) ? '✓ Tab' : ''}</span></div>`).join("");
+    widgetHtml += `<div class="mod-card" style="--mod-color:#00d9ff;--mod-glow:rgba(0,217,255,0.20);opacity:${mf.toFixed(3)};transform:translateY(${((1-mf)*18).toFixed(1)}px)"><div class="mod-head"><span>INTELLISENSE</span><span style="color:#00d9ff">SUGGEST</span></div><div class="mod-body">${opts}</div></div>`;
+  }
+
   document.getElementById("inline-widgets").innerHTML = widgetHtml;
 
   // Paint the PERFORMANCE|LIVE canvas right after injecting HTML
@@ -1411,15 +1539,15 @@ window.renderFrame = function(frameIdx) {
     targetRotZ = -2.2 + Math.sin(t * 0.75) * 1.2;
     targetRotY = -3.4 + Math.cos(t * 0.65) * 2.4;
     targetRotX = 2.8 + Math.sin(t * 0.6) * 0.9;
-  } else if (activeDiag || activeLoad) {
-    // Frame active line + inline diagnostic/loading card cleanly inside viewport with continuous motion
+  } else if (activeDiag || activeLoad || activeMod) {
+    // Frame active line + inline diagnostic/loading/modular card cleanly with lively 3D motion
     targetScrollY = Math.max(0, (rows.length - 5) * 82);
-    targetZoom = 0.97 + Math.sin(t * 1.1) * 0.025 + bass * 0.018;
-    targetPanX = 48 + Math.sin(t * 0.85) * 14;
-    targetPanY = 12 + Math.cos(t * 0.75) * 12;
-    targetRotZ = -1.9 + Math.sin(t * 0.95) * 1.3;
-    targetRotY = 3.8 + Math.cos(t * 0.8) * 2.4;
-    targetRotX = 2.8 + Math.sin(t * 0.65) * 0.9;
+    targetZoom = 0.96 + Math.sin(t * 1.35) * 0.035 + bass * 0.032;
+    targetPanX = 48 + Math.sin(t * 1.1) * 24;
+    targetPanY = 12 + Math.cos(t * 0.95) * 18;
+    targetRotZ = -1.9 + Math.sin(t * 1.25) * 2.2;
+    targetRotY = 3.8 + Math.cos(t * 1.05) * 3.8;
+    targetRotX = 2.8 + Math.sin(t * 0.85) * 1.3;
   } else if (inSecondFn) {
     targetScrollY = 0;
     targetZoom = (activeWatch ? 0.96 : 1.08) + Math.sin(t * 1.1) * 0.025 + bass * 0.02;
