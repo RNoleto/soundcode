@@ -695,6 +695,44 @@
   .exec-row { display: flex; justify-content: space-between; font-size: 26px; line-height: 1.6; color: #c9d1d9; }
   .exec-val { color: #00d9ff; font-weight: 800; }
   .lyric-fx-row { background: radial-gradient(circle at 38% 50%, var(--lfx-glow, rgba(255,209,102,0.22)) 0%, transparent 72%) !important; }
+
+  /* 9. BRANDED CRT BEAM OUTRO (outro_1_crt_beam) */
+  #brand-outro {
+    position: fixed; inset: 0; z-index: 190;
+    background: radial-gradient(circle at 50% 48%, rgba(0,217,255,0.14) 0%, #060911 58%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+  }
+  .outro-scanlines {
+    position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(180deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 6px);
+  }
+  #outro-beam {
+    position: absolute; left: 0; right: 0; top: 50%; height: 4px;
+    background: linear-gradient(90deg, transparent 5%, #00d9ff 30%, #ffffff 50%, #ff7a00 70%, transparent 95%);
+    box-shadow: 0 0 36px rgba(0,217,255,0.7), 0 0 80px rgba(255,122,0,0.4);
+    transform-origin: 50% 50%; opacity: 0;
+  }
+  #outro-center {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 34px;
+  }
+  #outro-exit { font-size: 25px; letter-spacing: 0.16em; color: #5ef2a5; text-shadow: 0 0 18px rgba(94,242,165,0.5); }
+  #outro-pill {
+    display: inline-flex; align-items: center; gap: 18px;
+    padding: 24px 40px; border-radius: 18px;
+    background: rgba(11, 16, 28, 0.90);
+    border: 2px solid rgba(0, 217, 255, 0.45);
+    box-shadow: 0 0 60px rgba(0, 217, 255, 0.24), 0 24px 64px rgba(0,0,0,0.85);
+  }
+  .outro-braces { font-size: 56px; font-weight: 900; color: #00d9ff; text-shadow: 0 0 24px rgba(0,217,255,0.7); }
+  .outro-eq { display: inline-flex; align-items: center; gap: 6px; height: 48px; }
+  .outro-eq span { width: 7px; border-radius: 4px; background: linear-gradient(180deg, #ffd166, #ff7a00); box-shadow: 0 0 14px rgba(255,122,0,0.65); }
+  .outro-brand { font-size: 48px; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; }
+  .outro-dev { padding: 6px 18px; border-radius: 10px; background: linear-gradient(135deg, #ff7a00, #ffd166); color: #060911; font-size: 32px; font-weight: 900; }
+  #outro-cta { font-size: 34px; color: #d0d7de; margin-top: 8px; min-height: 44px; }
+  #outro-sub { font-size: 24px; color: #8b949e; letter-spacing: 0.08em; }
 </style>
 </head>
 <body>
@@ -774,6 +812,22 @@
     <div id="crt-overlay"></div>
   </div>
   <div id="crt-shutdown-beam"></div>
+  <div id="brand-outro">
+    <div class="outro-scanlines"></div>
+    <div id="outro-beam"></div>
+    <div id="outro-center">
+      <div id="outro-exit">✓ PROCESS EXITED WITH CODE 0</div>
+      <div id="outro-pill">
+        <span class="outro-braces">{</span>
+        <span class="outro-eq" id="outro-eq"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="outro-braces">}</span>
+        <span class="outro-brand">SoundCode</span>
+        <span class="outro-dev">.dev</span>
+      </div>
+      <div id="outro-cta"></div>
+      <div id="outro-sub">// Drop the next song in comments</div>
+    </div>
+  </div>
 
 <script>
 const SPEC = __SPEC_JSON__;
@@ -1651,14 +1705,55 @@ window.renderFrame = function(frameIdx) {
   mp.style.opacity = (termActive || activePerfLive) ? "0" : "0.85";
 
   // ================================================================
-  // CRT MONITOR POWER-OFF SHUTDOWN EFFECT AT ENDING!
+  // CRT MONITOR POWER-OFF SHUTDOWN + BRANDED OUTRO AT ENDING!
   // ================================================================
   const crtScreen = document.getElementById("crt-screen");
   const beam = document.getElementById("crt-shutdown-beam");
+  const outroEl = document.getElementById("brand-outro");
+  const outroDur = SPEC.brand_outro_duration || 0.0;
   const poDur = SPEC.power_off_duration || 0.0;
-  const poStart = SPEC.duration - poDur;
+  const outroStart = SPEC.duration - outroDur;
+  const poStart = outroStart - poDur;
 
-  if (poDur > 0 && t >= poStart) {
+  if (outroDur > 0 && t >= outroStart) {
+    crtScreen.style.opacity = "0";
+    beam.style.opacity = "0";
+    const op = Math.max(0, Math.min(1, (t - outroStart) / outroDur));
+    const fadeIn = easeOutCubic(Math.min(1, op / 0.16));
+    outroEl.style.opacity = fadeIn.toFixed(3);
+
+    const beamEl = document.getElementById("outro-beam");
+    const beamU = easeOutCubic(Math.min(1, op / 0.24));
+    beamEl.style.opacity = (0.55 * beamU).toFixed(3);
+    beamEl.style.transform = `scaleX(${(0.05 + 0.95 * beamU).toFixed(3)})`;
+
+    const exitEl = document.getElementById("outro-exit");
+    exitEl.style.opacity = easeOutCubic(Math.max(0, Math.min(1, (op - 0.08) / 0.20))).toFixed(3);
+
+    const pillEl = document.getElementById("outro-pill");
+    const pillU = easeOutCubic(Math.max(0, Math.min(1, (op - 0.10) / 0.24)));
+    pillEl.style.opacity = pillU.toFixed(3);
+    pillEl.style.transform = `scale(${(0.88 + 0.12 * pillU).toFixed(3)})`;
+
+    const eqBars = document.querySelectorAll("#outro-eq span");
+    const baseH = [22, 42, 30, 46, 24];
+    eqBars.forEach((b, bi) => {
+      const h = Math.max(12, Math.round(baseH[bi] * (0.65 + 0.35 * Math.sin(t * 10 + bi * 1.15))));
+      b.style.height = `${h}px`;
+    });
+
+    const ctaFull = '$ follow("@soundcode.dev");';
+    const ctaFrac = Math.max(0, Math.min(1, (op - 0.24) / 0.42));
+    const ctaChars = Math.floor(ctaFrac * ctaFull.length);
+    const ctaTyped = ctaFull.slice(0, ctaChars);
+    document.getElementById("outro-cta").innerHTML = ctaTyped
+      ? esc(ctaTyped).replace('"@soundcode.dev"', '<span style="color:#00d9ff">"@soundcode.dev"</span>') + (ctaFrac < 1 ? '<span style="display:inline-block;width:16px;height:32px;background:#00d9ff;vertical-align:-5px;margin-left:4px;"></span>' : '')
+      : '';
+
+    const subEl = document.getElementById("outro-sub");
+    subEl.style.opacity = easeOutCubic(Math.max(0, Math.min(1, (op - 0.56) / 0.22))).toFixed(3);
+  } else if (poDur > 0 && t >= poStart) {
+    outroEl.style.opacity = "0";
     const p = Math.max(0, Math.min(1, (t - poStart) / poDur));
     if (p < 0.42) {
       const u = easeOutCubic(p / 0.42);
@@ -1684,6 +1779,7 @@ window.renderFrame = function(frameIdx) {
       beam.style.transform = `scaleX(0.012) scaleY(${(1.4 * (1 - u)).toFixed(3)})`;
     }
   } else {
+    outroEl.style.opacity = "0";
     crtScreen.style.transform = "none";
     crtScreen.style.filter = "none";
     crtScreen.style.opacity = "1";

@@ -33,7 +33,7 @@ Todos os widgets abaixo renderizam **100% dentro do plano 3D da IDE (`#camera-ri
   - Clímax/Drop: `perf_live_panels` ou `fft_spectrum` (`AudioWorkletNode`)
 - **Trechos instrumentais / sem vocal:** nunca deixar a tela parada! Usar `signal_lost_detector` (`⚠ WARN Vocal signal lost. -> Listening... -> Lead guitar/beat detected`) e/ou `guitar_tab` (`solo.tab` com tablatura animada de 6 cordas + técnicas `vibrato()`, `bend()`, `pick()`).
 - **Efeitos ligados à letra (`lyric_fx`):** quando a letra citar luz, fogo, escuridão, queda ou troca de clima, aplicar `lyric_fx` na linha para pulsar brilho/tema na IDE.
-- **Finalização com CTA (`execution_summary`):** encerrar com resumo limpo (`✓ Execution completed.`, métricas da faixa, `Exit code 0`) + linha comentada final de engajamento (ex: `// Which song compiles next?`).
+- **Finalização com CTA (`execution_summary` + `brand_outro_duration`):** encerrar o código com resumo limpo (`✓ Execution completed.`, métricas da faixa, `Exit code 0`) + linha comentada final de engajamento (ex: `// Which song compiles next?`), seguido de `power_off_duration: 0.55` e `brand_outro_duration: 1.80` (animação oficial `outro_1_crt_beam` revelando `{ ılılı } SoundCode.dev` e `$ follow("@soundcode.dev");`).
 
 ## 2. Comandos Oficiais
 ```powershell
