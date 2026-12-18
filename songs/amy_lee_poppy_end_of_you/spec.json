@@ -1,0 +1,212 @@
+{
+  "slug": "amy_lee_poppy_end_of_you",
+  "artist": "Poppy, Amy Lee & Courtney LaPlante",
+  "track": "End of You",
+  "audio_start": 92.5,
+  "duration": 46.5,
+  "fps": 30,
+  "power_off_duration": 0.65,
+  "theme": {
+    "accent": "#ff2e55",
+    "accent_glow": "rgba(255, 46, 85, 0.90)",
+    "accent2": "#00d9ff",
+    "comment_bright": "#4ade80"
+  },
+  "editor": {
+    "active_tab": "endOfYou.js",
+    "inactive_tab": "SoundCode.dev",
+    "breadcrumb": ["src", "JS endOfYou.js", "() startOfLife"],
+    "header_comment": "// POPPY, AMY LEE & COURTNEY · END OF YOU",
+    "func_decl": "async function startOfLife() {"
+  },
+  "thumb": {
+    "code_lines": [
+      "dream.pullPlug(); // endOfYou",
+      "const life = startOfLife(forMe);",
+      "innocence.finallySee(); // wideAwake"
+    ]
+  },
+  "session_join": {
+    "at": 0.04,
+    "end_at": 0.55,
+    "user": "amy",
+    "color": "#00d9ff",
+    "text": "amy, poppy & courtney joined"
+  },
+  "package_stream": [
+    {
+      "start_at": 0.05,
+      "end_at": 0.55,
+      "command": "npm run compile:endOfYou",
+      "modules": [
+        { "name": "@amylee/vocal-lead", "done_at": 0.22, "ms": "12ms" },
+        { "name": "@poppy/synth-plug", "done_at": 0.36, "ms": "16ms" },
+        { "name": "@courtney/scream-engine", "done_at": 0.48, "ms": "19ms" }
+      ]
+    }
+  ],
+  "action_modal": [
+    {
+      "start_at": 14.30,
+      "end_at": 19.10,
+      "action_at": 17.40,
+      "title": "DREAM_PROCESS · TERMINATE",
+      "message": "Pull the plug on the dream?",
+      "primary": "Pull Plug",
+      "secondary": "Keep"
+    }
+  ],
+  "git_conflict": [
+    {
+      "start_at": 19.40,
+      "end_at": 23.90,
+      "accept_at": 22.00,
+      "head_label": "end_of_you",
+      "head_code": "dream.pullPlug();",
+      "incoming_label": "courtney/start_of_life",
+      "incoming_code": "return startOfLife(forMe);"
+    }
+  ],
+  "sustain_milestones": [
+    {
+      "start_at": 24.20,
+      "end_at": 28.90,
+      "label": "courtney.scream()",
+      "milestones": [1, 2, 3, 4]
+    }
+  ],
+  "fft_spectrum": [
+    {
+      "start_at": 34.10,
+      "end_at": 39.40,
+      "title": "AudioWorkletNode · SCREAM_FFT"
+    }
+  ],
+  "execution_summary": [
+    {
+      "start_at": 41.20,
+      "end_at": 45.80,
+      "metrics": [
+        { "k": "Vocalists", "v": "3 (Amy, Poppy, Courtney)" },
+        { "k": "Lines compiled", "v": "9" },
+        { "k": "Exit code", "v": "0" }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "l1",
+      "line_no": 3,
+      "t_start": 0.55,
+      "type_end": 4.40,
+      "t_end": 4.80,
+      "user": "amy",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "code": "everyLie.kept(soClose);"
+    },
+    {
+      "id": "l2",
+      "line_no": 4,
+      "t_start": 5.20,
+      "type_end": 10.20,
+      "t_end": 10.70,
+      "user": "amy",
+      "user_color": "#ff8c42",
+      "user_glow": "rgba(255, 140, 66, 0.90)",
+      "lyric_fx": { "at": 5.20, "end_at": 10.70 },
+      "code": "burned(byGame, whatIChose);"
+    },
+    {
+      "id": "l3",
+      "line_no": 5,
+      "t_start": 11.30,
+      "type_end": 14.00,
+      "t_end": 14.20,
+      "user": "poppy",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "while (tossing && turning) {"
+    },
+    {
+      "id": "l4",
+      "line_no": 6,
+      "t_start": 14.30,
+      "type_end": 18.60,
+      "t_end": 19.10,
+      "indent_guide": true,
+      "user": "poppy",
+      "user_color": "#ff7a00",
+      "user_glow": "rgba(255, 122, 0, 0.90)",
+      "code": "dream.pullPlug();"
+    },
+    {
+      "id": "l5",
+      "line_no": 7,
+      "t_start": 19.40,
+      "type_end": 23.40,
+      "t_end": 24.00,
+      "indent_guide": true,
+      "user": "courtney",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.95)",
+      "code": "endOfYou = startOfLife(forMe);"
+    },
+    {
+      "id": "l6",
+      "line_no": 8,
+      "t_start": 24.20,
+      "type_end": 27.80,
+      "t_end": 28.90,
+      "user": "courtney",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.92)",
+      "code": "await startOfLife(forMe);"
+    },
+    {
+      "id": "l7",
+      "line_no": 9,
+      "t_start": 29.10,
+      "type_end": 33.60,
+      "t_end": 34.00,
+      "user": "courtney",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.90)",
+      "lyric_fx": { "at": 29.10, "end_at": 34.00 },
+      "code": "innocence.finallySee();"
+    },
+    {
+      "id": "l8",
+      "line_no": 10,
+      "t_start": 34.10,
+      "type_end": 38.60,
+      "t_end": 39.40,
+      "user": "courtney",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.95)",
+      "code": "} // START OF LIFE FOR ME!"
+    },
+    {
+      "id": "l9",
+      "line_no": 12,
+      "t_start": 39.70,
+      "type_end": 43.20,
+      "t_end": 44.00,
+      "user": "amy",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.90)",
+      "code": "wideAwake(forGoodThisTime);"
+    },
+    {
+      "id": "l10",
+      "line_no": 14,
+      "t_start": 44.10,
+      "type_end": 45.60,
+      "t_end": 45.85,
+      "user": "amy",
+      "user_color": "#5ef2a5",
+      "user_glow": "rgba(94, 242, 165, 0.90)",
+      "code": "// Which song compiles next?"
+    }
+  ]
+}
