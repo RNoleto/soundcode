@@ -1,0 +1,23 @@
+{
+  "title": "Linkin Park - Given Up (17s Scream) compiled to JavaScript #Shorts",
+  "description": "[014] Given Up — Linkin Park (Chester Bennington 17s Scream)\n$ node givenUp.js\n\nPut me out of my misery — Chester Bennington's legendary 17-second scream tracked live with sustain milestones inside a 3D VS Code IDE.\nWatch with sound ON.\n\n$ request(\"Artist - Song\");\n\n#LinkinPark #GivenUp #ChesterBennington #NuMetal #Rock #JavaScript #VSCode #SoundCodeDev #Shorts",
+  "tags": [
+    "SoundCode.dev",
+    "Linkin Park",
+    "Given Up",
+    "Chester Bennington",
+    "17 Second Scream",
+    "Nu Metal",
+    "JavaScript",
+    "VS Code",
+    "Lyrics as Code",
+    "Coding",
+    "Programming",
+    "Developer",
+    "Shorts"
+  ],
+  "category_id": "10",
+  "default_language": "en",
+  "instagram_caption": "[014] Given Up — Linkin Park (17s Scream in JavaScript)\n$ node givenUp.js\n\nChester Bennington's legendary 17-second scream tracked live: ✓ 5s ✓ 10s ✓ 15s ✓ 17s.\nWhich song should compile next? Drop it below: $ request(\"Artist - Song\");\n\n#LinkinPark #GivenUp #ChesterBennington #JavaScript #SoundCodeDev",
+  "pinned_comment": "Scream duration: 17.20 s (LEGENDARY). // Drop the next track to compile: $ request(\"Artist - Song\");"
+}

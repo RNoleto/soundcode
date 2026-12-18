@@ -1,0 +1,183 @@
+{
+  "slug": "linkin_park_given_up",
+  "artist": "Linkin Park",
+  "track": "Given Up",
+  "audio_start": 126.0,
+  "duration": 53.0,
+  "fps": 30,
+  "power_off_duration": 0.55,
+  "brand_outro_duration": 1.80,
+  "theme": {
+    "accent": "#ff2e55",
+    "accent_glow": "rgba(255, 46, 85, 0.90)",
+    "accent2": "#00d9ff",
+    "comment_bright": "#4ade80"
+  },
+  "editor": {
+    "active_tab": "givenUp.js",
+    "inactive_tab": "SoundCode.dev",
+    "breadcrumb": ["src", "JS givenUp.js", "() outOfMisery"],
+    "header_comment": "// LINKIN PARK · GIVEN UP (CHESTER BENNINGTON)",
+    "func_decl": "async function outOfMisery() {"
+  },
+  "thumb": {
+    "code_lines": [
+      "putMeOutOf(my.misery);",
+      "await chester.scream(17.2);",
+      "throw new Error(\"I'VE GIVEN UP!\");"
+    ]
+  },
+  "session_join": {
+    "at": 0.10,
+    "end_at": 1.40,
+    "user": "chester",
+    "color": "#ff2e55",
+    "text": "chester joined the session"
+  },
+  "package_stream": [
+    {
+      "start_at": 0.15,
+      "end_at": 4.20,
+      "command": "npm run compile:givenUp",
+      "modules": [
+        { "name": "@linkinpark/minutes-to-midnight", "done_at": 1.60, "ms": "14ms" },
+        { "name": "@chester/17s-scream-buffer", "done_at": 3.50, "ms": "22ms" }
+      ]
+    }
+  ],
+  "action_modal": [
+    {
+      "start_at": 13.80,
+      "end_at": 18.40,
+      "action_at": 17.00,
+      "title": "CRITICAL_STATE · MISERY",
+      "message": "Put me out of my misery?",
+      "primary": "Terminate",
+      "secondary": "Hold"
+    }
+  ],
+  "sustain_milestones": [
+    {
+      "start_at": 20.20,
+      "end_at": 37.80,
+      "label": "chester.scream()",
+      "milestones": [5, 10, 15, 17]
+    }
+  ],
+  "inline_diagnostics": [
+    {
+      "start_at": 38.60,
+      "end_at": 42.60,
+      "anchor_line_no": 8,
+      "level": "error",
+      "squiggly": true,
+      "title": "FATAL · OVERLOAD_17S",
+      "message": "I'VE GIVEN UP! — Buffer limit exceeded.",
+      "code": "soundcode(E_17S)",
+      "detail": "givenUp.js [8, 2] · CHORUS"
+    }
+  ],
+  "execution_summary": [
+    {
+      "start_at": 47.60,
+      "end_at": 50.60,
+      "metrics": [
+        { "k": "Scream duration", "v": "17.20 s (LEGENDARY)" },
+        { "k": "Vocalist", "v": "Chester Bennington" },
+        { "k": "Exit code", "v": "0" }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "l1",
+      "line_no": 3,
+      "t_start": 4.40,
+      "type_end": 8.40,
+      "t_end": 8.80,
+      "user": "chester",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "code": "putMeOutOf(my.misery);"
+    },
+    {
+      "id": "l2",
+      "line_no": 4,
+      "t_start": 9.00,
+      "type_end": 13.00,
+      "t_end": 13.40,
+      "user": "chester",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "repeat(2, () => misery());"
+    },
+    {
+      "id": "l3",
+      "line_no": 5,
+      "t_start": 13.60,
+      "type_end": 18.00,
+      "t_end": 18.40,
+      "user": "chester",
+      "user_color": "#ff8c42",
+      "user_glow": "rgba(255, 140, 66, 0.90)",
+      "code": "putMeOutOf(); // x3"
+    },
+    {
+      "id": "l4",
+      "line_no": 6,
+      "t_start": 18.50,
+      "type_end": 20.60,
+      "t_end": 37.80,
+      "indent_guide": true,
+      "user": "chester",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.95)",
+      "lyric_fx": { "at": 20.00, "end_at": 37.80 },
+      "code": "await chester.scream(17.2);"
+    },
+    {
+      "id": "l5",
+      "line_no": 8,
+      "t_start": 38.60,
+      "type_end": 42.20,
+      "t_end": 42.60,
+      "user": "chester",
+      "user_color": "#ff2e55",
+      "user_glow": "rgba(255, 46, 85, 0.95)",
+      "code": "throw new Error(\"I'VE GIVEN UP!\");"
+    },
+    {
+      "id": "l6",
+      "line_no": 9,
+      "t_start": 42.70,
+      "type_end": 45.00,
+      "t_end": 45.20,
+      "user": "chester",
+      "user_color": "#00d9ff",
+      "user_glow": "rgba(0, 217, 255, 0.88)",
+      "code": "sickOf(feeling);"
+    },
+    {
+      "id": "l7",
+      "line_no": 10,
+      "t_start": 45.35,
+      "type_end": 47.40,
+      "t_end": 47.55,
+      "user": "chester",
+      "user_color": "#ffd166",
+      "user_glow": "rgba(255, 209, 102, 0.88)",
+      "code": "if (!anythingToSay) takeAllAway();"
+    },
+    {
+      "id": "l8",
+      "line_no": 12,
+      "t_start": 47.70,
+      "type_end": 50.20,
+      "t_end": 50.60,
+      "user": "chester",
+      "user_color": "#5ef2a5",
+      "user_glow": "rgba(94, 242, 165, 0.90)",
+      "code": "// RIP Chester Bennington"
+    }
+  ]
+}
